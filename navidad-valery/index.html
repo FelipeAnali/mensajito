@@ -330,36 +330,94 @@
   .arbol{transition:filter .25s ease}
 
   /* Carta final */
-  .icono{font-size:60px;line-height:1;animation:mece 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
+  .icono{font-size:46px;line-height:1;animation:mece 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
   @keyframes mece{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-6px)}}
   .carta{
-    margin-top:14px;
+    margin-top:10px;
     max-width:340px;
-    padding:18px 18px 14px;
+    padding:14px 16px 12px;
     border-radius:18px;
     background:rgba(255,255,255,.08);
     border:1px solid rgba(255,209,102,.25);
-    font-size:16px;
-    line-height:1.55;
+    font-size:15px;
+    line-height:1.45;
     font-weight:600;
     color:var(--text);
   }
-  .carta p{margin:0 0 10px}
+  .carta p{margin:0 0 8px}
   .carta p:last-child{margin-bottom:0}
   .carta p:last-child{
-    margin-top:14px;
+    margin-top:10px;
     font-family:"Mountains of Christmas",cursive;
-    font-size:24px;
+    font-size:22px;
     line-height:1.25;
     color:#ff8a8a;
     text-shadow:0 0 16px rgba(255,107,107,.45);
   }
 
+  /* Mensaje oculto */
+  .pista-secreta{
+    position:relative;
+    margin-top:8px;
+    display:flex;
+    flex-direction:row;
+    gap:8px;
+    align-items:center;
+    border:0;background:none;padding:0;
+    color:var(--text);
+    cursor:pointer;
+    opacity:0;
+    animation:aparece2 .6s ease 4.4s forwards;
+  }
+  .pista-secreta .gorro{font-size:34px;line-height:1;animation:llamado 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  @keyframes llamado{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(12deg)}94%{transform:rotate(-6deg)}}
+  .pista-secreta .burbuja{
+    padding:6px 11px;
+    border-radius:12px;
+    background:#fff;
+    color:#14213d;
+    font-family:"Fredoka",sans-serif;
+    font-weight:600;
+    font-size:11.5px;
+    white-space:nowrap;
+    box-shadow:0 6px 14px -6px rgba(0,0,0,.6);
+  }
+  .pista-secreta.sacude .gorro{animation:sacude .45s ease}
+  .pista-secreta:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+  .secreto{
+    position:absolute;
+    top:0;left:0;right:0;bottom:0;
+    z-index:30;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    text-align:center;
+    background:radial-gradient(70% 55% at 50% 45%, #6b1420, #1a0508);
+    animation:fade .4s ease;
+  }
+  .secreto .santa{font-size:84px;line-height:1;animation:baila .55s ease-in-out infinite alternate;filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
+  @keyframes baila{from{transform:rotate(-12deg) translateY(0)}to{transform:rotate(12deg) translateY(-14px)}}
+  .secreto .s1{margin-top:14px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(20px,5.6vw,25px);line-height:1.3}
+  .secreto .s2{
+    margin-top:12px;
+    font-family:"Fredoka",sans-serif;
+    font-weight:700;
+    font-size:clamp(25px,7.4vw,34px);
+    line-height:1.15;
+    color:var(--gold);
+    text-shadow:0 0 22px rgba(255,209,102,.5);
+  }
+  .secreto .s3{margin-top:10px;font-size:46px}
+  .secreto .btn{margin-top:16px;padding:11px 20px;font-size:15px}
+
   [hidden]{display:none !important}
 
   @media (prefers-reduced-motion: reduce){
     .scene.on .bombillo{animation:none;fill:var(--c)}
-    .icono,.enchufe{animation:none}
+    .icono,.enchufe,.secreto .santa,.pista-secreta .gorro{animation:none}
+    .pista-secreta{animation:none;opacity:1}
     .linea{animation:none;opacity:1}
     .confeti,.chispa{display:none}
   }
@@ -416,10 +474,22 @@
         <div class="linea l1" style="animation-delay:.5s" id="f1"></div>
         <div class="linea carta" style="animation-delay:1.6s" id="carta"></div>
         <div class="linea firma" style="animation-delay:3.4s" id="firma"></div>
-        <div class="linea row" style="animation-delay:4s">
+        <button class="pista-secreta" id="pistaSecreta" type="button" aria-label="Mensaje oculto: toca 3 veces">
+          <span class="gorro" aria-hidden="true">🎅</span>
+          <span class="burbuja" id="burbuja">psst… tócame 3 veces 🤫</span>
+        </button>
+        <div class="linea row" style="animation-delay:4s;margin-top:10px">
           <button class="btn claro" id="otraVez">Otra vez 🎄</button>
           <button class="btn" id="compartir">Compartir 📲</button>
         </div>
+      </div>
+
+      <div class="secreto" id="secreto" hidden>
+        <div class="santa" aria-hidden="true">🎅</div>
+        <div class="linea s1" style="animation-delay:.4s" id="sec1"></div>
+        <div class="linea s2" style="animation-delay:1.8s" id="sec2"></div>
+        <div class="linea s3" style="animation-delay:3s" aria-hidden="true">🥛🍪😏</div>
+        <div class="linea" style="animation-delay:3.6s"><button class="btn claro" id="cerrarSecreto" type="button">Cerrar 🙈</button></div>
       </div>
     </div>
   </main>
@@ -438,6 +508,11 @@
       "Y que todo, todo lo que deseas, se cumpla. ✨",
       "Te amo, y voy a tratar de que sea una Navidad muy bonita. ❤️"
     ],
+    // Mensaje oculto (se desbloquea tocando 3 veces al Papá Noel del final)
+    secreto1: "Este año no quiero que venga Papá Noel…",
+    secreto2: "prefiero ir yo a dejarle leche a esa galletica tuya.",
+    // La canción de meme que ya está en la carpeta navidad/
+    cancionSecreta: "../navidad/Luces de Navidad - Foquitos de Navidad.mp3",
     bolas: 6
   };
   // ===================================================================
@@ -456,6 +531,8 @@
   $("f1").textContent = para ? "¡Feliz Navidad, " + para + "!" : CONFIG.titulo;
   CONFIG.carta.forEach((t) => { const p = document.createElement("p"); p.textContent = t; $("carta").appendChild(p); });
   $("firma").textContent = CONFIG.firma;
+  $("sec1").textContent = CONFIG.secreto1;
+  $("sec2").textContent = CONFIG.secreto2;
 
   // ¿Cuántos días faltan para Navidad?
   (function(){
@@ -976,7 +1053,48 @@
     setTimeout(() => { confeti(80); campana(1567.98, 0, 1.2, .12); campana(2093, .12, 1.2, .1); }, reduce ? 0 : 3400);
   }
 
+  // ===================================================================
+  //  Mensaje oculto: tocar 3 veces a Papá Noel
+  // ===================================================================
+  const meme = new Audio();
+  meme.preload = "none";
+  meme.setAttribute("playsinline", "");
+  let tSecreto = 0;
+  const PISTAS = ["psst… tócame 3 veces 🤫", "¡otra vez! 👀", "una más… 😏"];
+  $("pistaSecreta").addEventListener("click", () => {
+    tSecreto++;
+    const b = $("pistaSecreta");
+    b.classList.remove("sacude"); void b.offsetWidth; b.classList.add("sacude");
+    campana(587.33 + tSecreto * 130, 0, .5, .12);
+    vibrar(25 * tSecreto);
+    if (tSecreto < 3){ $("burbuja").textContent = PISTAS[tSecreto]; return; }
+    tSecreto = 0;
+    $("burbuja").textContent = PISTAS[0];
+    abrirSecreto();
+  });
+  function abrirSecreto(){
+    ponerMusica(false);
+    if (!meme.src) meme.src = encodeURI(CONFIG.cancionSecreta);
+    try { meme.currentTime = 0; } catch(e){}
+    const pr = meme.play();
+    if (pr && pr.catch) pr.catch(() => {});
+    // se vuelven a animar las líneas cada vez que se abre
+    const sec = $("secreto");
+    sec.querySelectorAll(".linea").forEach((l) => { l.style.animation = "none"; void l.offsetWidth; l.style.animation = ""; });
+    sec.hidden = false;
+    confeti(90);
+    vibrar([40, 60, 40, 60, 120]);
+    [392, 523.25, 659.25, 783.99].forEach((f, i) => campana(f, i * .1, 1, .12));
+  }
+  $("cerrarSecreto").addEventListener("click", () => {
+    meme.pause();
+    $("secreto").hidden = true;
+    ponerMusica(true);
+  });
+
   $("otraVez").addEventListener("click", () => {
+    meme.pause();
+    $("secreto").hidden = true;
     $("final").hidden = true;
     $("panel").hidden = false;
     bolasArr.length = 0;
