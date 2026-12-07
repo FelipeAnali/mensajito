@@ -15,6 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0714">
+<script>
+  // ===== INTERRUPTOR =====
+  // true  = la página está apagada: quien entre solo ve "Gracias"
+  // false = la página vuelve a funcionar normal
+  var APAGADO = true;
+  if (APAGADO) document.documentElement.className += " apagado";
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -288,6 +295,16 @@
     border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.3);color:#fff;font-size:18px;cursor:pointer;
   }
   [hidden]{display:none !important}
+  #gracias{display:none}
+  .apagado body > *:not(#gracias){display:none !important}
+  .apagado #gracias{
+    position:fixed;top:0;right:0;bottom:0;left:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:24px;text-align:center;
+    background:linear-gradient(180deg, #0c0714 0%, #1b0f26 55%, #2a1226 100%);
+  }
+  #gracias .g1{font-family:"Caveat",cursive;font-size:64px;color:var(--oro);text-shadow:0 0 24px rgba(255,190,90,.5)}
+  #gracias .g2{margin-top:6px;font-size:34px}
 
   @media (max-height:680px){
     .camino{height:250px}
@@ -300,6 +317,7 @@
 </style>
 </head>
 <body>
+<div id="gracias"><div class="g1">Gracias</div><div class="g2" aria-hidden="true">🕯️</div></div>
 <div class="cielo" id="cielo"></div>
 <div class="estrellas" id="estrellas" aria-hidden="true"></div>
 <canvas id="chispas" aria-hidden="true"></canvas>
