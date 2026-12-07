@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nuestras velitas 🕯️</title>
+<meta name="description" content="Hoy es Día de las Velitas y quiero prender unas contigo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🕯️ Nuestro primer Día de las Velitas">
+<meta property="og:description" content="5 meses, muchos recuerdos y nuestro primer Día de las Velitas ✨">
+<meta property="og:url" content="https://felipeanali.github.io/mensajito/velitas/">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/velitas/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0714">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#0c0714;
+    --vino:#2a1226;
+    --llama:#ffb347;
+    --llama-2:#ff7a2f;
+    --oro:#ffd98a;
+    --crema:#fff4e4;
+    --texto:#fbf1e6;
+    --suave:rgba(251,241,230,.72);
+  }
+  *{box-sizing:border-box}
+  button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit}
+  html,body{margin:0;height:100%}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:#0c0714;
+    color:var(--texto);
+    font-family:"Nunito",system-ui,-apple-system,sans-serif;
+    -webkit-text-size-adjust:100%;
+            text-size-adjust:100%;
+    overflow:hidden;
+    -webkit-user-select:none;
+            user-select:none;
+  }
+  .cielo{
+    position:fixed;top:0;right:0;bottom:0;left:0;
+    background:
+      radial-gradient(120% 60% at 50% 110%, rgba(255,140,60,var(--calor,0)), transparent 60%),
+      linear-gradient(180deg, #0c0714 0%, #1b0f26 55%, #2a1226 100%);
+    transition:background 1.2s ease;
+    z-index:0;
+  }
+  .estrellas{position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none}
+  .estrellas i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.55;animation:titila 3.4s ease-in-out infinite}
+  @keyframes titila{50%{opacity:.12}}
+  #chispas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+  .escena{
+    position:fixed;top:0;right:0;bottom:0;left:0;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  }
+  .paso{
+    width:100%;
+    max-width:440px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    animation:entra .9s cubic-bezier(.2,.8,.2,1);
+  }
+  .paso[hidden]{display:none}
+  @keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .sale{animation:sale .55s ease forwards}
+  @keyframes sale{to{opacity:0;transform:translateY(-12px)}}
+
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;margin:0}
+  h1{font-size:33px;line-height:1.15}
+  h2{font-size:24px;line-height:1.2}
+  .fecha{font-family:"Caveat",cursive;font-size:26px;color:var(--oro);margin-bottom:6px}
+  .sub{margin:10px 0 0;color:var(--suave);font-size:15px;line-height:1.5;max-width:32ch}
+  .btn{
+    margin-top:22px;
+    border:0;
+    border-radius:999px;
+    padding:13px 24px;
+    background:linear-gradient(135deg, var(--oro), var(--llama-2));
+    color:#3a1a08;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow:0 12px 30px -10px rgba(255,140,60,.75);
+  }
+  .btn.claro{background:rgba(255,255,255,.1);color:var(--texto);box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible,.vela:focus-visible,.grande:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+
+  /* ---------- Fósforo ---------- */
+  .fosforo{position:relative;width:16px;height:150px;margin:26px 0 0}
+  .fosforo .palo{position:absolute;left:4px;top:24px;width:8px;height:126px;border-radius:3px;background:linear-gradient(90deg,#e9c58f,#c9995a)}
+  .fosforo .cabeza{position:absolute;left:0;top:12px;width:16px;height:20px;border-radius:50% 50% 45% 45%;background:#b3261e}
+  .fosforo .fuego{opacity:0;position:absolute;left:-10px;top:-34px}
+  .encendido .fosforo .fuego{opacity:1;transition:opacity .2s}
+
+  /* ---------- Llama (se usa en todas las velas) ---------- */
+  .fuego{width:36px;height:52px;pointer-events:none}
+  .fuego i{
+    position:absolute;left:50%;bottom:0;
+    width:20px;height:44px;margin-left:-10px;
+    border-radius:50% 50% 45% 45% / 65% 65% 35% 35%;
+    background:radial-gradient(60% 50% at 50% 75%, #fff8d8 0%, #ffd36b 35%, #ff8a2b 70%, rgba(255,90,20,0) 100%);
+    transform-origin:50% 100%;
+    animation:flama .18s ease-in-out infinite alternate;
+    filter:blur(.4px);
+  }
+  .fuego i:after{
+    content:"";position:absolute;left:50%;bottom:4px;width:8px;height:14px;margin-left:-4px;border-radius:50%;
+    background:rgba(120,170,255,.55);filter:blur(1.5px);
+  }
+  .fuego:before{
+    content:"";position:absolute;left:50%;bottom:6px;width:120px;height:120px;margin:0 0 -50px -60px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,190,90,.45), rgba(255,140,50,0) 65%);
+    animation:halo 2.6s ease-in-out infinite;
+  }
+  @keyframes flama{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.94,1.06) rotate(2deg)}}
+  @keyframes halo{50%{opacity:.7;transform:scale(1.08)}}
+
+  /* ---------- Las 7 velitas ---------- */
+  .contador{margin-top:12px;display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:800;font-size:13px}
+  .camino{
+    position:relative;
+    width:100%;
+    height:300px;
+    margin-top:12px;
+  }
+  .vela{
+    position:absolute;
+    width:44px;height:130px;
+    margin-left:-22px;
+    border:0;padding:0;background:none;
+    cursor:pointer;
+  }
+  .vela .cuerpo{
+    position:absolute;left:8px;bottom:0;width:28px;height:var(--h,80px);
+    border-radius:6px 6px 4px 4px;
+    background:linear-gradient(90deg, #fffaf0, #f1e2c8 60%, #d9c4a0);
+    box-shadow:inset 0 6px 8px -6px rgba(0,0,0,.25);
+  }
+  .vela .cuerpo:before{content:"";position:absolute;left:50%;top:-8px;width:2px;height:9px;margin-left:-1px;background:#3b2a1c;border-radius:1px}
+  .vela .cuerpo:after{
+    content:"";position:absolute;left:5px;top:6px;width:6px;height:18px;border-radius:3px;background:rgba(255,255,255,.7);
+  }
+  .vela .fuego{position:absolute;left:4px;bottom:calc(var(--h,80px) + 2px);opacity:0;transform:scale(.2);transform-origin:50% 100%;transition:opacity .35s, transform .5s cubic-bezier(.3,1.6,.5,1)}
+  .vela.prendida .fuego{opacity:1;transform:none}
+  .vela.prendida .cuerpo{box-shadow:inset 0 6px 8px -6px rgba(0,0,0,.25), 0 -10px 30px -6px rgba(255,170,80,.55)}
+  .vela:not(.prendida) .cuerpo{animation:espera 2.2s ease-in-out infinite}
+  @keyframes espera{50%{filter:brightness(1.12)}}
+  .vela .num{position:absolute;left:-20px;right:-20px;bottom:-22px;white-space:nowrap;font-family:"Caveat",cursive;font-size:18px;color:var(--suave)}
+
+  /* Foto que sale de cada velita */
+  .polaroid{
+    position:fixed;
+    z-index:6;
+    top:0;right:0;bottom:0;left:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:rgba(8,4,12,.72);
+    animation:fundido .35s ease;
+  }
+  @keyframes fundido{from{opacity:0}}
+  .polaroid .abanico{position:relative;width:min(92vw, 400px);height:min(86vw, 370px)}
+  .polaroid .mes{margin-top:10px;font-family:"Caveat",cursive;font-size:30px;color:var(--oro)}
+  .polaroid .marco{
+    position:absolute;
+    top:4%;
+    width:60%;
+    animation-fill-mode:both;
+    padding:10px 10px 40px;
+    background:#fffdf8;
+    border-radius:4px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.8);
+    transform:rotate(var(--r,-3deg));
+    animation:sube-foto .6s cubic-bezier(.3,1.4,.5,1);
+  }
+  @keyframes sube-foto{from{transform:translateY(90px) scale(.6) rotate(0);opacity:0}to{transform:rotate(var(--r,-3deg))}}
+  .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee}
+  .polaroid .pie{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:"Caveat",cursive;font-size:23px;color:#4a2a1a}
+  .polaroid small{margin-top:16px;color:var(--suave);font-size:13px}
+
+  /* ---------- La velita por nosotros ---------- */
+  .grande{
+    position:relative;
+    width:110px;height:240px;
+    margin-top:12px;
+    border:0;padding:0;background:none;
+    cursor:pointer;
+    -webkit-touch-callout:none;
+  }
+  .grande .cuerpo{
+    position:absolute;left:20px;bottom:0;width:70px;height:170px;border-radius:10px 10px 6px 6px;
+    background:linear-gradient(90deg, #fff3e6, #f6d6c2 55%, #d9a98f);
+  }
+  .grande .cuerpo:before{content:"";position:absolute;left:50%;top:-12px;width:3px;height:13px;margin-left:-1.5px;background:#3b2a1c}
+  .grande .cuerpo span{position:absolute;left:0;right:0;top:56px;font-family:"Caveat",cursive;font-size:22px;line-height:1.05;color:#9a4a3a}
+  .grande .fuego{position:absolute;left:37px;bottom:172px;opacity:0;transform:scale(.2);transform-origin:50% 100%;transition:opacity .4s, transform .7s cubic-bezier(.3,1.6,.5,1)}
+  .grande.prendida .fuego{opacity:1;transform:scale(1.5)}
+  .grande svg{position:absolute;left:50%;bottom:-8px;width:150px;height:150px;margin-left:-75px;transform:rotate(-90deg);pointer-events:none}
+  .grande circle{fill:none;stroke-width:5}
+  .grande .fondo-aro{stroke:rgba(255,255,255,.12)}
+  .grande .aro{stroke:var(--oro);stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440}
+  .grande.prendida svg{opacity:0;transition:opacity .5s}
+  .deseo{min-height:2.8em;margin:20px 0 0;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;max-width:26ch}
+
+  /* ---------- Carta ---------- */
+  .carta{
+    width:100%;
+    padding:22px 20px 16px;
+    border-radius:16px;
+    background:linear-gradient(180deg, #fff8ee, #f6e6d2);
+    color:#3a2418;
+    text-align:left;
+    box-shadow:0 0 60px -10px rgba(255,160,70,.35), 0 30px 60px -24px rgba(0,0,0,.8);
+  }
+  .carta .pagina{
+    min-height:240px;
+    max-height:56vh;
+    overflow:auto;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:16.5px;
+    line-height:1.6;
+    -webkit-user-select:text;
+            user-select:text;
+  }
+  .carta .pagina.anim{animation:entra .5s ease}
+  .carta .pagina p{margin:0 0 12px}
+  .carta .controles{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .carta .controles button{border:0;background:#3a2418;color:#fff;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer}
+  .carta .controles button:disabled{opacity:.25}
+  .puntos{display:flex;gap:6px}
+  .puntos i{width:7px;height:7px;border-radius:50%;background:rgba(58,36,24,.2)}
+  .puntos i.on{background:#c0612c}
+  .velitas-carta{margin-bottom:10px;font-size:22px;letter-spacing:4px}
+
+  /* ---------- Final ---------- */
+  .collage{position:relative;width:260px;height:250px;margin:4px 0 6px}
+  .collage img{
+    position:absolute;width:130px;height:160px;object-fit:cover;
+    border:6px solid #fffdf8;border-bottom-width:22px;border-radius:3px;
+    box-shadow:0 16px 30px -12px rgba(0,0,0,.8);
+    animation:cae-foto .8s cubic-bezier(.3,1.4,.5,1) both;
+  }
+  @keyframes cae-foto{from{opacity:0;transform:translateY(-40px) rotate(0) scale(.7)}}
+  .te-amo{font-family:"Caveat",cursive;font-size:50px;line-height:1;color:var(--oro);text-shadow:0 0 24px rgba(255,190,90,.6);margin-top:6px}
+  .final-txt{margin:8px 0 0;font-family:"Fraunces",Georgia,serif;font-size:16px;line-height:1.5;max-width:30ch}
+  .firma{margin-top:8px;font-family:"Caveat",cursive;font-size:24px;color:var(--suave)}
+  .acciones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .acciones .btn{margin-top:14px;padding:11px 18px}
+
+  /* Galería */
+  .galeria{
+    position:fixed;top:0;right:0;bottom:0;left:0;z-index:8;
+    background:rgba(8,4,12,.94);
+    overflow:auto;
+    -webkit-overflow-scrolling:touch;
+    padding:max(18px, env(safe-area-inset-top)) 14px 30px;
+    animation:fundido .3s ease;
+  }
+  .galeria .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:520px;margin:0 auto}
+  .galeria .rejilla img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:pointer}
+  .galeria .arriba{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto 12px}
+  .galeria h2{font-size:20px}
+  .cerrar{border:0;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+  .visor{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;padding:16px}
+  .visor img{max-width:100%;max-height:90vh;border-radius:8px}
+
+  .musica{
+    position:fixed;z-index:7;
+    top:max(12px, env(safe-area-inset-top));right:12px;
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.3);color:#fff;font-size:18px;cursor:pointer;
+  }
+  [hidden]{display:none !important}
+
+  @media (max-height:680px){
+    .camino{height:250px}
+    .collage{transform:scale(.82);margin:-14px 0 -16px}
+    .te-amo{font-size:42px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important}
+  }
+</style>
+</head>
+<body>
+<div class="cielo" id="cielo"></div>
+<div class="estrellas" id="estrellas" aria-hidden="true"></div>
+<canvas id="chispas" aria-hidden="true"></canvas>
+<button class="musica" id="musica" type="button" aria-label="Silenciar la música" hidden>🔊</button>
+
+<main class="escena">
+
+  <!-- 0. Inicio -->
+  <section class="paso" id="p0">
+    <div class="fecha">7 de diciembre ✨</div>
+    <h1>Hoy es Día<br>de las Velitas</h1>
+    <p class="sub">Llevamos 5 meses y este es nuestro primero. Esta noche quiero prender unas velitas contigo.</p>
+    <div class="fosforo" aria-hidden="true">
+      <div class="palo"></div><div class="cabeza"></div>
+      <div class="fuego"><i></i></div>
+    </div>
+    <button class="btn" id="prender" type="button">🔥 Prender el fósforo</button>
+  </section>
+
+  <!-- 1. Las 7 velitas -->
+  <section class="paso" id="p1" hidden>
+    <h2>Cinco velitas, una por cada mes juntos</h2>
+    <p class="sub">Toca cada velita para prenderla.</p>
+    <div class="contador" id="contador">0 / 5 velitas</div>
+    <div class="camino" id="camino"></div>
+    <button class="btn" id="aGrande" type="button" hidden>Falta una más… ✨</button>
+  </section>
+
+  <!-- 2. La velita por nosotros -->
+  <section class="paso" id="p2" hidden>
+    <h2>Y esta velita…</h2>
+    <p class="sub">Mantenla presionada hasta que se prenda, y piensa en algo bonito.</p>
+    <button class="grande" id="grande" type="button" aria-label="Mantén presionado para prender la velita por nosotros">
+      <svg viewBox="0 0 150 150" aria-hidden="true"><circle class="fondo-aro" cx="75" cy="75" r="70"/><circle class="aro" id="aro" cx="75" cy="75" r="70"/></svg>
+      <div class="cuerpo"><span>por<br>nosotros</span></div>
+      <div class="fuego"><i></i></div>
+    </button>
+    <p class="deseo" id="deseo">&nbsp;</p>
+    <button class="btn" id="aCarta" type="button" hidden>Tengo una carta para ti 💌</button>
+  </section>
+
+  <!-- 3. Carta -->
+  <section class="paso" id="p3" hidden>
+    <div class="carta">
+      <div class="velitas-carta" aria-hidden="true">🕯️ 🕯️ 🕯️</div>
+      <div class="pagina" id="pagina"></div>
+      <div class="controles">
+        <button id="ant" type="button" aria-label="Página anterior">‹</button>
+        <div class="puntos" id="puntos"></div>
+        <button id="sig" type="button" aria-label="Página siguiente">›</button>
+      </div>
+    </div>
+    <button class="btn" id="aFinal" type="button" hidden>🕯️</button>
+  </section>
+
+  <!-- 4. Final -->
+  <section class="paso" id="p4" hidden>
+    <div class="collage" id="collage"></div>
+    <div class="te-amo">Te amo</div>
+    <p class="final-txt" id="finalTxt"></p>
+    <div class="firma" id="firma"></div>
+    <div class="acciones">
+      <button class="btn" id="verFotos" type="button">📸 Nuestras fotos</button>
+      <button class="btn claro" id="deNuevo" type="button">Volver a prender</button>
+    </div>
+  </section>
+</main>
+
+<div class="galeria" id="galeria" hidden>
+  <div class="arriba"><h2>Nuestros recuerdos 🕯️</h2><button class="cerrar" id="cerrarGaleria" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="rejilla" id="rejilla"></div>
+</div>
+<div class="visor" id="visor" hidden><img id="visorImg" alt=""></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===================================================================
+  //  EDITA AQUÍ
+  // ===================================================================
+  var CONFIG = {
+    firma: "— Felipe 🕯️",
+    totalFotos: 15,           // fotos/01.jpg … fotos/15.jpg
+    // 5 velitas, una por cada mes juntos; cada una muestra 3 fotos
+    velitas: [
+      {txt: "el comienzo", fotos: [1, 8, 2]},
+      {txt: "las aventuras", fotos: [3, 13, 5]},
+      {txt: "los días de sol", fotos: [4, 9, 10]},
+      {txt: "los besos", fotos: [6, 11, 12]},
+      {txt: "y lo que viene", fotos: [7, 14, 15]}
+    ],
+    deseo: "Que nos pasen cosas maravillosas, juntos y en nuestros propios sueños. ✨",
+    paginas: [
+      "Hoy, para mí, el Día de las Velitas suele ser un día común. Normalmente encendía velas por tradición, sin verdadera intención. Solo una vez lo hice con propósito: el año pasado, cuando estaba empezando a cambiar, y creo que funcionó. Desde entonces mi visión de vida cambió y he logrado muchas cosas.",
+      "Pero esta carta no es para hablar de eso; es para decirte que hoy es un día especial porque sería nuestro primer Día de las Velitas, y espero que no sea el último, sino el primero de muchos.",
+      "Sé que suena muy cursi decir esto, pero a pesar de todo lo que ha implicado este inicio y de haber pasado por tantas emociones, te has vuelto una persona muy especial en mi vida. He aprendido muchísimo de ti y, aunque no lo creas, me has vuelto una mejor persona.",
+      "Y si por alguna razón este es el único año en el que prendemos velitas juntos, siempre te voy a recordar con mucho cariño; aunque claramente la idea es que no sea el único, que sean muchos años más y que cada uno sea especial, porque vamos a lograr cosas juntos y también cada uno en sus metas personales.",
+      "Créeme que escribir esta carta me da algo de miedo porque expreso mucha cursilería, pero al final creo que me gusta. Sé que hoy también es un día especial para ti por muchas cosas que me has contado, y el propósito de esta carta se resume en dos cosas: intencionar que nos pasen cosas maravillosas —tanto en conjunto como en nuestros proyectos propios— y que sonrías hoy.",
+      "En serio quiero que tus navidades sean felices, como algún día lo fueron las mías, porque creo que todos merecemos navidades bonitas que siempre podamos recordar. Sé que puede sonar como si nunca las hubieras tenido, pero según lo que me has contado últimamente, no ha sido así, y la idea es que ese recuerdo de felicidad sea reciente.",
+      "Quizá son muchas palabras locas, pero en resumidas cuentas quería decirte que te amo, y que hoy una velita va por nosotros y por que todo se cumpla."
+    ],
+    final: "Hoy una velita va por nosotros y por que todo se cumpla. 🕯️"
+  };
+  // ===================================================================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function azar(a, b){ return a + Math.random() * (b - a); }
+  function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function foto(n){ return "fotos/" + (n < 10 ? "0" : "") + n + ".jpg"; }
+  function sesionAudio(tipo){ try { if (navigator.audioSession) navigator.audioSession.type = tipo; } catch(e){} }
+  sesionAudio("playback");
+
+  $("finalTxt").textContent = CONFIG.final;
+  $("firma").textContent = CONFIG.firma;
+
+  // Estrellas
+  (function(){
+    for (var i = 0; i < 70; i++){
+      var s = document.createElement("i");
+      s.style.left = azar(0, 100) + "%";
+      s.style.top = azar(0, 55) + "%";
+      s.style.animationDelay = azar(0, 3.4) + "s";
+      $("estrellas").appendChild(s);
+    }
+  })();
+  function calor(v){ $("cielo").style.setProperty("--calor", String(v)); }
+
+  // Fotos precargadas
+  for (var k = 1; k <= 15; k++){ var im = new Image(); im.src = foto(k); }
+
+  // ===================================================================
+  //  Sonido
+  // ===================================================================
+  var musica = new Audio("musica.mp3");
+  musica.loop = true;
+  musica.preload = "auto";
+  musica.setAttribute("playsinline", "");
+  var silencio = false;
+  function sonarMusica(){
+    var p = musica.play();
+    if (p && p.catch) p.catch(function(){});
+    $("musica").hidden = false;
+  }
+  $("musica").addEventListener("click", function(){
+    silencio = !silencio;
+    if (silencio){ musica.pause(); this.textContent = "🔈"; this.setAttribute("aria-label", "Poner la música"); }
+    else { sonarMusica(); this.textContent = "🔊"; this.setAttribute("aria-label", "Silenciar la música"); }
+  });
+
+  var ac = null;
+  function audio(){
+    if (!ac){ try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; } }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function campanita(f, cuando, vol){
+    var a = audio(); if (!a) return;
+    var t = a.currentTime + (cuando || 0);
+    var g = a.createGain(); g.connect(a.destination);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol || .12, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0005, t + 1.6);
+    [[1, 1], [2, .3], [3.01, .1]].forEach(function(x){
+      var o = a.createOscillator(), gg = a.createGain();
+      o.frequency.value = f * x[0]; gg.gain.value = x[1];
+      o.connect(gg); gg.connect(g); o.start(t); o.stop(t + 1.65);
+    });
+  }
+  function raspar(){
+    // el "fsss" del fósforo: ruido corto filtrado
+    var a = audio(); if (!a) return;
+    var n = Math.floor(a.sampleRate * .5), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+    var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = buf; f.type = "bandpass"; f.frequency.value = 2500; f.Q.value = .8; g.gain.value = .35;
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+  }
+  var NOTAS = [587.33, 659.25, 739.99, 880, 987.77, 1174.66, 1318.51];
+
+  // ===================================================================
+  //  Chispitas (canvas)
+  // ===================================================================
+  var cv = $("chispas"), cx = cv.getContext("2d"), W = 0, H = 0, parts = [];
+  function medir(){
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  medir(); window.addEventListener("resize", medir);
+  function chispas(x, y, n){
+    if (reduce) return;
+    for (var i = 0; i < n; i++){
+      parts.push({x: x, y: y, vx: azar(-1.6, 1.6), vy: azar(-3.4, -.6), v: 1, r: azar(1, 2.6)});
+    }
+  }
+  var brasas = false;
+  (function bucle(){
+    cx.clearRect(0, 0, W, H);
+    if (brasas && !reduce && Math.random() < .2) parts.push({x: azar(0, W), y: H + 5, vx: azar(-.3, .3), vy: azar(-1.2, -.5), v: 1, r: azar(1, 2.2), lento: true});
+    for (var i = parts.length - 1; i >= 0; i--){
+      var p = parts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (!p.lento) p.vy += .06;
+      p.v -= p.lento ? .004 : .018;
+      if (p.v <= 0){ parts.splice(i, 1); continue; }
+      cx.globalAlpha = p.v;
+      cx.fillStyle = p.lento ? "#ffb35c" : "#ffe3a0";
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(bucle);
+  })();
+
+  // ===================================================================
+  //  Pasos
+  // ===================================================================
+  var actual = "p0";
+  function ir(id, luego){
+    var v = $(actual);
+    v.classList.add("sale");
+    setTimeout(function(){
+      v.hidden = true; v.classList.remove("sale");
+      $(id).hidden = false; actual = id;
+      if (luego) luego();
+    }, reduce ? 0 : 520);
+  }
+
+  // 0. El fósforo
+  $("prender").addEventListener("click", function(){
+    if (this.disabled) return;
+    this.disabled = true;
+    audio();
+    raspar();
+    sonarMusica();
+    vibrar(40);
+    $("p0").classList.add("encendido");
+    calor(.12);
+    var r = document.querySelector(".fosforo").getBoundingClientRect();
+    chispas(r.left + 8, r.top + 10, 18);
+    setTimeout(function(){ ir("p1", armarCamino); }, reduce ? 200 : 1400);
+  });
+
+  // 1. Las 7 velitas
+  var prendidas = 0, fotoAbierta = false;
+  function armarCamino(){
+    var c = $("camino");
+    if (c.children.length) return;
+    // en dos filas: 3 atrás, 2 adelante
+    var pos = [[16, 8], [50, 2], [84, 8], [33, 50], [67, 50]];
+    var altos = [78, 100, 84, 90, 76];
+    pos.forEach(function(p, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "vela";
+      b.style.left = p[0] + "%";
+      b.style.top = p[1] + "%";
+      b.style.setProperty("--h", altos[i] + "px");
+      b.setAttribute("aria-label", "Prender la velita del mes " + (i + 1));
+      b.innerHTML = '<div class="cuerpo"></div><div class="fuego"><i></i></div><div class="num">mes ' + (i + 1) + '</div>';
+      b.addEventListener("click", function(){ prender(b, i); });
+      c.appendChild(b);
+    });
+  }
+  function prender(b, i){
+    if (b.classList.contains("prendida") || fotoAbierta) return;
+    b.classList.add("prendida");
+    prendidas++;
+    campanita(NOTAS[i % NOTAS.length], 0, .12);
+    vibrar(20);
+    calor(.12 + prendidas * .06);
+    var r = b.getBoundingClientRect();
+    chispas(r.left + r.width / 2, r.bottom - parseInt(b.style.getPropertyValue("--h"), 10) - 20, 12);
+    $("contador").textContent = prendidas + " / 5 velitas";
+    setTimeout(function(){ mostrarFoto(i); }, reduce ? 0 : 550);
+  }
+  function mostrarFoto(i){
+    fotoAbierta = true;
+    var m = document.createElement("div");
+    m.className = "polaroid";
+    var v = CONFIG.velitas[i];
+    m.innerHTML = '<div class="abanico"></div><div class="mes"></div><small>toca para seguir</small>';
+    var ab = m.querySelector(".abanico");
+    var giros = [-9, 8, -2], corr = [-18, 18, 0];
+    v.fotos.forEach(function(n, j){
+      var mk = document.createElement("div");
+      mk.className = "marco";
+      mk.style.setProperty("--r", giros[j] + "deg");
+      mk.style.left = (20 + corr[j]) + "%";
+      mk.style.animationDelay = (j * .18) + "s";
+      mk.innerHTML = '<img alt="Nosotros"><div class="pie"></div>';
+      mk.querySelector("img").src = foto(n);
+      if (j === 2) mk.querySelector(".pie").textContent = v.txt;
+      ab.appendChild(mk);
+    });
+    m.querySelector(".mes").textContent = "Mes " + (i + 1) + " 🕯️";
+    document.body.appendChild(m);
+    // En celular el toque que prendió la vela puede llegar aquí: se ignora el primer instante
+    var desde = Date.now();
+    m.addEventListener("click", function cerrar(){
+      if (Date.now() - desde < 600) return;
+      m.removeEventListener("click", cerrar);
+      if (m.parentNode) m.parentNode.removeChild(m);
+      fotoAbierta = false;
+      if (prendidas >= 5 && $("aGrande").hidden){
+        $("contador").textContent = "🕯️ 5 meses, 5 velitas prendidas";
+        $("aGrande").hidden = false;
+        [0, 2, 4, 6].forEach(function(n, j){ campanita(NOTAS[n], j * .12, .1); });
+      }
+    });
+  }
+
+  // 2. La velita por nosotros (mantener presionado)
+  $("aGrande").addEventListener("click", function(){ ir("p2"); });
+  (function(){
+    var g = $("grande"), aro = $("aro"), L = 440, DUR = 2200, t0 = 0, activo = false, hecho = false, raf = 0;
+    function pintar(p){ aro.style.strokeDashoffset = String(L * (1 - p)); }
+    function paso(t){
+      if (!activo) return;
+      var p = Math.min(1, (t - t0) / DUR);
+      pintar(p);
+      if (Math.random() < .3){ var r = g.getBoundingClientRect(); chispas(r.left + r.width / 2, r.bottom - 180, 1); }
+      if (p >= 1){ activo = false; listo(); return; }
+      raf = requestAnimationFrame(paso);
+    }
+    function listo(){
+      hecho = true;
+      g.classList.add("prendida");
+      g.setAttribute("aria-label", "La velita por nosotros está prendida");
+      calor(.7);
+      brasas = true;
+      vibrar([30, 50, 30, 50, 90]);
+      [587.33, 739.99, 880, 1174.66].forEach(function(f, i){ campanita(f, i * .14, .12); });
+      var r = g.getBoundingClientRect();
+      chispas(r.left + r.width / 2, r.bottom - 200, 40);
+      $("deseo").textContent = CONFIG.deseo;
+      setTimeout(function(){ $("aCarta").hidden = false; }, reduce ? 0 : 1800);
+    }
+    g.addEventListener("pointerdown", function(e){
+      if (hecho) return;
+      e.preventDefault();
+      audio();
+      try { g.setPointerCapture(e.pointerId); } catch(err){}
+      activo = true; t0 = performance.now();
+      raf = requestAnimationFrame(paso);
+    });
+    function soltar(){
+      if (!activo) return;
+      activo = false; cancelAnimationFrame(raf); pintar(0);
+      $("deseo").textContent = "Sin soltar… un poquito más 🤍";
+    }
+    g.addEventListener("pointerup", soltar);
+    g.addEventListener("pointercancel", soltar);
+    g.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+    g.addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && !hecho){ e.preventDefault(); listo(); } });
+  })();
+
+  // 3. Carta
+  var pag = 0, total = CONFIG.paginas.length;
+  for (var d = 0; d < total; d++) $("puntos").appendChild(document.createElement("i"));
+  function pintarPagina(){
+    var el = $("pagina");
+    el.classList.remove("anim"); void el.offsetWidth; el.classList.add("anim");
+    el.innerHTML = "";
+    var p = document.createElement("p");
+    p.textContent = CONFIG.paginas[pag];
+    el.appendChild(p);
+    el.scrollTop = 0;
+    $("ant").disabled = pag === 0;
+    $("sig").disabled = pag === total - 1;
+    var ds = $("puntos").children;
+    for (var i = 0; i < ds.length; i++) ds[i].className = i === pag ? "on" : "";
+    if (pag === total - 1){
+      $("aFinal").textContent = "🕯️ Prender nuestra última velita";
+      setTimeout(function(){ $("aFinal").hidden = false; }, 900);
+    }
+  }
+  $("aCarta").addEventListener("click", function(){ ir("p3"); pintarPagina(); });
+  $("ant").addEventListener("click", function(){ if (pag > 0){ pag--; pintarPagina(); } });
+  $("sig").addEventListener("click", function(){ if (pag < total - 1){ pag++; pintarPagina(); campanita(NOTAS[pag % NOTAS.length], 0, .05); } });
+  (function(){
+    var x0 = null, el = $("pagina");
+    el.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    el.addEventListener("touchend", function(e){
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (dx < -50 && pag < total - 1){ pag++; pintarPagina(); }
+      else if (dx > 50 && pag > 0){ pag--; pintarPagina(); }
+    });
+  })();
+
+  // 4. Final
+  $("aFinal").addEventListener("click", function(){
+    ir("p4", function(){
+      var c = $("collage");
+      if (!c.children.length){
+        var sel = [8, 10, 12, 14], pos = [[0, 10, -8], [128, 0, 6], [20, 86, 5], [112, 92, -6]];
+        sel.forEach(function(n, i){
+          var im = document.createElement("img");
+          im.src = foto(n); im.alt = "";
+          im.style.left = pos[i][0] + "px"; im.style.top = pos[i][1] + "px";
+          im.style.transform = "rotate(" + pos[i][2] + "deg)";
+          im.style.animationDelay = (i * .25) + "s";
+          c.appendChild(im);
+        });
+      }
+      calor(.9);
+      var w = window.innerWidth;
+      for (var i = 0; i < 6; i++) (function(i){ setTimeout(function(){ chispas(azar(w * .2, w * .8), azar(80, 260), 16); }, i * 300); })(i);
+      vibrar([40, 60, 40, 60, 120]);
+      [587.33, 739.99, 880, 1174.66, 1479.98].forEach(function(f, i){ campanita(f, i * .15, .11); });
+    });
+  });
+  $("deNuevo").addEventListener("click", function(){ location.reload(); });
+
+  // Galería
+  (function(){
+    var r = $("rejilla");
+    for (var n = 1; n <= CONFIG.totalFotos; n++){
+      (function(n){
+        var im = document.createElement("img");
+        im.loading = "lazy"; im.src = foto(n); im.alt = "Foto " + n;
+        im.addEventListener("click", function(){ $("visorImg").src = foto(n); $("visor").hidden = false; });
+        r.appendChild(im);
+      })(n);
+    }
+  })();
+  $("verFotos").addEventListener("click", function(){ $("galeria").hidden = false; });
+  $("cerrarGaleria").addEventListener("click", function(){ $("galeria").hidden = true; });
+  $("visor").addEventListener("click", function(){ $("visor").hidden = true; });
+})();
+</script>
+</body>
+</html>
