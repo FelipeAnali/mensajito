@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gracias por la pasta 🍝</title>
+<meta name="description" content="Una receta de gratitud, con salsa de tomate y mucho amor.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🍝 Gracias por la pasta de ayer">
+<meta property="og:description" content="Cocina conmigo: hay algo para ti al final del plato ❤️">
+<meta property="og:url" content="https://felipeanali.github.io/mensajito/pasta/">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/pasta/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b8322a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo:#c8372d;
+    --rojo-2:#a92a22;
+    --tomate:#e2492f;
+    --crema:#fff7ea;
+    --pasta:#f4cf6c;
+    --pasta-2:#e7b84a;
+    --albahaca:#3f8f3a;
+    --tinta:#3b2418;
+    --suave:#7a5a48;
+  }
+  *{box-sizing:border-box}
+  button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit}
+  html,body{margin:0;height:100%}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    color:var(--tinta);
+    font-family:"Nunito",system-ui,-apple-system,sans-serif;
+    -webkit-text-size-adjust:100%;
+            text-size-adjust:100%;
+    overflow:hidden;
+    -webkit-user-select:none;
+            user-select:none;
+    /* mantel de cuadros */
+    background-color:#fbefe3;
+    background-image:
+      linear-gradient(90deg, rgba(200,55,45,.16) 50%, transparent 50%),
+      linear-gradient(rgba(200,55,45,.16) 50%, transparent 50%);
+    background-size:44px 44px;
+  }
+  .escena{
+    position:fixed;top:0;right:0;bottom:0;left:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  }
+  .tarjeta{
+    width:100%;
+    max-width:420px;
+    max-height:100%;
+    overflow:auto;
+    padding:22px 18px 20px;
+    border-radius:26px;
+    background:var(--crema);
+    box-shadow:0 30px 60px -28px rgba(90,20,10,.55), 0 0 0 6px rgba(255,255,255,.55);
+    text-align:center;
+  }
+  .paso{display:flex;flex-direction:column;align-items:center;animation:entra .6s cubic-bezier(.2,.8,.2,1)}
+  .paso[hidden]{display:none}
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:700;margin:0;color:var(--rojo-2)}
+  h1{font-size:30px;line-height:1.15}
+  h2{font-size:22px;line-height:1.2}
+  .num-paso{font-family:"Caveat",cursive;font-size:22px;color:var(--suave);margin-bottom:2px}
+  .sub{margin:8px 0 0;color:var(--suave);font-size:15px;line-height:1.5;max-width:32ch;font-weight:700}
+  .grande-emoji{font-size:84px;line-height:1;margin:10px 0 0;animation:flota 2.6s ease-in-out infinite}
+  @keyframes flota{50%{transform:translateY(-8px) rotate(-4deg)}}
+  .btn{
+    margin-top:16px;
+    border:0;border-radius:999px;
+    padding:13px 24px;
+    background:linear-gradient(135deg, var(--tomate), var(--rojo-2));
+    color:#fff;
+    font-weight:800;font-size:15.5px;
+    cursor:pointer;
+    box-shadow:0 12px 24px -10px rgba(169,42,34,.8);
+  }
+  .btn.claro{background:#fff;color:var(--rojo-2);box-shadow:0 8px 18px -10px rgba(0,0,0,.4);border:2px solid rgba(200,55,45,.25)}
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible,.cocina:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+  .link{margin-top:10px;border:0;background:none;color:var(--suave);text-decoration:underline;font-size:13px;cursor:pointer}
+
+  /* ---------- La cocina (SVG) ---------- */
+  .cocina{
+    width:min(78vw, 300px);
+    height:min(78vw, 300px);
+    margin-top:12px;
+    touch-action:none;
+    cursor:pointer;
+    display:block;
+  }
+  .barra{width:80%;height:12px;margin-top:12px;border-radius:999px;background:rgba(200,55,45,.14);overflow:hidden}
+  .barra i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg, var(--pasta), var(--tomate));transition:width .15s linear}
+  .estado{min-height:1.4em;margin-top:8px;font-weight:800;color:var(--rojo-2);font-size:15px}
+  .llama{opacity:0;transition:opacity .6s}
+  .prendida .llama{opacity:1}
+  .llama circle{animation:llama .25s ease-in-out infinite alternate}
+  @keyframes llama{to{stroke-width:9;opacity:.75}}
+  .burbuja{animation:burbuja 1.4s ease-out infinite}
+  @keyframes burbuja{0%{transform:scale(.2);opacity:0}30%{opacity:.9}100%{transform:scale(1.2);opacity:0}}
+  .hebra{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.4s ease}
+  .echada .hebra{stroke-dashoffset:0}
+  .hoja{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+  @keyframes pop{from{transform:scale(0)}}
+  .hoja, .queso{transform-box:fill-box;transform-origin:center}
+  .queso{animation:cae-queso .6s ease-out both}
+  @keyframes cae-queso{from{opacity:0;transform:translateY(-30px)}}
+
+  .particula{position:fixed;z-index:20;pointer-events:none;font-size:22px;animation:sube 1.3s ease-out forwards}
+  @keyframes sube{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x,0),-90px) scale(1.2)}}
+
+  /* ---------- Carta ---------- */
+  .carta{width:100%;text-align:left}
+  .carta .pagina{
+    min-height:230px;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-user-select:text;
+            user-select:text;
+  }
+  .carta .pagina.anim{animation:entra .45s ease}
+  .carta .pagina p{margin:0}
+  .carta .controles{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+  .carta .controles button{border:0;background:var(--rojo-2);color:#fff;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer}
+  .carta .controles button:disabled{opacity:.25}
+  .carta .controles button:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+  .puntos{display:flex;gap:6px}
+  .puntos i{width:7px;height:7px;border-radius:50%;background:rgba(169,42,34,.2)}
+  .puntos i.on{background:var(--rojo-2)}
+  .cabeza-carta{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:"Caveat",cursive;font-size:26px;color:var(--rojo-2)}
+
+  /* ---------- Final ---------- */
+  .te-amo{font-family:"Caveat",cursive;font-size:62px;line-height:1;color:var(--rojo);margin-top:6px}
+  .final-txt{margin:8px 0 0;font-family:"Fraunces",Georgia,serif;font-size:17px;line-height:1.5;max-width:28ch}
+  .firma{margin-top:10px;font-family:"Caveat",cursive;font-size:26px;color:var(--suave)}
+
+  .musica{
+    position:fixed;z-index:10;
+    top:max(12px, env(safe-area-inset-top));right:12px;
+    width:44px;height:44px;border-radius:50%;
+    border:0;background:#fff;color:var(--rojo-2);font-size:18px;cursor:pointer;
+    box-shadow:0 6px 14px -6px rgba(0,0,0,.4);
+  }
+  [hidden]{display:none !important}
+  @media (max-height:640px){
+    .cocina{width:min(64vw, 240px);height:min(64vw, 240px)}
+    .grande-emoji{font-size:64px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important}
+  }
+</style>
+</head>
+<body>
+<button class="musica" id="musica" type="button" aria-label="Silenciar la música" hidden>🔊</button>
+
+<main class="escena">
+  <div class="tarjeta" id="tarjeta">
+
+    <!-- 0. Inicio -->
+    <section class="paso" id="p0">
+      <div class="grande-emoji" aria-hidden="true">🍝</div>
+      <h1>Ayer me diste pasta…</h1>
+      <p class="sub">Pasta con salsa de tomate. Te quedó deliciosa. Y hoy quiero darte las gracias como mejor sé: cocinando contigo.</p>
+      <button class="btn" id="empezar" type="button">Vamos a cocinar 👩‍🍳</button>
+    </section>
+
+    <!-- 1-4. La cocina -->
+    <section class="paso" id="pCocina" hidden>
+      <div class="num-paso" id="numPaso"></div>
+      <h2 id="tituloPaso"></h2>
+      <p class="sub" id="subPaso"></p>
+      <svg class="cocina" id="cocina" viewBox="0 0 320 320" role="img" aria-label="La cocina">
+        <defs>
+          <radialGradient id="gAgua" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#d8f0ff"/><stop offset="1" stop-color="#8cc6ea"/></radialGradient>
+          <radialGradient id="gAcero" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f1f3f6"/><stop offset=".7" stop-color="#b9c0c9"/><stop offset="1" stop-color="#8c939c"/></radialGradient>
+          <radialGradient id="gSalsa" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f0603f"/><stop offset=".7" stop-color="#cf3a26"/><stop offset="1" stop-color="#a5281b"/></radialGradient>
+          <clipPath id="dentroOlla"><circle cx="160" cy="160" r="108"/></clipPath>
+          <radialGradient id="gPlato" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ebe4da"/></radialGradient>
+        </defs>
+
+        <!-- Olla -->
+        <g id="olla">
+          <circle cx="160" cy="160" r="150" fill="#2c2623"/>
+          <g class="llama" id="llama"><circle cx="160" cy="160" r="138" fill="none" stroke="#ff8a2a" stroke-width="6" stroke-dasharray="10 8"/></g>
+          <circle cx="160" cy="160" r="126" fill="url(#gAcero)"/>
+          <circle cx="160" cy="160" r="110" fill="url(#gAgua)"/>
+          <g id="burbujas"></g>
+          <g id="hebras" clip-path="url(#dentroOlla)"></g>
+        </g>
+
+        <!-- Sartén con salsa -->
+        <g id="sarten" hidden>
+          <rect x="268" y="148" width="52" height="24" rx="10" fill="#3b2a22"/>
+          <circle cx="160" cy="160" r="128" fill="#2f2a27"/>
+          <circle cx="160" cy="160" r="114" id="salsa" fill="url(#gSalsa)"/>
+          <g id="trozos"></g>
+          <g id="cuchara">
+            <line x1="0" y1="0" x2="0" y2="-118" stroke="#b07a46" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="0" cy="0" rx="17" ry="22" fill="#c48a52"/>
+          </g>
+        </g>
+
+        <!-- Plato -->
+        <g id="plato" hidden>
+          <circle cx="160" cy="160" r="152" fill="url(#gPlato)"/>
+          <circle cx="160" cy="160" r="122" fill="none" stroke="#ddd3c6" stroke-width="2"/>
+          <g id="nido"></g>
+          <path d="M120 140 C130 110 175 104 196 126 C220 150 205 190 172 196 C138 202 112 176 120 140 Z" fill="url(#gSalsa)" opacity=".95"/>
+          <g id="espiral"><path id="espiralPath" d="" fill="none" stroke="#e7b84a" stroke-width="7" stroke-linecap="round"/></g>
+          <g id="decoracion"></g>
+          <g id="tenedor" hidden>
+            <rect x="-4" y="-120" width="8" height="90" rx="4" fill="#9aa3ad"/>
+            <rect x="-14" y="-34" width="28" height="10" rx="4" fill="#9aa3ad"/>
+            <rect x="-14" y="-28" width="5" height="30" rx="2.5" fill="#b8c0c9"/>
+            <rect x="-5" y="-28" width="4" height="30" rx="2" fill="#b8c0c9"/>
+            <rect x="2" y="-28" width="4" height="30" rx="2" fill="#b8c0c9"/>
+            <rect x="9" y="-28" width="5" height="30" rx="2.5" fill="#b8c0c9"/>
+          </g>
+        </g>
+      </svg>
+      <div class="barra" id="barra" hidden><i id="barraIn"></i></div>
+      <div class="estado" id="estado" aria-live="polite"></div>
+      <button class="btn" id="accion" type="button" hidden></button>
+      <button class="link" id="ayuda" type="button" hidden>¿No te funciona? Toca aquí</button>
+    </section>
+
+    <!-- 5. Carta -->
+    <section class="paso" id="pCarta" hidden>
+      <div class="carta">
+        <div class="cabeza-carta"><span aria-hidden="true">🍝</span> Para ti</div>
+        <div class="pagina" id="pagina"></div>
+        <div class="controles">
+          <button id="ant" type="button" aria-label="Página anterior">‹</button>
+          <div class="puntos" id="puntos"></div>
+          <button id="sig" type="button" aria-label="Página siguiente">›</button>
+        </div>
+      </div>
+      <button class="btn" id="aFinal" type="button" hidden>❤️</button>
+    </section>
+
+    <!-- 6. Final -->
+    <section class="paso" id="pFinal" hidden>
+      <div class="grande-emoji" aria-hidden="true">🍝❤️</div>
+      <div class="te-amo">Te amo</div>
+      <p class="final-txt" id="finalTxt"></p>
+      <div class="firma" id="firma"></div>
+      <button class="btn claro" id="otraVez" type="button">Cocinar otra vez 🍅</button>
+    </section>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===================================================================
+  //  EDITA AQUÍ
+  // ===================================================================
+  var CONFIG = {
+    firma: "— Felipe 🍝",
+    final: "Gracias por lo de ayer. Y por la pasta, que me enamora cada vez.",
+    paginas: [
+      "Sé que la invitación de ayer salió de la nada, medio rara, pero quería dejar esto aquí porque ayer no se me notó tanto lo que sentía por dentro. Solo quiero darte las gracias y decirte que me emocionó un montón.",
+      "Te amo. Y más todavía cuando me das pasta, mi comida favorita. En serio, me mata eso: me enamora cada vez.",
+      "Me preguntas por qué no somos novios todavía. La verdad es que es más por miedo que por otra cosa. Con esto no justifico no pedirlo, obvio no. Yo ya estoy decidido, créeme, y ese miedo tiene fecha de caducidad, porque imagínate: eso sí o sí debe pasar. Yo mi palabra la cumplo.",
+      "Ya nos tratamos y nos vemos como novios, pero me frena esa incertidumbre de que hoy tengamos un día mágico y mañana digas adiós y te vayas. Es solo ese miedo tonto, aunque cada día se va haciendo más chiquito.",
+      "En serio te amo mucho. Me encanta estar contigo. Cada vez que me preguntas o me dices por qué estar juntos, la lista es larga: no estaría aquí ni insistiría si no viera lo que me gusta de ti. Para mí eres la mujer más hermosa, sin rodeos.",
+      "Era solo esto: agradecer lo de ayer y decirte que te amo."
+    ]
+  };
+  // ===================================================================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NS = "http://www.w3.org/2000/svg";
+  function azar(a, b){ return a + Math.random() * (b - a); }
+  function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function sesionAudio(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
+  sesionAudio("playback");
+  function el(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  $("finalTxt").textContent = CONFIG.final;
+  $("firma").textContent = CONFIG.firma;
+
+  // ===================================================================
+  //  Sonido
+  // ===================================================================
+  var musica = new Audio("musica.mp3");
+  musica.loop = true; musica.preload = "auto"; musica.setAttribute("playsinline", "");
+  var silencio = false;
+  function sonarMusica(){ var p = musica.play(); if (p && p.catch) p.catch(function(){}); $("musica").hidden = false; }
+  $("musica").addEventListener("click", function(){
+    silencio = !silencio;
+    if (silencio){ musica.pause(); this.textContent = "🔈"; this.setAttribute("aria-label", "Poner la música"); }
+    else { sonarMusica(); this.textContent = "🔊"; this.setAttribute("aria-label", "Silenciar la música"); }
+  });
+  var ac = null;
+  function audio(){
+    if (!ac){ try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; } }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function tono(f, dur, vol, tipo){
+    var a = audio(); if (!a) return;
+    var t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = tipo || "sine"; o.frequency.value = f;
+    o.connect(g); g.connect(a.destination);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol || .1, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0005, t + (dur || .3));
+    o.start(t); o.stop(t + (dur || .3) + .02);
+  }
+  function ruido(dur, vol, frec){
+    var a = audio(); if (!a) return;
+    var n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    var s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = b; f.type = "bandpass"; f.frequency.value = frec || 1200; g.gain.value = vol || .2;
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start();
+  }
+  function plop(){ var a = audio(); if (!a) return; var t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(180, t + .12); o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .15); o.start(t); o.stop(t + .16); }
+  function exito(){ [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ setTimeout(function(){ tono(f, .5, .09, "triangle"); }, i * 90); }); }
+
+  // ===================================================================
+  //  Ayudas
+  // ===================================================================
+  function particula(x, y, txt){
+    if (reduce) return;
+    var s = document.createElement("span");
+    s.className = "particula";
+    s.textContent = txt;
+    s.style.left = (x - 11) + "px"; s.style.top = (y - 11) + "px";
+    s.style.setProperty("--x", azar(-40, 40) + "px");
+    document.body.appendChild(s);
+    setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1400);
+  }
+  function aSvg(e){
+    var r = $("cocina").getBoundingClientRect();
+    return {x: (e.clientX - r.left) / r.width * 320, y: (e.clientY - r.top) / r.height * 320};
+  }
+  function aPantalla(x, y){
+    var r = $("cocina").getBoundingClientRect();
+    return {x: r.left + x / 320 * r.width, y: r.top + y / 320 * r.height};
+  }
+  function mostrar(id){
+    ["p0", "pCocina", "pCarta", "pFinal"].forEach(function(p){ $(p).hidden = p !== id; });
+    $("tarjeta").scrollTop = 0;
+  }
+  function textos(n, t, s){
+    $("numPaso").textContent = n;
+    $("tituloPaso").textContent = t;
+    $("subPaso").textContent = s;
+    var sp = $("subPaso"); sp.style.animation = "none"; void sp.offsetWidth; sp.style.animation = "entra .5s ease";
+  }
+  function capa(id){ ["olla", "sarten", "plato"].forEach(function(c){ if (c === id) $(c).removeAttribute("hidden"); else $(c).setAttribute("hidden", ""); }); }
+  function boton(txt, fn){
+    var b = $("accion");
+    b.textContent = txt;
+    b.hidden = false;
+    b.onclick = function(){ b.hidden = true; b.onclick = null; fn(); };
+  }
+  var tAyuda = 0;
+  function ayudaEn(seg, fn){
+    clearTimeout(tAyuda);
+    $("ayuda").hidden = true;
+    $("ayuda").onclick = function(){ $("ayuda").hidden = true; fn(); };
+    tAyuda = setTimeout(function(){ $("ayuda").hidden = false; }, seg * 1000);
+  }
+  function sinAyuda(){ clearTimeout(tAyuda); $("ayuda").hidden = true; }
+
+  // Gesto circular: suma cuántas vueltas da el dedo alrededor del centro
+  var gesto = null;
+  function escucharVueltas(vueltas, alMover, alTerminar){
+    gesto = {meta: vueltas, acum: 0, ultimo: null, mover: alMover, fin: alTerminar, listo: false};
+  }
+  var svg = $("cocina"), apretado = false;
+  svg.addEventListener("pointerdown", function(e){
+    apretado = true;
+    try { svg.setPointerCapture(e.pointerId); } catch(err){}
+    if (gesto) gesto.ultimo = null;
+    if (tocarPlato) tocarPlato(e);
+    moverGesto(e);
+  });
+  svg.addEventListener("pointermove", function(e){ if (apretado) moverGesto(e); });
+  ["pointerup", "pointercancel"].forEach(function(ev){ svg.addEventListener(ev, function(){ apretado = false; if (gesto) gesto.ultimo = null; }); });
+  function moverGesto(e){
+    if (!gesto || gesto.listo) return;
+    var p = aSvg(e), dx = p.x - 160, dy = p.y - 160;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var ang = Math.atan2(dy, dx);
+    if (gesto.mover) gesto.mover(p, ang);
+    if (dist < 25){ gesto.ultimo = null; return; }
+    if (gesto.ultimo !== null){
+      var d = ang - gesto.ultimo;
+      if (d > Math.PI) d -= 2 * Math.PI;
+      if (d < -Math.PI) d += 2 * Math.PI;
+      if (Math.abs(d) < 1.2) gesto.acum += Math.abs(d);
+    }
+    gesto.ultimo = ang;
+    var prog = Math.min(1, gesto.acum / (gesto.meta * 2 * Math.PI));
+    $("barraIn").style.width = (prog * 100) + "%";
+    if (prog >= 1){ gesto.listo = true; var f = gesto.fin; gesto = null; f(); }
+    else if (gesto.progreso) gesto.progreso(prog);
+  }
+
+  // ===================================================================
+  //  0. Empezar
+  // ===================================================================
+  $("empezar").addEventListener("click", function(){
+    audio();
+    sonarMusica();
+    mostrar("pCocina");
+    pasoOlla();
+  });
+
+  // ===================================================================
+  //  1. La olla: prender la estufa y echar la pasta
+  // ===================================================================
+  function pasoOlla(){
+    capa("olla");
+    $("olla").classList.remove("prendida", "echada");
+    $("burbujas").innerHTML = ""; $("hebras").innerHTML = "";
+    $("barra").hidden = true;
+    textos("Paso 1", "Pon el agua a hervir", "Prende la estufa 🔥");
+    $("estado").textContent = "";
+    boton("🔥 Prender la estufa", function(){
+      $("olla").classList.add("prendida");
+      ruido(.5, .25, 900);
+      vibrar(30);
+      $("estado").textContent = "Esperando que hierva…";
+      var n = 0;
+      var t = setInterval(function(){
+        n++;
+        var b = el("circle", {cx: azar(80, 240), cy: azar(80, 240), r: azar(5, 12), fill: "none", stroke: "#ffffff", "stroke-width": 2, "class": "burbuja"});
+        b.style.transformOrigin = b.getAttribute("cx") + "px " + b.getAttribute("cy") + "px";
+        b.style.animationDelay = azar(0, 1.2) + "s";
+        $("burbujas").appendChild(b);
+        if (n % 3 === 0) tono(azar(300, 600), .08, .04);
+        if (n >= 18){
+          clearInterval(t);
+          $("estado").textContent = "¡Está hirviendo! 💦";
+          boton("🍝 Echar la pasta", echarPasta);
+        }
+      }, reduce ? 20 : 130);
+    });
+  }
+  function echarPasta(){
+    var g = $("hebras");
+    for (var i = 0; i < 26; i++){
+      var a = azar(0, Math.PI * 2), r = azar(10, 80);
+      var x = 160 + Math.cos(a) * r, y = 160 + Math.sin(a) * r;
+      var d = "M" + x.toFixed(0) + " " + y.toFixed(0) +
+        " q" + azar(-60, 60).toFixed(0) + " " + azar(-60, 60).toFixed(0) + " " + azar(-70, 70).toFixed(0) + " " + azar(-70, 70).toFixed(0) +
+        " t" + azar(-60, 60).toFixed(0) + " " + azar(-60, 60).toFixed(0);
+      g.appendChild(el("path", {d: d, fill: "none", stroke: i % 3 ? "#f4cf6c" : "#e7b84a", "stroke-width": 4, "stroke-linecap": "round", "class": "hebra"}));
+    }
+    void g.getBoundingClientRect();
+    $("olla").classList.add("echada");
+    plop(); setTimeout(plop, 140); setTimeout(plop, 300);
+    vibrar([20, 30, 20]);
+    $("estado").textContent = "Al dente en un momentico… ⏳";
+    setTimeout(function(){
+      $("estado").textContent = "¡Lista! 😋";
+      exito();
+      boton("Seguir con la salsa 🍅", pasoSalsa);
+    }, reduce ? 200 : 2000);
+  }
+
+  // ===================================================================
+  //  2. La salsa: revolver en círculos
+  // ===================================================================
+  function pasoSalsa(){
+    capa("sarten");
+    textos("Paso 2", "La salsa de tomate", "Revuélvela moviendo el dedo en círculos dentro de la sartén.");
+    $("estado").textContent = "";
+    $("barra").hidden = false; $("barraIn").style.width = "0";
+    var cuchara = $("cuchara");
+    cuchara.setAttribute("transform", "translate(205 150) rotate(30)");
+    var ultimoSonido = 0;
+    escucharVueltas(3, function(p, ang){
+      var dx = p.x - 160, dy = p.y - 160, d = Math.sqrt(dx * dx + dy * dy);
+      var k = d > 95 ? 95 / d : 1;
+      var x = 160 + dx * k, y = 160 + dy * k;
+      cuchara.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (ang * 180 / Math.PI + 90).toFixed(1) + ")");
+      var ahora = Date.now();
+      if (ahora - ultimoSonido > 260){
+        ultimoSonido = ahora;
+        ruido(.18, .07, 500);
+        if (Math.random() < .5){
+          var q = aPantalla(x, y);
+          particula(q.x, q.y, Math.random() < .5 ? "🍅" : "🌿");
+        }
+      }
+    }, function(){
+      sinAyuda();
+      $("salsa").setAttribute("r", "116");
+      $("estado").textContent = "¡Qué rico huele! 😍";
+      exito(); vibrar([30, 40, 30]);
+      var q = aPantalla(160, 160);
+      for (var i = 0; i < 6; i++) particula(q.x + azar(-50, 50), q.y + azar(-30, 30), "❤️");
+      boton("Servir 🍽️", pasoPlato);
+    });
+    ayudaEn(14, function(){ if (gesto){ var f = gesto.fin; gesto = null; $("barraIn").style.width = "100%"; f(); } });
+  }
+
+  // ===================================================================
+  //  3. Servir y decorar
+  // ===================================================================
+  var tocarPlato = null, hojas = 0;
+  function pasoPlato(){
+    capa("plato");
+    $("barra").hidden = true;
+    $("decoracion").innerHTML = "";
+    $("tenedor").setAttribute("hidden", "");
+    $("espiralPath").setAttribute("d", "");
+    // el nido de pasta
+    var nido = $("nido");
+    if (!nido.children.length){
+      for (var i = 0; i < 34; i++){
+        var r = azar(40, 108), cx = 160 + azar(-10, 10), cy = 160 + azar(-10, 10);
+        nido.appendChild(el("ellipse", {cx: cx, cy: cy, rx: r, ry: r * azar(.82, 1), fill: "none", stroke: i % 3 ? "#f4cf6c" : "#e7b84a", "stroke-width": 4, transform: "rotate(" + azar(0, 180).toFixed(0) + " 160 160)", "stroke-dasharray": azar(60, 200).toFixed(0) + " " + azar(10, 50).toFixed(0)}));
+      }
+    }
+    hojas = 0;
+    textos("Paso 3", "Sirve y decora", "Toca el plato para ponerle albahaca 🌿 (0 / 5)");
+    $("estado").textContent = "";
+    tocarPlato = function(e){
+      if (hojas >= 5) return;
+      var p = aSvg(e), dx = p.x - 160, dy = p.y - 160;
+      if (dx * dx + dy * dy > 120 * 120) return;
+      hojas++;
+      var g = el("g", {"class": "hoja", transform: "translate(" + p.x.toFixed(0) + " " + p.y.toFixed(0) + ") rotate(" + azar(0, 360).toFixed(0) + ")"});
+      g.appendChild(el("path", {d: "M0 -16 C12 -10 12 10 0 16 C-12 10 -12 -10 0 -16 Z", fill: "#3f8f3a"}));
+      g.appendChild(el("path", {d: "M0 -14 L0 14", stroke: "#2c6b28", "stroke-width": 1.5}));
+      $("decoracion").appendChild(g);
+      tono(600 + hojas * 90, .25, .08, "triangle");
+      vibrar(12);
+      particula(e.clientX, e.clientY, "❤️");
+      $("subPaso").textContent = "Toca el plato para ponerle albahaca 🌿 (" + hojas + " / 5)";
+      if (hojas >= 5){
+        tocarPlato = null;
+        sinAyuda();
+        setTimeout(queso, 300);
+      }
+    };
+    ayudaEn(14, function(){ while (hojas < 5 && tocarPlato){ var r = $("cocina").getBoundingClientRect(); tocarPlato({clientX: r.left + r.width * azar(.35, .65), clientY: r.top + r.height * azar(.35, .65)}); } });
+  }
+  function queso(){
+    $("estado").textContent = "Y un poquito de queso… 🧀";
+    for (var i = 0; i < 40; i++){
+      var a = azar(0, Math.PI * 2), r = azar(0, 95);
+      var c = el("circle", {cx: (160 + Math.cos(a) * r).toFixed(1), cy: (160 + Math.sin(a) * r).toFixed(1), r: azar(1.5, 3).toFixed(1), fill: "#fffbe8", "class": "queso"});
+      c.style.animationDelay = (i * 0.02) + "s";
+      $("decoracion").appendChild(c);
+    }
+    ruido(.6, .06, 3000);
+    setTimeout(function(){
+      $("estado").textContent = "¡Quedó hermoso! 🍝";
+      exito();
+      boton("El primer bocado 🍴", pasoTenedor);
+    }, reduce ? 100 : 1000);
+  }
+
+  // ===================================================================
+  //  4. Enrollar la pasta con el tenedor
+  // ===================================================================
+  function espiral(prog){
+    var vueltas = 3 * prog, pasos = Math.max(2, Math.floor(80 * prog)), d = "";
+    for (var i = 0; i <= pasos; i++){
+      var t = i / pasos * vueltas * 2 * Math.PI, r = 4 + 9 * (t / (2 * Math.PI));
+      d += (i ? " L" : "M") + (160 + Math.cos(t) * r).toFixed(1) + " " + (160 + Math.sin(t) * r).toFixed(1);
+    }
+    $("espiralPath").setAttribute("d", d);
+  }
+  function pasoTenedor(){
+    textos("Paso 4", "El primer bocado", "Enrolla la pasta con el tenedor: mueve el dedo en círculos sobre el plato.");
+    $("estado").textContent = "";
+    $("barra").hidden = false; $("barraIn").style.width = "0";
+    var t = $("tenedor");
+    t.removeAttribute("hidden");
+    t.setAttribute("transform", "translate(160 160)");
+    var ultimo = 0;
+    escucharVueltas(3, function(p, ang){
+      t.setAttribute("transform", "translate(160 160) rotate(" + (ang * 180 / Math.PI + 90).toFixed(1) + ")");
+      var ahora = Date.now();
+      if (ahora - ultimo > 300){ ultimo = ahora; tono(azar(500, 700), .12, .03, "triangle"); }
+    }, function(){
+      sinAyuda();
+      espiral(1);
+      $("estado").textContent = "Mmm… 😋 ¡Deliciosa!";
+      exito(); vibrar([40, 60, 40, 60, 100]);
+      var q = aPantalla(160, 160);
+      for (var i = 0; i < 12; i++) (function(i){ setTimeout(function(){ particula(q.x + azar(-90, 90), q.y + azar(-60, 60), ["❤️", "😍", "🍝", "✨"][i % 4]); }, i * 80); })(i);
+      boton("Hay algo más para ti 💌", abrirCarta);
+    });
+    gestoProgreso(espiral);
+    ayudaEn(14, function(){ if (gesto){ var f = gesto.fin; gesto = null; $("barraIn").style.width = "100%"; f(); } });
+  }
+  function gestoProgreso(fn){ if (gesto) gesto.progreso = fn; }
+
+  // ===================================================================
+  //  5. Carta
+  // ===================================================================
+  var pag = 0, total = CONFIG.paginas.length;
+  for (var d = 0; d < total; d++) $("puntos").appendChild(document.createElement("i"));
+  function pintar(){
+    var e = $("pagina");
+    e.classList.remove("anim"); void e.offsetWidth; e.classList.add("anim");
+    e.innerHTML = "";
+    var p = document.createElement("p"); p.textContent = CONFIG.paginas[pag]; e.appendChild(p);
+    $("ant").disabled = pag === 0;
+    $("sig").disabled = pag === total - 1;
+    var ds = $("puntos").children;
+    for (var i = 0; i < ds.length; i++) ds[i].className = i === pag ? "on" : "";
+    if (pag === total - 1){ $("aFinal").textContent = "Una última cosa ❤️"; setTimeout(function(){ $("aFinal").hidden = false; }, 700); }
+  }
+  function abrirCarta(){ pag = 0; $("aFinal").hidden = true; mostrar("pCarta"); pintar(); }
+  $("ant").addEventListener("click", function(){ if (pag > 0){ pag--; pintar(); } });
+  $("sig").addEventListener("click", function(){ if (pag < total - 1){ pag++; pintar(); tono(660 + pag * 40, .2, .04, "triangle"); } });
+  (function(){
+    var x0 = null, e = $("pagina");
+    e.addEventListener("touchstart", function(ev){ x0 = ev.touches[0].clientX; }, {passive:true});
+    e.addEventListener("touchend", function(ev){
+      if (x0 === null) return;
+      var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+      if (dx < -50 && pag < total - 1){ pag++; pintar(); }
+      else if (dx > 50 && pag > 0){ pag--; pintar(); }
+    });
+  })();
+
+  // ===================================================================
+  //  6. Final
+  // ===================================================================
+  $("aFinal").addEventListener("click", function(){
+    mostrar("pFinal");
+    exito(); vibrar([50, 80, 50, 80, 150]);
+    var w = window.innerWidth, h = window.innerHeight;
+    for (var i = 0; i < 26; i++) (function(i){ setTimeout(function(){ particula(azar(20, w - 20), azar(h * .3, h * .9), ["❤️", "🍝", "🍅", "✨"][i % 4]); }, i * 90); })(i);
+  });
+  $("otraVez").addEventListener("click", function(){ mostrar("pCocina"); pasoOlla(); });
+})();
+</script>
+</body>
+</html>
