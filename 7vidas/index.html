@@ -315,8 +315,8 @@
   <!-- 2. Escoger la hora -->
   <section class="paso" id="p2" hidden>
     <div class="mano">Hoy</div>
-    <h2>¿A qué hora te robo?</h2>
-    <p class="sub">Escógela bien: es importante 😼 Yo voy a llegar un poquito antes para tener todo listo. Tú solo llega a esa hora.</p>
+    <h2>¿A qué hora paso por ti?</h2>
+    <p class="sub">Escógela bien, es importante 😼 Esa es la hora en que llego a tu casa: primero quiero hablar contigo allá, y después salimos.</p>
     <div class="horas" id="horas"></div>
     <label class="campo">o escoge otra hora
       <input type="time" id="otraHora">
@@ -332,7 +332,7 @@
     <label class="campo">¿Qué día?
       <input type="date" id="nuevoDia">
     </label>
-    <label class="campo">¿A qué hora?
+    <label class="campo">¿A qué hora paso por ti?
       <input type="time" id="nuevaHora" value="19:00">
     </label>
     <a class="btn" id="proponer" href="#" target="_blank" rel="noopener" aria-disabled="true">Proponer nueva fecha 🐾</a>
@@ -369,13 +369,13 @@
     nota: [
       "No te lo voy a decir por aquí.",
       "Tiene que ser <b>en persona</b>, y tiene que ser <b>hoy</b>.",
-      "Así que te invito a una cita: algo pequeñito para comer, tú y yo.",
+      "Así que paso por ti a tu casa, y de ahí vamos por algo pequeñito para comer, tú y yo.",
       "No preguntes nada… solo ven. 🐾"
     ],
     detalles: [
       ["Cuándo", "Hoy"],
-      ["Dónde", "Absenta"],
-      ["Plan", "Algo pequeñito para comer"],
+      ["Recogida", "Paso por ti a tu casa 🏠"],
+      ["Después", "Absenta, algo pequeñito para comer"],
       ["Vestimenta", "Como quieras (igual te ves hermosa)"],
       ["Invitados", "Tú y yo"]
     ],
@@ -626,7 +626,7 @@
     horaHoy = h;
     var bs = $("horas").children;
     for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-h") === h);
-    activar($("confirmar"), linkWa("🐾 Acepto la cita misteriosa de hoy. Llego a las " + bonita(h) + " en punto. Ya quiero saber qué es 👀"));
+    activar($("confirmar"), linkWa("🐾 Acepto la cita misteriosa de hoy. Pasa por mí a las " + bonita(h) + " 🏠 Ya quiero saber qué es 👀"));
     tono(784, .25, .07);
   }
   CONFIG.horas.forEach(function(h){
@@ -641,9 +641,9 @@
     if (!horaHoy) return;
     $("otraVez").href = this.href;
     $("listoTitulo").textContent = "¡Cita agendada! 🐾";
-    filas("filasFinal", [["Cuándo", "Hoy"], ["Hora", bonita(horaHoy)], ["Dónde", CONFIG.detalles[1][1]]]);
+    filas("filasFinal", [["Cuándo", "Hoy"], ["Hora", bonita(horaHoy)], ["Recogida", "Tu casa 🏠"]]);
     $("selloOk").textContent = "CONFIRMADA ✅";
-    $("listoTxt").textContent = "Yo llego antes para tener todo listo. Tú solo llega a las " + bonita(horaHoy) + "… lo demás es sorpresa 🤫";
+    $("listoTxt").textContent = "Paso por ti a las " + bonita(horaHoy) + ". Primero hablamos en tu casa… lo demás es sorpresa 🤫";
     setTimeout(function(){ ir("p4"); exito(); vibrar([30, 50, 30]); particulas(24, ["🐾", "✨", "🤫", "💛"]); }, 150);
   });
 
@@ -658,7 +658,7 @@
   function actualizarPropuesta(){
     var d = $("nuevoDia").value, h = $("nuevaHora").value;
     if (!d || !h){ $("proponer").setAttribute("aria-disabled", "true"); return; }
-    activar($("proponer"), linkWa("🐾 Hoy no puedo… ¿reagendamos la cita misteriosa para el " + fechaBonita(d) + " a las " + bonita(h) + "? 🙈"));
+    activar($("proponer"), linkWa("🐾 Hoy no puedo… ¿reagendamos la cita misteriosa para el " + fechaBonita(d) + "? Pasa por mí a las " + bonita(h) + " 🏠🙈"));
   }
   $("nuevoDia").addEventListener("change", actualizarPropuesta);
   $("nuevaHora").addEventListener("change", actualizarPropuesta);
@@ -669,7 +669,7 @@
     if (!d || !h) return;
     $("otraVez").href = this.href;
     $("listoTitulo").textContent = "¡Nueva fecha propuesta! 🐾";
-    filas("filasFinal", [["Cuándo", fechaBonita(d)], ["Hora", bonita(h)], ["Dónde", CONFIG.detalles[1][1]]]);
+    filas("filasFinal", [["Cuándo", fechaBonita(d)], ["Hora", bonita(h)], ["Recogida", "Tu casa 🏠"]]);
     $("selloOk").textContent = "PENDIENTE 🙈";
     $("listoTxt").textContent = "El misterio te espera… 🤫";
     setTimeout(function(){ ir("p4"); exito(); particulas(18, ["🐾", "✨", "🤫"]); }, 150);
