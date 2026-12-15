@@ -69,25 +69,43 @@
   }
   .btn.claro{background:#fff;color:var(--naranja-2);box-shadow:0 8px 18px -10px rgba(0,0,0,.35);border:2px solid rgba(232,137,58,.35)}
   .btn:active{transform:scale(.97)}
-  .btn:focus-visible,.foto-gatos:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+  .btn:focus-visible,.gatos:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 
   /* ---------- Los gatos hablando ---------- */
-  .foto-gatos{
+  .gatos{
     position:relative;
-    width:min(66vw, 250px);
-    padding:10px 10px 36px;
-    border:0;
-    background:#fff;
-    border-radius:6px;
-    box-shadow:0 24px 50px -22px rgba(80,40,10,.6);
-    transform:rotate(-2deg);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:2px;
+    width:min(86vw, 340px);
+    border:0;background:none;padding:0;
     cursor:grab;
     touch-action:none;
   }
-  .foto-gatos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;pointer-events:none}
-  .foto-gatos .pie{position:absolute;left:0;right:0;bottom:6px;font-family:"Caveat",cursive;font-size:24px;color:var(--tinta)}
-  .foto-gatos.ronronea img{animation:ronroneo .12s linear infinite}
-  @keyframes ronroneo{50%{transform:translateY(.6px)}}
+  .gatos.chico{width:min(64vw, 250px);cursor:default;touch-action:auto}
+  .gato{position:relative;flex:1;display:flex;flex-direction:column;align-items:center}
+  .gato svg{width:100%;height:auto;overflow:visible;display:block}
+  .gato:first-child svg{transform:scaleX(-1)}
+  .gato .nombre{margin-top:2px;font-family:"Caveat",cursive;font-size:26px;color:var(--naranja-2)}
+  .gato .cola{transform-origin:128px 78px;animation:cola 2.4s ease-in-out infinite}
+  .gato:last-child .cola{animation-delay:-1.2s}
+  @keyframes cola{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+  .gato .cuerpo-gato{transform-origin:85px 105px;animation:respira 3s ease-in-out infinite}
+  @keyframes respira{50%{transform:scaleY(1.04)}}
+  .gatos.ronronea .cuerpo-gato{animation:ronroneo .12s linear infinite}
+  @keyframes ronroneo{50%{transform:translateY(.7px)}}
+  .gato .cerrados{display:none}
+  .gatos.dormidos .cerrados,.gatos.escuchando .cerrados{display:inline}
+  .gatos.dormidos .abiertos,.gatos.escuchando .abiertos{display:none}
+  .gatos.felices .cuerpo-gato{animation:salta .6s ease 3}
+  @keyframes salta{50%{transform:translateY(-10px)}}
+  .notas{position:absolute;top:-6px;left:0;right:0;height:40px;pointer-events:none}
+  .notas i{position:absolute;font-style:normal;font-size:20px;opacity:0;animation:nota 2.6s ease-in-out infinite}
+  .notas i:nth-child(1){left:20%}
+  .notas i:nth-child(2){left:50%;animation-delay:.9s}
+  .notas i:nth-child(3){left:75%;animation-delay:1.8s}
+  @keyframes nota{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
   .globo{
     position:relative;
     margin:0 0 16px;
@@ -128,9 +146,6 @@
   .vida small{position:absolute;top:100%;margin-top:3px;font-size:11px;font-weight:800;color:var(--suave)}
 
   /* ---------- Escuchando ---------- */
-  .carrusel{position:relative;width:min(70vw, 260px);aspect-ratio:4/5;margin-top:14px;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -22px rgba(80,40,10,.6);background:#fff}
-  .carrusel img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
-  .carrusel img.on{opacity:1}
   .shh{font-size:46px;line-height:1;margin-bottom:6px;animation:flota 2.6s ease-in-out infinite}
   @keyframes flota{50%{transform:translateY(-6px)}}
 
@@ -146,11 +161,6 @@
   }
   .compromiso{font-family:"Caveat",cursive;font-size:44px;line-height:1.05;color:var(--naranja-2);margin-top:10px}
   .firma{margin-top:10px;font-family:"Caveat",cursive;font-size:25px;color:var(--suave)}
-  .tira{display:flex;gap:8px;justify-content:center;margin-top:14px}
-  .tira img{width:64px;height:80px;object-fit:cover;border:4px solid #fff;border-bottom-width:12px;border-radius:3px;box-shadow:0 10px 18px -10px rgba(80,40,10,.6)}
-  .tira img:nth-child(odd){transform:rotate(-5deg)}
-  .tira img:nth-child(even){transform:rotate(4deg)}
-
   .particula{position:fixed;z-index:20;pointer-events:none;font-size:22px;animation:sube 1.4s ease-out forwards}
   @keyframes sube{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x,0),-100px) scale(1.2)}}
   .musica{
@@ -162,8 +172,8 @@
   }
   [hidden]{display:none !important}
   @media (max-height:660px){
-    .foto-gatos{width:min(52vw, 200px)}
-    .carrusel{width:min(56vw, 210px)}
+    .gatos{width:min(70vw, 270px)}
+    .gatos.chico{width:min(54vw, 210px)}
     .globo{font-size:17px}
   }
   @media (max-width:350px){ .vida{width:32px;height:32px;font-size:14px} .vidas{gap:5px} }
@@ -181,12 +191,9 @@
   <!-- 0. Hola -->
   <section class="paso" id="p0">
     <div class="globo"><small>Pan y Coco</small>¡Hola, mamá! 🐾<br>Antes de contarte algo… acarícianos.</div>
-    <button class="foto-gatos" id="foto" type="button" aria-label="Acariciar a Pan y Coco">
-      <img src="fotos/05.jpg" alt="Pan y Coco">
-      <div class="pie">🧡 🐾 🧡</div>
-    </button>
+    <button class="gatos" id="foto" type="button" aria-label="Acariciar a Pan y Coco"></button>
     <div class="barra"><i id="barra"></i></div>
-    <div class="ayuda" id="ayuda">Pasa el dedo por la foto 🐾</div>
+    <div class="ayuda" id="ayuda">Pasa el dedo por encima de ellos 🐾</div>
     <button class="btn claro" id="saltar" type="button">Siguiente 🐾</button>
   </section>
 
@@ -210,7 +217,7 @@
     <div class="shh" aria-hidden="true">🤫</div>
     <h2>Shhh… escucha a Pipe</h2>
     <p class="sub">Pan y Coco también están escuchando 🐱🐱</p>
-    <div class="carrusel" id="carrusel"></div>
+    <div class="gatos chico escuchando" id="gatosEscuchan" aria-hidden="true"><div class="notas"><i>🎵</i><i>💛</i><i>🎶</i></div></div>
     <button class="btn" id="termino" type="button">Ya terminó de hablar</button>
   </section>
 
@@ -227,7 +234,7 @@
     <div class="sello">Vida 1 de 7 ✅</div>
     <div class="compromiso">Ya tienes un primer<br>compromiso 💛</div>
     <div class="vidas" id="vidas3"></div>
-    <div class="tira" id="tira"></div>
+    <div class="gatos chico felices" id="gatosFinal" aria-hidden="true"></div>
     <div class="firma">— con amor, Pan, Coco y Pipe 🐾</div>
   </section>
 </main>
@@ -242,6 +249,51 @@
   function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
   function sesionAudio(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
   sesionAudio("playback");
+
+  // ===================================================================
+  //  Pan y Coco dibujados (uno crema y otro naranja atigrado)
+  // ===================================================================
+  var PELAJES = [
+    {id: "a", claro: "#fbe7c9", medio: "#efc993", oscuro: "#d9a868", raya: "#c8955a", rayaOp: ".35", panza: "#fffaf0", ojo: "#c9a227"},
+    {id: "b", claro: "#ffc27a", medio: "#f29a45", oscuro: "#d9741f", raya: "#c9651c", rayaOp: ".6", panza: "#fff4e6", ojo: "#9ccc3a"}
+  ];
+  var cuentaGatos = 0;
+  function svgGato(c){
+    var g = "g" + c.id + (cuentaGatos++);
+    return '<svg viewBox="-6 0 176 122" aria-hidden="true"><defs><radialGradient id="' + g + '" cx="40%" cy="35%" r="70%">' +
+      '<stop offset="0" stop-color="' + c.claro + '"/><stop offset=".6" stop-color="' + c.medio + '"/><stop offset="1" stop-color="' + c.oscuro + '"/></radialGradient></defs>' +
+      '<path class="cola" d="M128 82 Q160 76 156 50 Q152 34 140 40" stroke="' + c.medio + '" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+      '<g class="cuerpo-gato">' +
+      '<ellipse cx="88" cy="84" rx="56" ry="30" fill="url(#' + g + ')"/>' +
+      '<path d="M96 58 q4 12 0 24 M112 60 q4 12 0 24 M126 66 q3 9 0 18" stroke="' + c.raya + '" stroke-width="4" fill="none" stroke-linecap="round" opacity="' + c.rayaOp + '"/>' +
+      '<ellipse cx="64" cy="94" rx="18" ry="13" fill="' + c.panza + '"/>' +
+      '<ellipse cx="58" cy="110" rx="11" ry="6" fill="' + c.panza + '"/><ellipse cx="82" cy="111" rx="11" ry="6" fill="' + c.panza + '"/>' +
+      '<polygon points="30,44 24,12 50,32" fill="' + c.medio + '"/><polygon points="33,38 30,20 45,32" fill="#ffb3b3"/>' +
+      '<polygon points="64,30 84,12 82,44" fill="' + c.medio + '"/><polygon points="68,31 80,20 79,38" fill="#ffb3b3"/>' +
+      '<circle cx="56" cy="60" r="32" fill="url(#' + g + ')"/>' +
+      '<path d="M48 32 q2 8 0 14 M56 30 q2 9 0 16 M64 32 q2 8 0 14" stroke="' + c.raya + '" stroke-width="3" fill="none" stroke-linecap="round" opacity="' + c.rayaOp + '"/>' +
+      '<ellipse cx="56" cy="74" rx="15" ry="11" fill="' + c.panza + '"/>' +
+      '<g class="cerrados"><path d="M38 60 q6 5 12 0" stroke="#5a3010" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M62 60 q6 5 12 0" stroke="#5a3010" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>' +
+      '<g class="abiertos"><ellipse cx="44" cy="58" rx="6.5" ry="7.5" fill="' + c.ojo + '"/><ellipse cx="68" cy="58" rx="6.5" ry="7.5" fill="' + c.ojo + '"/>' +
+      '<ellipse cx="44" cy="59" rx="2.4" ry="6" fill="#1e1a12"/><ellipse cx="68" cy="59" rx="2.4" ry="6" fill="#1e1a12"/>' +
+      '<circle cx="46" cy="55" r="1.8" fill="#fff"/><circle cx="70" cy="55" r="1.8" fill="#fff"/></g>' +
+      '<path d="M52 68 L60 68 L56 72 Z" fill="#e88a95"/>' +
+      '<path d="M56 72 q-3 5 -7 3 M56 72 q3 5 7 3" stroke="#7a4a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M40 72 L18 68 M40 75 L18 77 M72 72 L94 68 M72 75 L94 77" stroke="#fff" stroke-width="1.2" opacity=".85"/>' +
+      '</g></svg>';
+  }
+  function pintarGatos(id){
+    var c = $(id);
+    PELAJES.forEach(function(pel){
+      var d = document.createElement("div");
+      d.className = "gato";
+      d.innerHTML = svgGato(pel);
+      c.appendChild(d);
+    });
+  }
+  pintarGatos("foto");
+  pintarGatos("gatosEscuchan");
+  pintarGatos("gatosFinal");
 
   // Textos según lo que elija
   var TEXTO = {
@@ -399,21 +451,7 @@
   $("queHable").addEventListener("click", function(){
     ir("p3");
     bajarMusica(true);
-    var c = $("carrusel");
-    if (!c.children.length){
-      [1, 2, 3, 4, 5].forEach(function(n, i){
-        var im = document.createElement("img");
-        im.src = "fotos/0" + n + ".jpg"; im.alt = "";
-        if (i === 0) im.className = "on";
-        c.appendChild(im);
-      });
-    }
-    var k = 0;
     clearInterval(tCarrusel);
-    tCarrusel = setInterval(function(){
-      var ims = c.children;
-      ims[k].className = ""; k = (k + 1) % ims.length; ims[k].className = "on";
-    }, 3500);
   });
   $("termino").addEventListener("click", function(){
     clearInterval(tCarrusel);
@@ -449,8 +487,6 @@
   $("aFinal").addEventListener("click", function(){
     ir("p5");
     vidas("vidas3", true);
-    var t = $("tira");
-    if (!t.children.length) [1, 2, 3].forEach(function(n){ var im = document.createElement("img"); im.src = "fotos/0" + n + ".jpg"; im.alt = ""; t.appendChild(im); });
     dosMiaus();
     [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach(function(f, i){ setTimeout(function(){ tono(f, .6, .09); }, i * 110); });
     vibrar([40, 60, 40, 60, 140]);
