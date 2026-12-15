@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>7 vidas 🐾</title>
+<meta name="description" content="Tengo algo importante que decirte. Esta es la primera de siete veces.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🐾 Tengo algo importante que decirte">
+<meta property="og:description" content="Dicen que los gatos tienen 7 vidas…">
+<meta property="og:url" content="https://felipeanali.github.io/mensajito/7vidas/">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/7vidas/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d1730">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#1d1730;
+    --lila:#3a2d5c;
+    --oro:#ffd27a;
+    --naranja:#f29a45;
+    --rosa:#ff8fab;
+    --texto:#fbf3ea;
+    --suave:rgba(251,243,234,.74);
+  }
+  *{box-sizing:border-box}
+  button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit}
+  html,body{margin:0;height:100%}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:#1d1730;
+    background:radial-gradient(90% 60% at 50% 0%, #3a2d5c 0%, #1d1730 70%);
+    color:var(--texto);
+    font-family:"Nunito",system-ui,-apple-system,sans-serif;
+    -webkit-text-size-adjust:100%;
+            text-size-adjust:100%;
+    overflow:hidden;
+    -webkit-user-select:none;
+            user-select:none;
+  }
+  .estrellas{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none}
+  .estrellas i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:titila 3s ease-in-out infinite}
+  @keyframes titila{50%{opacity:.1}}
+  .escena{
+    position:fixed;top:0;right:0;bottom:0;left:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+    overflow:auto;
+  }
+  .paso{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center;animation:entra .7s cubic-bezier(.2,.8,.2,1)}
+  .paso[hidden]{display:none}
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:700;margin:0}
+  h1{font-size:30px;line-height:1.15}
+  h2{font-size:25px;line-height:1.2}
+  .sub{margin:10px 0 0;color:var(--suave);font-size:16px;line-height:1.55;max-width:32ch}
+  .mano{font-family:"Caveat",cursive;font-size:26px;color:var(--oro)}
+  .btn{
+    margin-top:18px;
+    border:0;border-radius:999px;
+    padding:13px 24px;
+    background:linear-gradient(135deg, var(--oro), var(--naranja));
+    color:#3a1d08;
+    font-weight:800;font-size:15.5px;
+    cursor:pointer;
+    box-shadow:0 12px 26px -10px rgba(242,154,69,.7);
+  }
+  .btn.claro{background:rgba(255,255,255,.1);color:var(--texto);box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible,.gato:focus-visible,.vida:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+
+  /* ---------- Gato ---------- */
+  .gato{width:210px;height:146px;margin:18px 0 4px;border:0;padding:0;background:none;cursor:pointer;position:relative}
+  .gato svg{width:100%;height:100%;overflow:visible;display:block}
+  .gato .cola{transform-origin:128px 78px;animation:cola 2.4s ease-in-out infinite}
+  @keyframes cola{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+  .gato .cuerpo-gato{transform-origin:85px 105px;animation:respira 3s ease-in-out infinite}
+  @keyframes respira{50%{transform:scaleY(1.04)}}
+  .gato .abiertos{display:none}
+  .gato.despierto .abiertos{display:inline}
+  .gato.despierto .cerrados{display:none}
+  .gato.toque{animation:toque .35s ease}
+  @keyframes toque{40%{transform:scale(1.06) rotate(-3deg)}}
+  .gato.feliz{animation:salta .7s ease 2}
+  @keyframes salta{50%{transform:translateY(-16px)}}
+  .zzz{position:absolute;left:20%;top:-4px;font-family:"Fraunces",serif;font-weight:700;color:var(--oro);pointer-events:none}
+  .zzz i{position:absolute;font-style:normal;opacity:0;animation:zzz 3s ease-in-out infinite}
+  .zzz i:nth-child(2){font-size:18px;animation-delay:1s}
+  .zzz i:nth-child(3){font-size:23px;animation-delay:2s}
+  @keyframes zzz{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(-22px,-46px)}}
+  .despierto .zzz{display:none}
+  .pista{margin-top:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);animation:pulso 2s ease-in-out infinite}
+  @keyframes pulso{50%{opacity:.45}}
+
+  /* ---------- Las 7 vidas ---------- */
+  .vidas{display:flex;gap:8px;justify-content:center;flex-wrap:nowrap;margin-top:18px}
+  .vida{
+    position:relative;
+    width:40px;height:40px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.06);
+    display:flex;align-items:center;justify-content:center;
+    font-size:19px;
+    color:rgba(255,255,255,.35);
+    padding:0;
+    transition:all .4s ease;
+  }
+  .vida.aparece{animation:aparece .5s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes aparece{from{transform:scale(0)}}
+  .vida.lista{cursor:pointer;border-color:var(--oro);color:var(--oro);box-shadow:0 0 0 0 rgba(255,210,122,.7);animation:llama 1.4s ease-in-out infinite}
+  @keyframes llama{0%,100%{box-shadow:0 0 0 0 rgba(255,210,122,.6)}50%{box-shadow:0 0 0 10px rgba(255,210,122,0)}}
+  .vida.hecha{background:linear-gradient(135deg, var(--oro), var(--naranja));border-color:transparent;color:#3a1d08;animation:none;box-shadow:0 0 24px rgba(255,190,100,.7)}
+  .vida small{position:absolute;top:100%;margin-top:4px;font-size:11px;color:var(--suave);font-weight:800}
+  .leyenda{margin-top:24px;font-size:13px;color:var(--suave);font-weight:700}
+
+  /* ---------- Carta corta ---------- */
+  .nota{
+    width:100%;
+    margin-top:6px;
+    padding:22px 20px;
+    border-radius:18px;
+    background:#fff8ef;
+    color:#3a2418;
+    text-align:left;
+    box-shadow:0 30px 60px -26px rgba(0,0,0,.7);
+    font-family:"Fraunces",Georgia,serif;
+    font-size:17px;
+    line-height:1.6;
+  }
+  .nota p{margin:0 0 12px}
+  .nota p:last-child{margin:0}
+  .nota b{color:#b4572a}
+
+  /* ---------- Pregunta ---------- */
+  .vida-num{font-family:"Caveat",cursive;font-size:30px;color:var(--oro)}
+  .pregunta{font-family:"Fraunces",Georgia,serif;font-size:34px;line-height:1.15;margin-top:6px}
+  .respuestas{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:6px}
+  .btn.si{font-size:20px;padding:15px 40px}
+  .respuesta-txt{min-height:1.4em;margin-top:12px;font-weight:800;color:var(--oro);max-width:30ch}
+
+  /* ---------- Final ---------- */
+  .final-txt{margin-top:12px;font-family:"Fraunces",Georgia,serif;font-size:17px;line-height:1.55;max-width:31ch}
+  .firma{margin-top:12px;font-family:"Caveat",cursive;font-size:26px;color:var(--suave)}
+  .particula{position:fixed;z-index:20;pointer-events:none;font-size:24px;animation:sube 1.6s ease-out forwards}
+  @keyframes sube{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x,0),-120px) scale(1.2)}}
+
+  .musica{
+    position:fixed;z-index:10;
+    top:max(12px, env(safe-area-inset-top));right:12px;
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.25);color:#fff;font-size:18px;cursor:pointer;
+  }
+  [hidden]{display:none !important}
+  @media (max-width:360px){ .vida{width:34px;height:34px;font-size:16px} .vidas{gap:6px} }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important}
+  }
+</style>
+</head>
+<body>
+<div class="estrellas" id="estrellas" aria-hidden="true"></div>
+<button class="musica" id="musica" type="button" aria-label="Silenciar la música" hidden>🔊</button>
+
+<main class="escena">
+
+  <!-- 0. El gato dormido -->
+  <section class="paso" id="p0">
+    <h1>Tengo algo importante<br>que decirte…</h1>
+    <p class="sub">Pero primero, despierta al gatito. Tócalo 3 veces 🐾</p>
+    <button class="gato" id="gato" type="button" aria-label="Despertar al gato">
+      <div class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>
+      <svg viewBox="0 0 170 118" aria-hidden="true">
+        <defs>
+          <radialGradient id="pelaje" cx="40%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#ffc27a"/>
+            <stop offset=".6" stop-color="#f29a45"/>
+            <stop offset="1" stop-color="#d9741f"/>
+          </radialGradient>
+        </defs>
+        <path class="cola" d="M128 82 Q160 76 156 50 Q152 34 140 40" stroke="#e98a33" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <g class="cuerpo-gato">
+          <ellipse cx="88" cy="84" rx="56" ry="30" fill="url(#pelaje)"/>
+          <path d="M96 58 q4 12 0 24 M112 60 q4 12 0 24 M126 66 q3 9 0 18" stroke="#c9651c" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+          <ellipse cx="64" cy="94" rx="18" ry="13" fill="#fff4e6"/>
+          <ellipse cx="58" cy="110" rx="11" ry="6" fill="#fff4e6"/>
+          <ellipse cx="82" cy="111" rx="11" ry="6" fill="#fff4e6"/>
+          <polygon points="30,44 24,12 50,32" fill="#f29a45"/>
+          <polygon points="33,38 30,20 45,32" fill="#ffb3b3"/>
+          <polygon points="64,30 84,12 82,44" fill="#f29a45"/>
+          <polygon points="68,31 80,20 79,38" fill="#ffb3b3"/>
+          <circle cx="56" cy="60" r="32" fill="url(#pelaje)"/>
+          <path d="M48 32 q2 8 0 14 M56 30 q2 9 0 16 M64 32 q2 8 0 14" stroke="#c9651c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+          <ellipse cx="56" cy="74" rx="15" ry="11" fill="#fff4e6"/>
+          <g class="cerrados">
+            <path d="M38 60 q6 5 12 0" stroke="#5a3010" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M62 60 q6 5 12 0" stroke="#5a3010" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <g class="abiertos">
+            <ellipse cx="44" cy="58" rx="6.5" ry="7.5" fill="#9ccc3a"/>
+            <ellipse cx="68" cy="58" rx="6.5" ry="7.5" fill="#9ccc3a"/>
+            <ellipse cx="44" cy="59" rx="2.4" ry="6" fill="#1e1a12"/>
+            <ellipse cx="68" cy="59" rx="2.4" ry="6" fill="#1e1a12"/>
+            <circle cx="46" cy="55" r="1.8" fill="#fff"/>
+            <circle cx="70" cy="55" r="1.8" fill="#fff"/>
+          </g>
+          <path d="M52 68 L60 68 L56 72 Z" fill="#e88a95"/>
+          <path d="M56 72 q-3 5 -7 3 M56 72 q3 5 7 3" stroke="#7a4a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M40 72 L18 68 M40 75 L18 77 M72 72 L94 68 M72 75 L94 77" stroke="#fff" stroke-width="1.2" opacity=".85"/>
+        </g>
+      </svg>
+    </button>
+    <div class="pista" id="pistaGato">toca al gatito (0 / 3)</div>
+  </section>
+
+  <!-- 1. Las 7 vidas -->
+  <section class="paso" id="p1" hidden>
+    <div class="mano">¿Sabías que…?</div>
+    <h2>Dicen que los gatos<br>tienen 7 vidas</h2>
+    <div class="vidas" id="vidasA"></div>
+    <p class="sub" style="margin-top:30px">Pues yo tengo un plan con eso…</p>
+    <button class="btn" id="aNota" type="button">¿Cuál plan? 👀</button>
+  </section>
+
+  <!-- 2. La explicación -->
+  <section class="paso" id="p2" hidden>
+    <div class="nota" id="nota"></div>
+    <div class="vidas" id="vidasB"></div>
+    <div class="leyenda" id="leyenda">Toca la primera vida ✨</div>
+  </section>
+
+  <!-- 3. La pregunta -->
+  <section class="paso" id="p3" hidden>
+    <div class="vida-num">Vida 1 de 7</div>
+    <div class="pregunta">¿Quieres ser<br>mi novia?</div>
+    <div class="respuestas">
+      <button class="btn si" id="si" type="button">Sí 💛</button>
+      <button class="btn claro" id="pensar" type="button">Déjame pensarlo 🙈</button>
+    </div>
+    <div class="respuesta-txt" id="respuestaTxt" aria-live="polite"></div>
+  </section>
+
+  <!-- 4. Final -->
+  <section class="paso" id="p4" hidden>
+    <div class="vida-num">Vida 1 de 7: ✅</div>
+    <h2>¡Dijiste que sí! 🐾💛</h2>
+    <div class="vidas" id="vidasC"></div>
+    <p class="final-txt" id="finalTxt" style="margin-top:30px"></p>
+    <div class="firma" id="firma"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===================================================================
+  //  EDITA AQUÍ
+  // ===================================================================
+  var CONFIG = {
+    firma: "— Felipe 🐾",
+    nota: [
+      "Te lo voy a pedir <b>7 veces</b>, una por cada vida de un gato.",
+      "Esta es la <b>primera</b>: sencilla, aquí, comiendo algo pequeño contigo. No es la oficial; la oficial merece un momento especial, y va a llegar.",
+      "¿Y si algún día esto se quisiera terminar? Pues me tocaría volver a pedírtelo, <b>vida por vida</b>, hasta las 7.",
+      "Así que hoy empiezo por la primera…"
+    ],
+    final: "Esta fue la apertura, sencilla y de corazón. Todavía me quedan 6 vidas para pedírtelo… y la oficial te va a tomar por sorpresa. 😼"
+  };
+  // ===================================================================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function azar(a, b){ return a + Math.random() * (b - a); }
+  function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function sesionAudio(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
+  sesionAudio("playback");
+  $("nota").innerHTML = CONFIG.nota.map(function(t){ return "<p>" + t + "</p>"; }).join("");
+  $("finalTxt").textContent = CONFIG.final;
+  $("firma").textContent = CONFIG.firma;
+
+  (function(){
+    for (var i = 0; i < 60; i++){
+      var s = document.createElement("i");
+      s.style.left = azar(0, 100) + "%"; s.style.top = azar(0, 70) + "%";
+      s.style.animationDelay = azar(0, 3) + "s";
+      $("estrellas").appendChild(s);
+    }
+  })();
+
+  // ---------- Sonido ----------
+  var musica = new Audio("../velitas/musica.mp3");
+  musica.loop = true; musica.preload = "auto"; musica.setAttribute("playsinline", "");
+  musica.volume = .7;
+  var silencio = false, sonando = false;
+  function sonarMusica(){ if (sonando) return; sonando = true; var p = musica.play(); if (p && p.catch) p.catch(function(){}); $("musica").hidden = false; }
+  $("musica").addEventListener("click", function(){
+    silencio = !silencio;
+    if (silencio){ musica.pause(); this.textContent = "🔈"; }
+    else { var p = musica.play(); if (p && p.catch) p.catch(function(){}); this.textContent = "🔊"; }
+  });
+  var ac = null;
+  function audio(){
+    if (!ac){ try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; } }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function tono(f, dur, vol){
+    var a = audio(); if (!a) return;
+    var t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = "triangle"; o.frequency.value = f; o.connect(g); g.connect(a.destination);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .1, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0005, t + (dur || .4));
+    o.start(t); o.stop(t + (dur || .4) + .02);
+  }
+  function miau(){
+    var a = audio(); if (!a) return;
+    var t = a.currentTime, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(520, t); o.frequency.linearRampToValueAtTime(820, t + .18); o.frequency.linearRampToValueAtTime(560, t + .55);
+    f.type = "bandpass"; f.Q.value = 3;
+    f.frequency.setValueAtTime(900, t); f.frequency.linearRampToValueAtTime(1600, t + .2); f.frequency.linearRampToValueAtTime(800, t + .55);
+    o.connect(f); f.connect(g); g.connect(a.destination);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .05); g.gain.linearRampToValueAtTime(.14, t + .35); g.gain.exponentialRampToValueAtTime(.0005, t + .6);
+    o.start(t); o.stop(t + .62);
+  }
+  function particulas(n, cosas){
+    if (reduce) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    for (var i = 0; i < n; i++) (function(i){
+      setTimeout(function(){
+        var s = document.createElement("span");
+        s.className = "particula";
+        s.textContent = cosas[i % cosas.length];
+        s.style.left = azar(20, w - 40) + "px"; s.style.top = azar(h * .35, h * .9) + "px";
+        s.style.setProperty("--x", azar(-40, 40) + "px");
+        document.body.appendChild(s);
+        setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1700);
+      }, i * 70);
+    })(i);
+  }
+  function ir(id){ ["p0", "p1", "p2", "p3", "p4"].forEach(function(p){ $(p).hidden = p !== id; }); }
+
+  // Las 7 vidas (se dibujan en cada paso)
+  function pintarVidas(cont, opciones){
+    var c = $(cont); c.innerHTML = "";
+    for (var i = 0; i < 7; i++){
+      var v = document.createElement(i === 0 && opciones.lista ? "button" : "div");
+      v.className = "vida" + (opciones.aparece ? " aparece" : "");
+      if (opciones.aparece) v.style.animationDelay = (i * .12) + "s";
+      v.textContent = i === 0 && opciones.hecha ? "💛" : "🐾";
+      if (i === 0 && opciones.lista){ v.type = "button"; v.classList.add("lista"); v.setAttribute("aria-label", "Primera vida"); }
+      if (i === 0 && opciones.hecha) v.classList.add("hecha");
+      var sm = document.createElement("small"); sm.textContent = i + 1; v.appendChild(sm);
+      c.appendChild(v);
+    }
+    return c.firstChild;
+  }
+
+  // ===================================================================
+  //  0. Despertar al gato
+  // ===================================================================
+  var toques = 0;
+  $("gato").addEventListener("click", function(){
+    var g = this;
+    audio(); sonarMusica();
+    if (toques >= 3) return;
+    toques++;
+    g.classList.remove("toque"); void g.offsetWidth; g.classList.add("toque");
+    tono(500 + toques * 120, .3, .08);
+    vibrar(15);
+    $("pistaGato").textContent = "toca al gatito (" + toques + " / 3)";
+    if (toques < 3) return;
+    g.classList.add("despierto");
+    miau();
+    $("pistaGato").textContent = "¡miau! 🐾";
+    setTimeout(function(){
+      ir("p1");
+      pintarVidas("vidasA", {aparece: true});
+      for (var i = 0; i < 7; i++) (function(i){ setTimeout(function(){ tono(523.25 * Math.pow(2, [0, 2, 4, 5, 7, 9, 11][i] / 12), .35, .06); }, i * 120); })(i);
+    }, reduce ? 200 : 1200);
+  });
+
+  // ===================================================================
+  //  1 → 2. El plan
+  // ===================================================================
+  $("aNota").addEventListener("click", function(){
+    ir("p2");
+    var primera = pintarVidas("vidasB", {lista: true});
+    primera.addEventListener("click", function(){
+      tono(783.99, .5, .1); tono(1046.5, .6, .08);
+      vibrar([20, 40, 20]);
+      ir("p3");
+    });
+  });
+
+  // ===================================================================
+  //  3. La pregunta
+  // ===================================================================
+  var pensadas = 0;
+  var PENSAR = [
+    "Tranquila 😌 me quedan 6 vidas para volver a preguntarte.",
+    "Sin afán… aunque el gatito ya está ilusionado 🐱",
+    "Aquí sigo, esperando con paciencia de gato 🐾"
+  ];
+  $("pensar").addEventListener("click", function(){
+    $("respuestaTxt").textContent = PENSAR[pensadas % PENSAR.length];
+    pensadas++;
+    tono(392, .3, .07);
+  });
+  $("si").addEventListener("click", function(){
+    ir("p4");
+    pintarVidas("vidasC", {hecha: true});
+    miau();
+    [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach(function(f, i){ setTimeout(function(){ tono(f, .6, .09); }, i * 110); });
+    vibrar([40, 60, 40, 60, 140]);
+    particulas(30, ["💛", "🐾", "✨", "😻"]);
+  });
+})();
+</script>
+</body>
+</html>
