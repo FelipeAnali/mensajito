@@ -248,6 +248,15 @@
     <div class="pista" id="pistaGato">toca al gatito (0 / 3)</div>
   </section>
 
+  <!-- 0b. Las 7 vidas (solo la pista) -->
+  <section class="paso" id="pVidas" hidden>
+    <div class="mano">¿Sabías que…?</div>
+    <h2>Dicen que los gatos<br>tienen 7 vidas</h2>
+    <div class="vidas" id="vidasA"></div>
+    <p class="sub" id="pistaVidas" style="margin-top:30px">Y hoy empieza la primera… 🐾</p>
+    <button class="btn" id="aNota" type="button">¿La primera de qué? 👀</button>
+  </section>
+
   <!-- 1. El mensaje misterioso -->
   <section class="paso" id="p1" hidden>
     <div class="candado" aria-hidden="true">🤫</div>
@@ -383,7 +392,7 @@
       }, i * 70);
     })(i);
   }
-  function ir(id){ ["p0", "p1", "p2", "p3", "p4"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
+  function ir(id){ ["p0", "pVidas", "p1", "p2", "p3", "p4"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
   function linkWa(texto){ return "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(texto); }
   function bonita(hhmm){
     var p = hhmm.split(":"), h = parseInt(p[0], 10), m = p[1] || "00";
@@ -415,8 +424,21 @@
     g.classList.add("despierto");
     miau();
     $("pistaGato").textContent = "¡miau! tiene algo para ti 🐾";
-    setTimeout(function(){ ir("p1"); tono(659.25, .5, .08); }, reduce ? 200 : 1300);
+    setTimeout(function(){
+      ir("pVidas");
+      var c = $("vidasA"); c.innerHTML = "";
+      for (var i = 0; i < 7; i++){
+        var v = document.createElement("div");
+        v.className = "vida aparece" + (i === 0 ? " lista" : "");
+        v.style.animationDelay = (i * .12) + "s";
+        v.textContent = "🐾";
+        var sm = document.createElement("small"); sm.textContent = i + 1; v.appendChild(sm);
+        c.appendChild(v);
+      }
+      for (var k = 0; k < 7; k++) (function(k){ setTimeout(function(){ tono(523.25 * Math.pow(2, [0, 2, 4, 5, 7, 9, 11][k] / 12), .35, .06); }, k * 120); })(k);
+    }, reduce ? 200 : 1300);
   });
+  $("aNota").addEventListener("click", function(){ ir("p1"); tono(659.25, .5, .08); });
 
   // ===================================================================
   //  1 → 2. Agendar
