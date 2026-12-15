@@ -84,6 +84,10 @@
     touch-action:none;
   }
   .gatos.chico{width:min(64vw, 250px);cursor:default;touch-action:auto}
+  .gatos.hablando{width:min(56vw, 220px);margin-top:-4px}
+  .gatos.hablando .cuerpo-gato{animation:habla 1.6s ease-in-out infinite}
+  .gatos.hablando .gato:last-child .cuerpo-gato{animation-delay:-.8s}
+  @keyframes habla{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-1.5deg)}}
   .gato{position:relative;flex:1;display:flex;flex-direction:column;align-items:center}
   .gato svg{width:100%;height:auto;overflow:visible;display:block;filter:drop-shadow(0 8px 10px rgba(80,40,10,.28))}
   .gato:first-child svg{transform:scaleX(-1)}
@@ -330,7 +334,7 @@
       '</g></svg>';
   }
   function pintarGatos(id){
-    var c = $(id);
+    var c = typeof id === "string" ? $(id) : id;
     PELAJES.forEach(function(pel){
       var d = document.createElement("div");
       d.className = "gato";
@@ -341,6 +345,15 @@
   pintarGatos("foto");
   pintarGatos("gatosEscuchan");
   pintarGatos("gatosFinal");
+  // Pan y Coco aparecen en todos los pasos, debajo de lo que dicen
+  ["p1", "p2", "p4"].forEach(function(id){
+    var d = document.createElement("div");
+    d.className = "gatos chico hablando";
+    d.setAttribute("aria-hidden", "true");
+    var globo = $(id).querySelector(".globo");
+    globo.parentNode.insertBefore(d, globo.nextSibling);
+    pintarGatos(d);
+  });
 
   // Textos según lo que elija
   var TEXTO = {

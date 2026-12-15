@@ -186,6 +186,78 @@
   .candado{font-size:46px;line-height:1;margin-bottom:6px;animation:flotar 2.6s ease-in-out infinite}
   @keyframes flotar{50%{transform:translateY(-6px) rotate(-4deg)}}
 
+  /* Pan y Coco */
+  .duo{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:2px;width:min(84vw, 330px);margin:16px 0 0;border:0;background:none;padding:0;cursor:pointer}
+  .duo.chico{width:min(62vw, 240px);cursor:default}
+  .gatito{position:relative;flex:1}
+  .gatito svg{width:100%;height:auto;overflow:visible;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+  .gatito:first-child svg{transform:scaleX(-1)}
+  .gatito .cola{transform-origin:128px 78px;animation:cola 2.4s ease-in-out infinite}
+  .gatito:last-child .cola{animation-delay:-1.2s}
+  .gatito .cuerpo-gato{transform-origin:85px 105px;animation:respira 3s ease-in-out infinite}
+  .gatito .cerrados{display:none}
+  .duo.dormidos .cerrados{display:inline}
+  .duo.dormidos .abiertos{display:none}
+  .duo.toque{animation:toque .35s ease}
+  .duo.felices .cuerpo-gato{animation:salta .6s ease 3}
+  @keyframes salta{50%{transform:translateY(-10px)}}
+  .duo .zzz{left:46%;top:-10px}
+  .duo:not(.dormidos) .zzz{display:none}
+  .carta-mini{position:absolute;left:50%;bottom:-6px;margin-left:-22px;font-size:40px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));animation:flotar 2.6s ease-in-out infinite}
+
+  /* Sobre */
+  .sobre{position:relative;width:240px;height:160px;margin:18px 0 8px;border:0;padding:0;background:transparent;cursor:pointer;perspective:600px;animation:flotar 3s ease-in-out infinite}
+  .sobre .cuerpo{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:10px;background:linear-gradient(160deg, #fff6ea, #f1dcc6);box-shadow:0 26px 50px -20px rgba(0,0,0,.7);overflow:hidden}
+  .sobre .cuerpo:before,.sobre .cuerpo:after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:94px solid #ead2bb}
+  .sobre .cuerpo:before{left:0;border-right:140px solid transparent}
+  .sobre .cuerpo:after{right:0;border-left:140px solid transparent}
+  .sobre .solapa{position:absolute;top:0;left:0;width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-top:96px solid #e4c6aa;transform-origin:top;transition:transform .7s ease;z-index:2}
+  .sobre.abierto .solapa{transform:rotateX(180deg)}
+  .sobre .sello{position:absolute;left:50%;top:72px;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #f39a5a, #b8541f);color:#fff;font-size:24px;line-height:50px;box-shadow:0 4px 10px rgba(0,0,0,.35);z-index:3;transition:opacity .3s}
+  .sobre.abierto .sello{opacity:0}
+  .sobre.abierto{animation:none}
+
+  /* Boleto */
+  .boleto{
+    position:relative;
+    width:100%;
+    margin-top:6px;
+    padding:20px 20px 18px;
+    border-radius:18px;
+    background:#fff8ef;
+    color:#3a2418;
+    text-align:left;
+    box-shadow:0 30px 60px -26px rgba(0,0,0,.75);
+    animation:sale-boleto .8s cubic-bezier(.3,1.3,.5,1);
+  }
+  @keyframes sale-boleto{from{opacity:0;transform:translateY(60px) scale(.85)}}
+  .boleto:before,.boleto:after{content:"";position:absolute;top:var(--corte,58%);width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#241c3c}
+  .boleto:before{left:-11px}
+  .boleto:after{right:-11px}
+  .boleto .cab{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.2em;color:#b4572a}
+  .boleto .titulo{margin-top:4px;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:26px;line-height:1.15}
+  .boleto .texto{margin-top:10px;font-family:"Fraunces",Georgia,serif;font-size:16px;line-height:1.55}
+  .boleto .texto p{margin:0 0 8px}
+  .boleto .texto b{color:#b4572a}
+  .boleto .corte{margin:14px -20px 12px;border-top:2px dashed rgba(58,36,24,.22)}
+  .boleto .filas{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
+  .boleto .filas dt{font-weight:800;color:#9a7a62;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding-top:2px}
+  .boleto .filas dd{margin:0;font-weight:800}
+  .boleto .pie{margin-top:12px;font-family:"Caveat",cursive;font-size:21px;color:#9a7a62}
+  .estampa{
+    position:absolute;right:12px;top:12px;
+    padding:6px 10px;
+    border:3px solid #c8372d;border-radius:8px;
+    color:#c8372d;font-weight:800;font-size:13px;letter-spacing:.12em;
+    transform:rotate(12deg);opacity:.85;
+    animation:estampa .5s cubic-bezier(.3,1.8,.5,1) .6s both;
+  }
+  .estampa.ok{border-color:#2f8f4e;color:#2f8f4e}
+  .boleto .cab{padding-right:0}
+  .boleto .cab span:last-child{visibility:hidden}
+  .duo.mini{width:min(48vw, 180px);margin:0 0 6px;cursor:default}
+  @keyframes estampa{from{opacity:0;transform:rotate(12deg) scale(2.2)}}
+
   [hidden]{display:none !important}
   @media (max-width:360px){ .vida{width:34px;height:34px;font-size:16px} .vidas{gap:6px} }
   @media (prefers-reduced-motion: reduce){
@@ -202,50 +274,12 @@
   <!-- 0. El gato dormido -->
   <section class="paso" id="p0">
     <h1>Tengo algo importante<br>que decirte…</h1>
-    <p class="sub">Pero el gatito guarda el secreto. Despiértalo tocándolo 3 veces 🐾</p>
-    <button class="gato" id="gato" type="button" aria-label="Despertar al gato">
+    <p class="sub">Pan y Coco están cuidando el secreto… Despiértalos tocándolos 3 veces 🐾</p>
+    <button class="duo dormidos" id="gato" type="button" aria-label="Despertar a Pan y Coco">
       <div class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>
-      <svg viewBox="0 0 170 118" aria-hidden="true">
-        <defs>
-          <radialGradient id="pelaje" cx="40%" cy="35%" r="70%">
-            <stop offset="0" stop-color="#ffc27a"/>
-            <stop offset=".6" stop-color="#f29a45"/>
-            <stop offset="1" stop-color="#d9741f"/>
-          </radialGradient>
-        </defs>
-        <path class="cola" d="M128 82 Q160 76 156 50 Q152 34 140 40" stroke="#e98a33" stroke-width="13" fill="none" stroke-linecap="round"/>
-        <g class="cuerpo-gato">
-          <ellipse cx="88" cy="84" rx="56" ry="30" fill="url(#pelaje)"/>
-          <path d="M96 58 q4 12 0 24 M112 60 q4 12 0 24 M126 66 q3 9 0 18" stroke="#c9651c" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
-          <ellipse cx="64" cy="94" rx="18" ry="13" fill="#fff4e6"/>
-          <ellipse cx="58" cy="110" rx="11" ry="6" fill="#fff4e6"/>
-          <ellipse cx="82" cy="111" rx="11" ry="6" fill="#fff4e6"/>
-          <polygon points="30,44 24,12 50,32" fill="#f29a45"/>
-          <polygon points="33,38 30,20 45,32" fill="#ffb3b3"/>
-          <polygon points="64,30 84,12 82,44" fill="#f29a45"/>
-          <polygon points="68,31 80,20 79,38" fill="#ffb3b3"/>
-          <circle cx="56" cy="60" r="32" fill="url(#pelaje)"/>
-          <path d="M48 32 q2 8 0 14 M56 30 q2 9 0 16 M64 32 q2 8 0 14" stroke="#c9651c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
-          <ellipse cx="56" cy="74" rx="15" ry="11" fill="#fff4e6"/>
-          <g class="cerrados">
-            <path d="M38 60 q6 5 12 0" stroke="#5a3010" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <path d="M62 60 q6 5 12 0" stroke="#5a3010" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          </g>
-          <g class="abiertos">
-            <ellipse cx="44" cy="58" rx="6.5" ry="7.5" fill="#9ccc3a"/>
-            <ellipse cx="68" cy="58" rx="6.5" ry="7.5" fill="#9ccc3a"/>
-            <ellipse cx="44" cy="59" rx="2.4" ry="6" fill="#1e1a12"/>
-            <ellipse cx="68" cy="59" rx="2.4" ry="6" fill="#1e1a12"/>
-            <circle cx="46" cy="55" r="1.8" fill="#fff"/>
-            <circle cx="70" cy="55" r="1.8" fill="#fff"/>
-          </g>
-          <path d="M52 68 L60 68 L56 72 Z" fill="#e88a95"/>
-          <path d="M56 72 q-3 5 -7 3 M56 72 q3 5 7 3" stroke="#7a4a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M40 72 L18 68 M40 75 L18 77 M72 72 L94 68 M72 75 L94 77" stroke="#fff" stroke-width="1.2" opacity=".85"/>
-        </g>
-      </svg>
+      <span class="carta-mini" aria-hidden="true">💌</span>
     </button>
-    <div class="pista" id="pistaGato">toca al gatito (0 / 3)</div>
+    <div class="pista" id="pistaGato">tócalos (0 / 3)</div>
   </section>
 
   <!-- 0b. Las 7 vidas (solo la pista) -->
@@ -259,16 +293,30 @@
 
   <!-- 1. El mensaje misterioso -->
   <section class="paso" id="p1" hidden>
-    <div class="candado" aria-hidden="true">🤫</div>
-    <div class="nota" id="nota"></div>
-    <div class="detalles" id="detalles"></div>
-    <button class="btn" id="aAgendar" type="button">Agendar la cita 🐾</button>
+    <div id="cerrado">
+      <div class="mano">Pan y Coco te trajeron esto</div>
+      <button class="sobre" id="sobre" type="button" aria-label="Abrir el sobre">
+        <div class="cuerpo"></div><div class="solapa"></div><div class="sello">🐾</div>
+      </button>
+      <div class="pista">toca el sobre</div>
+    </div>
+    <div class="boleto" id="boleto" hidden>
+      <div class="cab"><span>INVITACIÓN</span><span>Nº 001</span></div>
+      <div class="titulo">Cita misteriosa 🐾</div>
+      <div class="estampa">TOP SECRET 🤫</div>
+      <div class="texto" id="nota"></div>
+      <div class="corte"></div>
+      <dl class="filas" id="detalles"></dl>
+      <div class="pie">Entregada por Pan y Coco 🐱🐱</div>
+    </div>
+    <button class="btn" id="aAgendar" type="button" hidden>Agendar la cita 🐾</button>
   </section>
 
   <!-- 2. Escoger la hora -->
   <section class="paso" id="p2" hidden>
     <div class="mano">Hoy</div>
     <h2>¿A qué hora te robo?</h2>
+    <p class="sub">Escógela bien: es importante 😼 Yo voy a llegar un poquito antes para tener todo listo. Tú solo llega a esa hora.</p>
     <div class="horas" id="horas"></div>
     <label class="campo">o escoge otra hora
       <input type="time" id="otraHora">
@@ -293,9 +341,16 @@
 
   <!-- 4. Listo -->
   <section class="paso" id="p4" hidden>
-    <div class="candado" aria-hidden="true">🐾</div>
     <h2 id="listoTitulo">¡Cita agendada!</h2>
-    <p class="final-txt" id="listoTxt"></p>
+    <div class="boleto" style="--corte:62%;margin-top:14px">
+      <div class="cab"><span>INVITACIÓN</span><span>Nº 001</span></div>
+      <div class="titulo">Cita misteriosa 🐾</div>
+      <div class="corte"></div>
+      <dl class="filas" id="filasFinal"></dl>
+      <div class="estampa ok" id="selloOk">CONFIRMADA ✅</div>
+      <div class="pie" id="listoTxt"></div>
+    </div>
+    <div class="duo chico felices" id="gatosFinal" aria-hidden="true"></div>
     <p class="sub" style="font-size:14px">Si no se abrió WhatsApp, <a id="otraVez" href="#" target="_blank" rel="noopener" style="color:var(--oro)">toca aquí para enviármelo</a>.</p>
     <div class="firma" id="firma"></div>
   </section>
@@ -317,7 +372,13 @@
       "Así que te invito a una cita: algo pequeñito para comer, tú y yo.",
       "No preguntes nada… solo ven. 🐾"
     ],
-    detalles: ["📅 Hoy", "📍 Absenta", "🍽️ Algo pequeño para comer"],
+    detalles: [
+      ["Cuándo", "Hoy"],
+      ["Dónde", "Absenta"],
+      ["Plan", "Algo pequeñito para comer"],
+      ["Vestimenta", "Como quieras (igual te ves hermosa)"],
+      ["Invitados", "Tú y yo"]
+    ],
     horas: ["18:00", "19:00", "20:00"]
   };
   // ===================================================================
@@ -329,7 +390,15 @@
   function sesionAudio(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
   sesionAudio("playback");
   $("nota").innerHTML = CONFIG.nota.map(function(t){ return "<p>" + t + "</p>"; }).join("");
-  CONFIG.detalles.forEach(function(d){ var s = document.createElement("span"); s.textContent = d; $("detalles").appendChild(s); });
+  function filas(dl, lista){
+    var d = $(dl); d.innerHTML = "";
+    lista.forEach(function(x){
+      var t = document.createElement("dt"); t.textContent = x[0];
+      var v = document.createElement("dd"); v.textContent = x[1];
+      d.appendChild(t); d.appendChild(v);
+    });
+  }
+  filas("detalles", CONFIG.detalles);
   $("firma").textContent = CONFIG.firma;
 
   (function(){
@@ -407,8 +476,104 @@
   }
   function activar(a, url){ a.href = url; a.setAttribute("aria-disabled", "false"); }
 
+  var PELAJES = [
+    // el peludito (crema, pelo largo)
+    {id: "a", claro: "#fdf0dc", medio: "#f0cf9e", oscuro: "#d6a76a", raya: "#c8955a", rayaOp: ".28", panza: "#fffaf2", ojo: "#c9a227", peludo: true},
+    // el de pelo corto (naranja atigrado)
+    {id: "b", claro: "#ffc27a", medio: "#f29a45", oscuro: "#d9741f", raya: "#c9651c", rayaOp: ".6", panza: "#fff4e6", ojo: "#9ccc3a", peludo: false}
+  ];
+  var cuentaGatos = 0;
+  // Números "al azar" pero siempre iguales, para que el pelo no cambie cada vez
+  function semilla(n){ return function(){ n = (n * 9301 + 49297) % 233280; return n / 233280; }; }
+  // Mechones: un borde en zigzag alrededor de un centro, entre dos ángulos
+  function mechones(cx, cy, r1, r2, a0, a1, n, rnd){
+    var d = "M" + cx + " " + cy;
+    for (var k = 0; k <= n; k++){
+      var a = (a0 + (a1 - a0) * k / n) * Math.PI / 180;
+      var r = (k % 2 ? r2 : r1) * (0.94 + rnd() * 0.12);
+      d += " L" + (cx + Math.cos(a) * r).toFixed(1) + " " + (cy + Math.sin(a) * r).toFixed(1);
+    }
+    return d + " Z";
+  }
+  function svgGato(c){
+    var g = "g" + c.id + (cuentaGatos++), f = "f" + g, rnd = semilla(c.peludo ? 7 : 3);
+    var esc = c.peludo ? 10 : 3;            // cuánto se "despeinan" los bordes
+    var cuerpo = c.peludo ? {rx: 61, ry: 33} : {rx: 56, ry: 30};
+    var cabeza = c.peludo ? 34 : 32;
+    var colaAncho = c.peludo ? 24 : 13;
+    // pelitos dibujados sobre el cuerpo
+    var pelos = "";
+    for (var k = 0; k < (c.peludo ? 46 : 26); k++){
+      var x = 44 + rnd() * 92, y = 62 + rnd() * 42, l = 4 + rnd() * (c.peludo ? 9 : 5), a = 1.2 + rnd() * .7;
+      pelos += "M" + x.toFixed(1) + " " + y.toFixed(1) + " l" + (Math.cos(a) * l).toFixed(1) + " " + (Math.sin(a) * l).toFixed(1) + " ";
+    }
+    var extra = "";
+    if (c.peludo){
+      // melena en el pecho y mejillas esponjosas
+      extra += '<path d="' + mechones(60, 86, 24, 31, -10, 190, 20, rnd) + '" fill="' + c.panza + '"/>';
+      extra += '<path d="' + mechones(56, 64, 33, 41, 10, 170, 22, rnd) + '" fill="url(#' + g + ')"/>';
+    }
+    return '<svg viewBox="-12 -6 190 132" aria-hidden="true"><defs>' +
+      '<radialGradient id="' + g + '" cx="40%" cy="35%" r="70%">' +
+      '<stop offset="0" stop-color="' + c.claro + '"/><stop offset=".6" stop-color="' + c.medio + '"/><stop offset="1" stop-color="' + c.oscuro + '"/></radialGradient>' +
+      '<filter id="' + f + '" filterUnits="userSpaceOnUse" x="-20" y="-20" width="230" height="170">' +
+      '<feTurbulence type="turbulence" baseFrequency="' + (c.peludo ? ".16 .1" : ".14") + '" numOctaves="2" seed="' + (c.peludo ? 4 : 9) + '" result="ruido"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="ruido" scale="' + esc + '" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".35"/></filter>' +
+      '</defs>' +
+      '<path class="cola" d="M128 82 Q162 76 158 50 Q154 32 140 40" stroke="' + c.medio + '" stroke-width="' + colaAncho + '" fill="none" stroke-linecap="round" filter="url(#' + f + ')"/>' +
+      '<g class="cuerpo-gato">' +
+      // pelaje (con bordes esponjosos)
+      '<g filter="url(#' + f + ')">' +
+      '<ellipse cx="88" cy="84" rx="' + cuerpo.rx + '" ry="' + cuerpo.ry + '" fill="url(#' + g + ')"/>' +
+      '<path d="M96 58 q4 12 0 24 M112 60 q4 12 0 24 M126 66 q3 9 0 18" stroke="' + c.raya + '" stroke-width="4" fill="none" stroke-linecap="round" opacity="' + c.rayaOp + '"/>' +
+      '<ellipse cx="64" cy="94" rx="18" ry="13" fill="' + c.panza + '"/>' +
+      '<ellipse cx="58" cy="111" rx="11.5" ry="6.5" fill="' + c.panza + '"/><ellipse cx="82" cy="112" rx="11.5" ry="6.5" fill="' + c.panza + '"/>' +
+      '<polygon points="29,44 23,10 51,32" fill="' + c.medio + '"/>' +
+      '<polygon points="63,30 85,10 83,44" fill="' + c.medio + '"/>' +
+      extra +
+      '<circle cx="56" cy="60" r="' + cabeza + '" fill="url(#' + g + ')"/>' +
+      '<path d="M48 31 q2 8 0 14 M56 29 q2 9 0 16 M64 31 q2 8 0 14" stroke="' + c.raya + '" stroke-width="3" fill="none" stroke-linecap="round" opacity="' + c.rayaOp + '"/>' +
+      '<ellipse cx="56" cy="75" rx="16" ry="11.5" fill="' + c.panza + '"/>' +
+      '<path d="' + pelos + '" stroke="' + c.oscuro + '" stroke-width="1.1" stroke-linecap="round" opacity=".35" fill="none"/>' +
+      '</g>' +
+      // interior de las orejas (y pelitos si es peludo)
+      '<polygon points="33,38 30,20 45,32" fill="#ffb3b3"/><polygon points="68,31 80,20 79,38" fill="#ffb3b3"/>' +
+      (c.peludo ? '<path d="M33 36 l3 -9 M36 35 l2 -8 M70 30 l3 -8 M74 31 l2 -8" stroke="#fffaf2" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>' : '') +
+      // cara (nítida)
+      '<g class="cerrados"><path d="M38 60 q6 5 12 0" stroke="#5a3010" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M62 60 q6 5 12 0" stroke="#5a3010" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>' +
+      '<g class="abiertos">' +
+      '<ellipse cx="44" cy="58" rx="6.8" ry="7.6" fill="' + c.ojo + '"/><ellipse cx="68" cy="58" rx="6.8" ry="7.6" fill="' + c.ojo + '"/>' +
+      '<ellipse cx="44" cy="58" rx="6.8" ry="7.6" fill="none" stroke="#3a2410" stroke-width="1.2" opacity=".6"/><ellipse cx="68" cy="58" rx="6.8" ry="7.6" fill="none" stroke="#3a2410" stroke-width="1.2" opacity=".6"/>' +
+      '<ellipse cx="44" cy="59" rx="2.3" ry="6" fill="#1e1a12"/><ellipse cx="68" cy="59" rx="2.3" ry="6" fill="#1e1a12"/>' +
+      '<circle cx="46" cy="55" r="1.9" fill="#fff"/><circle cx="70" cy="55" r="1.9" fill="#fff"/>' +
+      '<circle cx="42.5" cy="61.5" r=".9" fill="#fff" opacity=".7"/><circle cx="66.5" cy="61.5" r=".9" fill="#fff" opacity=".7"/></g>' +
+      '<path d="M52 68 L60 68 L56 72 Z" fill="#e88a95"/>' +
+      '<path d="M56 72 q-3 5 -7 3 M56 72 q3 5 7 3" stroke="#7a4a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M40 72 L16 67 M40 75 L16 77 M41 78 L20 84 M72 72 L96 67 M72 75 L96 77 M71 78 L92 84" stroke="#fff" stroke-width="1" opacity=".85"/>' +
+      '</g></svg>';
+  }
+  function pintarGatos(id){
+    var c = typeof id === "string" ? $(id) : id;
+    PELAJES.forEach(function(pel){
+      var d = document.createElement("div");
+      d.className = "gatito";
+      d.innerHTML = svgGato(pel);
+      c.insertBefore(d, c.querySelector(".carta-mini"));
+    });
+  }
+  pintarGatos("gato");
+  pintarGatos("gatosFinal");
+  // Pan y Coco acompañan todos los pasos
+  ["pVidas", "p1", "p2", "p3"].forEach(function(id){
+    var d = document.createElement("div");
+    d.className = "duo mini";
+    d.setAttribute("aria-hidden", "true");
+    $(id).insertBefore(d, $(id).firstChild);
+    pintarGatos(d);
+  });
+
   // ===================================================================
-  //  0. Despertar al gato
+  //  0. Despertar a Pan y Coco
   // ===================================================================
   var toques = 0;
   $("gato").addEventListener("click", function(){
@@ -419,11 +584,11 @@
     g.classList.remove("toque"); void g.offsetWidth; g.classList.add("toque");
     tono(500 + toques * 120, .3, .08);
     vibrar(15);
-    $("pistaGato").textContent = "toca al gatito (" + toques + " / 3)";
+    $("pistaGato").textContent = "tócalos (" + toques + " / 3)";
     if (toques < 3) return;
-    g.classList.add("despierto");
-    miau();
-    $("pistaGato").textContent = "¡miau! tiene algo para ti 🐾";
+    g.classList.remove("dormidos");
+    miau(); setTimeout(miau, 380);
+    $("pistaGato").textContent = "¡miau! tienen algo para ti 🐾";
     setTimeout(function(){
       ir("pVidas");
       var c = $("vidasA"); c.innerHTML = "";
@@ -439,6 +604,18 @@
     }, reduce ? 200 : 1300);
   });
   $("aNota").addEventListener("click", function(){ ir("p1"); tono(659.25, .5, .08); });
+  $("sobre").addEventListener("click", function(){
+    if (this.classList.contains("abierto")) return;
+    this.classList.add("abierto");
+    tono(523.25, .3, .08); setTimeout(function(){ tono(783.99, .5, .08); }, 150);
+    vibrar(25);
+    setTimeout(function(){
+      $("cerrado").hidden = true;
+      $("boleto").hidden = false;
+      particulas(14, ["✨", "🐾", "💌"]);
+      setTimeout(function(){ $("aAgendar").hidden = false; }, reduce ? 0 : 1400);
+    }, reduce ? 100 : 800);
+  });
 
   // ===================================================================
   //  1 → 2. Agendar
@@ -449,7 +626,7 @@
     horaHoy = h;
     var bs = $("horas").children;
     for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-h") === h);
-    activar($("confirmar"), linkWa("🐾 Acepto la cita misteriosa de hoy a las " + bonita(h) + ". Ya quiero saber qué es 👀"));
+    activar($("confirmar"), linkWa("🐾 Acepto la cita misteriosa de hoy. Llego a las " + bonita(h) + " en punto. Ya quiero saber qué es 👀"));
     tono(784, .25, .07);
   }
   CONFIG.horas.forEach(function(h){
@@ -464,7 +641,9 @@
     if (!horaHoy) return;
     $("otraVez").href = this.href;
     $("listoTitulo").textContent = "¡Cita agendada! 🐾";
-    $("listoTxt").textContent = "Te espero hoy a las " + bonita(horaHoy) + ". Lo demás… es sorpresa. 🤫";
+    filas("filasFinal", [["Cuándo", "Hoy"], ["Hora", bonita(horaHoy)], ["Dónde", CONFIG.detalles[1][1]]]);
+    $("selloOk").textContent = "CONFIRMADA ✅";
+    $("listoTxt").textContent = "Yo llego antes para tener todo listo. Tú solo llega a las " + bonita(horaHoy) + "… lo demás es sorpresa 🤫";
     setTimeout(function(){ ir("p4"); exito(); vibrar([30, 50, 30]); particulas(24, ["🐾", "✨", "🤫", "💛"]); }, 150);
   });
 
@@ -490,7 +669,9 @@
     if (!d || !h) return;
     $("otraVez").href = this.href;
     $("listoTitulo").textContent = "¡Nueva fecha propuesta! 🐾";
-    $("listoTxt").textContent = "El " + fechaBonita(d) + " a las " + bonita(h) + ". El misterio te espera… 🤫";
+    filas("filasFinal", [["Cuándo", fechaBonita(d)], ["Hora", bonita(h)], ["Dónde", CONFIG.detalles[1][1]]]);
+    $("selloOk").textContent = "PENDIENTE 🙈";
+    $("listoTxt").textContent = "El misterio te espera… 🤫";
     setTimeout(function(){ ir("p4"); exito(); particulas(18, ["🐾", "✨", "🤫"]); }, 150);
   });
 })();
