@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>7 vidas 🐾</title>
-<meta name="description" content="Tengo algo importante que decirte. Esta es la primera de siete veces.">
+<title>Algo importante 🐾</title>
+<meta name="description" content="Tengo algo importante que decirte… pero tiene que ser en persona.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="🐾 Tengo algo importante que decirte">
-<meta property="og:description" content="Dicen que los gatos tienen 7 vidas…">
+<meta property="og:description" content="Pero tiene que ser en persona… 🤫">
 <meta property="og:url" content="https://felipeanali.github.io/mensajito/7vidas/">
 <meta property="og:image" content="https://felipeanali.github.io/mensajito/7vidas/portada.jpg">
 <meta property="og:image:width" content="1200">
@@ -98,7 +98,7 @@
   .pista{margin-top:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);animation:pulso 2s ease-in-out infinite}
   @keyframes pulso{50%{opacity:.45}}
 
-  /* ---------- Las 7 vidas ---------- */
+  /* ---------- Huellitas ---------- */
   .vidas{display:flex;gap:8px;justify-content:center;flex-wrap:nowrap;margin-top:18px}
   .vida{
     position:relative;
@@ -157,6 +157,35 @@
     width:44px;height:44px;border-radius:50%;
     border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.25);color:#fff;font-size:18px;cursor:pointer;
   }
+  .detalles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .detalles span{padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-weight:800;font-size:14px}
+  .horas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .hora{
+    min-width:92px;
+    padding:12px 14px;
+    border-radius:14px;
+    border:2px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.06);
+    color:var(--texto);
+    font-weight:800;font-size:16px;
+    cursor:pointer;
+  }
+  .hora.on{border-color:var(--oro);background:rgba(255,210,122,.16);color:var(--oro);box-shadow:0 0 18px rgba(255,210,122,.35)}
+  .hora:focus-visible,.campo input:focus-visible,.link:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+  .campo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;font-weight:800;font-size:14px;color:var(--suave)}
+  .campo input{
+    font:inherit;font-size:16px;
+    padding:11px 14px;border-radius:12px;
+    border:2px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.08);color:var(--texto);
+    color-scheme:dark;
+  }
+  a.btn{display:inline-block;text-decoration:none}
+  .btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+  .link{margin-top:14px;border:0;background:none;color:var(--suave);text-decoration:underline;font-size:14px;font-weight:700;cursor:pointer}
+  .candado{font-size:46px;line-height:1;margin-bottom:6px;animation:flotar 2.6s ease-in-out infinite}
+  @keyframes flotar{50%{transform:translateY(-6px) rotate(-4deg)}}
+
   [hidden]{display:none !important}
   @media (max-width:360px){ .vida{width:34px;height:34px;font-size:16px} .vidas{gap:6px} }
   @media (prefers-reduced-motion: reduce){
@@ -173,7 +202,7 @@
   <!-- 0. El gato dormido -->
   <section class="paso" id="p0">
     <h1>Tengo algo importante<br>que decirte…</h1>
-    <p class="sub">Pero primero, despierta al gatito. Tócalo 3 veces 🐾</p>
+    <p class="sub">Pero el gatito guarda el secreto. Despiértalo tocándolo 3 veces 🐾</p>
     <button class="gato" id="gato" type="button" aria-label="Despertar al gato">
       <div class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>
       <svg viewBox="0 0 170 118" aria-hidden="true">
@@ -219,39 +248,46 @@
     <div class="pista" id="pistaGato">toca al gatito (0 / 3)</div>
   </section>
 
-  <!-- 1. Las 7 vidas -->
+  <!-- 1. El mensaje misterioso -->
   <section class="paso" id="p1" hidden>
-    <div class="mano">¿Sabías que…?</div>
-    <h2>Dicen que los gatos<br>tienen 7 vidas</h2>
-    <div class="vidas" id="vidasA"></div>
-    <p class="sub" style="margin-top:30px">Pues yo tengo un plan con eso…</p>
-    <button class="btn" id="aNota" type="button">¿Cuál plan? 👀</button>
-  </section>
-
-  <!-- 2. La explicación -->
-  <section class="paso" id="p2" hidden>
+    <div class="candado" aria-hidden="true">🤫</div>
     <div class="nota" id="nota"></div>
-    <div class="vidas" id="vidasB"></div>
-    <div class="leyenda" id="leyenda">Toca la primera vida ✨</div>
+    <div class="detalles" id="detalles"></div>
+    <button class="btn" id="aAgendar" type="button">Agendar la cita 🐾</button>
   </section>
 
-  <!-- 3. La pregunta -->
+  <!-- 2. Escoger la hora -->
+  <section class="paso" id="p2" hidden>
+    <div class="mano">Hoy</div>
+    <h2>¿A qué hora te robo?</h2>
+    <div class="horas" id="horas"></div>
+    <label class="campo">o escoge otra hora
+      <input type="time" id="otraHora">
+    </label>
+    <a class="btn" id="confirmar" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar la cita 🐾</a>
+    <button class="link" id="aReagendar" type="button">Hoy no puedo… ¿reagendamos? 🙈</button>
+  </section>
+
+  <!-- 3. Reagendar -->
   <section class="paso" id="p3" hidden>
-    <div class="vida-num">Vida 1 de 7</div>
-    <div class="pregunta">¿Quieres ser<br>mi novia?</div>
-    <div class="respuestas">
-      <button class="btn si" id="si" type="button">Sí 💛</button>
-      <button class="btn claro" id="pensar" type="button">Déjame pensarlo 🙈</button>
-    </div>
-    <div class="respuesta-txt" id="respuestaTxt" aria-live="polite"></div>
+    <div class="mano">No pasa nada</div>
+    <h2>El misterio puede esperar un poquito 😼</h2>
+    <label class="campo">¿Qué día?
+      <input type="date" id="nuevoDia">
+    </label>
+    <label class="campo">¿A qué hora?
+      <input type="time" id="nuevaHora" value="19:00">
+    </label>
+    <a class="btn" id="proponer" href="#" target="_blank" rel="noopener" aria-disabled="true">Proponer nueva fecha 🐾</a>
+    <button class="link" id="volverHoy" type="button">Mejor sí puedo hoy 😏</button>
   </section>
 
-  <!-- 4. Final -->
+  <!-- 4. Listo -->
   <section class="paso" id="p4" hidden>
-    <div class="vida-num">Vida 1 de 7: ✅</div>
-    <h2>¡Dijiste que sí! 🐾💛</h2>
-    <div class="vidas" id="vidasC"></div>
-    <p class="final-txt" id="finalTxt" style="margin-top:30px"></p>
+    <div class="candado" aria-hidden="true">🐾</div>
+    <h2 id="listoTitulo">¡Cita agendada!</h2>
+    <p class="final-txt" id="listoTxt"></p>
+    <p class="sub" style="font-size:14px">Si no se abrió WhatsApp, <a id="otraVez" href="#" target="_blank" rel="noopener" style="color:var(--oro)">toca aquí para enviármelo</a>.</p>
     <div class="firma" id="firma"></div>
   </section>
 </main>
@@ -264,14 +300,16 @@
   //  EDITA AQUÍ
   // ===================================================================
   var CONFIG = {
+    whatsapp: "573160438600",         // a dónde llega la confirmación
     firma: "— Felipe 🐾",
     nota: [
-      "Te lo voy a pedir <b>7 veces</b>, una por cada vida de un gato.",
-      "Esta es la <b>primera</b>: sencilla, aquí, comiendo algo pequeño contigo. No es la oficial; la oficial merece un momento especial, y va a llegar.",
-      "¿Y si algún día esto se quisiera terminar? Pues me tocaría volver a pedírtelo, <b>vida por vida</b>, hasta las 7.",
-      "Así que hoy empiezo por la primera…"
+      "No te lo voy a decir por aquí.",
+      "Tiene que ser <b>en persona</b>, y tiene que ser <b>hoy</b>.",
+      "Así que te invito a una cita: algo pequeñito para comer, tú y yo.",
+      "No preguntes nada… solo ven. 🐾"
     ],
-    final: "Esta fue la apertura, sencilla y de corazón. Todavía me quedan 6 vidas para pedírtelo… y la oficial te va a tomar por sorpresa. 😼"
+    detalles: ["📅 Hoy", "📍 Absenta", "🍽️ Algo pequeño para comer"],
+    horas: ["18:00", "19:00", "20:00"]
   };
   // ===================================================================
 
@@ -282,7 +320,7 @@
   function sesionAudio(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
   sesionAudio("playback");
   $("nota").innerHTML = CONFIG.nota.map(function(t){ return "<p>" + t + "</p>"; }).join("");
-  $("finalTxt").textContent = CONFIG.final;
+  CONFIG.detalles.forEach(function(d){ var s = document.createElement("span"); s.textContent = d; $("detalles").appendChild(s); });
   $("firma").textContent = CONFIG.firma;
 
   (function(){
@@ -297,13 +335,12 @@
   // ---------- Sonido ----------
   var musica = new Audio("../velitas/musica.mp3");
   musica.loop = true; musica.preload = "auto"; musica.setAttribute("playsinline", "");
-  musica.volume = .7;
   var silencio = false, sonando = false;
   function sonarMusica(){ if (sonando) return; sonando = true; var p = musica.play(); if (p && p.catch) p.catch(function(){}); $("musica").hidden = false; }
   $("musica").addEventListener("click", function(){
     silencio = !silencio;
-    if (silencio){ musica.pause(); this.textContent = "🔈"; }
-    else { var p = musica.play(); if (p && p.catch) p.catch(function(){}); this.textContent = "🔊"; }
+    if (silencio){ musica.pause(); this.textContent = "🔈"; this.setAttribute("aria-label", "Poner la música"); }
+    else { var p = musica.play(); if (p && p.catch) p.catch(function(){}); this.textContent = "🔊"; this.setAttribute("aria-label", "Silenciar la música"); }
   });
   var ac = null;
   function audio(){
@@ -330,6 +367,7 @@
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .05); g.gain.linearRampToValueAtTime(.14, t + .35); g.gain.exponentialRampToValueAtTime(.0005, t + .6);
     o.start(t); o.stop(t + .62);
   }
+  function exito(){ [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ setTimeout(function(){ tono(f, .5, .09); }, i * 100); }); }
   function particulas(n, cosas){
     if (reduce) return;
     var w = window.innerWidth, h = window.innerHeight;
@@ -338,30 +376,27 @@
         var s = document.createElement("span");
         s.className = "particula";
         s.textContent = cosas[i % cosas.length];
-        s.style.left = azar(20, w - 40) + "px"; s.style.top = azar(h * .35, h * .9) + "px";
+        s.style.left = azar(20, w - 40) + "px"; s.style.top = azar(h * .4, h * .92) + "px";
         s.style.setProperty("--x", azar(-40, 40) + "px");
         document.body.appendChild(s);
         setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1700);
       }, i * 70);
     })(i);
   }
-  function ir(id){ ["p0", "p1", "p2", "p3", "p4"].forEach(function(p){ $(p).hidden = p !== id; }); }
-
-  // Las 7 vidas (se dibujan en cada paso)
-  function pintarVidas(cont, opciones){
-    var c = $(cont); c.innerHTML = "";
-    for (var i = 0; i < 7; i++){
-      var v = document.createElement(i === 0 && opciones.lista ? "button" : "div");
-      v.className = "vida" + (opciones.aparece ? " aparece" : "");
-      if (opciones.aparece) v.style.animationDelay = (i * .12) + "s";
-      v.textContent = i === 0 && opciones.hecha ? "💛" : "🐾";
-      if (i === 0 && opciones.lista){ v.type = "button"; v.classList.add("lista"); v.setAttribute("aria-label", "Primera vida"); }
-      if (i === 0 && opciones.hecha) v.classList.add("hecha");
-      var sm = document.createElement("small"); sm.textContent = i + 1; v.appendChild(sm);
-      c.appendChild(v);
-    }
-    return c.firstChild;
+  function ir(id){ ["p0", "p1", "p2", "p3", "p4"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
+  function linkWa(texto){ return "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(texto); }
+  function bonita(hhmm){
+    var p = hhmm.split(":"), h = parseInt(p[0], 10), m = p[1] || "00";
+    var suf = h >= 12 ? "pm" : "am", h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ":" + m + " " + suf;
   }
+  var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  function fechaBonita(iso){
+    var p = iso.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return DIAS[d.getDay()] + " " + d.getDate() + " de " + MESES[d.getMonth()];
+  }
+  function activar(a, url){ a.href = url; a.setAttribute("aria-disabled", "false"); }
 
   // ===================================================================
   //  0. Despertar al gato
@@ -379,48 +414,62 @@
     if (toques < 3) return;
     g.classList.add("despierto");
     miau();
-    $("pistaGato").textContent = "¡miau! 🐾";
-    setTimeout(function(){
-      ir("p1");
-      pintarVidas("vidasA", {aparece: true});
-      for (var i = 0; i < 7; i++) (function(i){ setTimeout(function(){ tono(523.25 * Math.pow(2, [0, 2, 4, 5, 7, 9, 11][i] / 12), .35, .06); }, i * 120); })(i);
-    }, reduce ? 200 : 1200);
+    $("pistaGato").textContent = "¡miau! tiene algo para ti 🐾";
+    setTimeout(function(){ ir("p1"); tono(659.25, .5, .08); }, reduce ? 200 : 1300);
   });
 
   // ===================================================================
-  //  1 → 2. El plan
+  //  1 → 2. Agendar
   // ===================================================================
-  $("aNota").addEventListener("click", function(){
-    ir("p2");
-    var primera = pintarVidas("vidasB", {lista: true});
-    primera.addEventListener("click", function(){
-      tono(783.99, .5, .1); tono(1046.5, .6, .08);
-      vibrar([20, 40, 20]);
-      ir("p3");
-    });
+  $("aAgendar").addEventListener("click", function(){ ir("p2"); });
+  var horaHoy = "";
+  function elegirHora(h){
+    horaHoy = h;
+    var bs = $("horas").children;
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-h") === h);
+    activar($("confirmar"), linkWa("🐾 Acepto la cita misteriosa de hoy a las " + bonita(h) + ". Ya quiero saber qué es 👀"));
+    tono(784, .25, .07);
+  }
+  CONFIG.horas.forEach(function(h){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "hora"; b.setAttribute("data-h", h);
+    b.textContent = bonita(h);
+    b.addEventListener("click", function(){ $("otraHora").value = ""; elegirHora(h); });
+    $("horas").appendChild(b);
+  });
+  $("otraHora").addEventListener("change", function(){ if (this.value) elegirHora(this.value); });
+  $("confirmar").addEventListener("click", function(){
+    if (!horaHoy) return;
+    $("otraVez").href = this.href;
+    $("listoTitulo").textContent = "¡Cita agendada! 🐾";
+    $("listoTxt").textContent = "Te espero hoy a las " + bonita(horaHoy) + ". Lo demás… es sorpresa. 🤫";
+    setTimeout(function(){ ir("p4"); exito(); vibrar([30, 50, 30]); particulas(24, ["🐾", "✨", "🤫", "💛"]); }, 150);
   });
 
   // ===================================================================
-  //  3. La pregunta
+  //  3. Reagendar
   // ===================================================================
-  var pensadas = 0;
-  var PENSAR = [
-    "Tranquila 😌 me quedan 6 vidas para volver a preguntarte.",
-    "Sin afán… aunque el gatito ya está ilusionado 🐱",
-    "Aquí sigo, esperando con paciencia de gato 🐾"
-  ];
-  $("pensar").addEventListener("click", function(){
-    $("respuestaTxt").textContent = PENSAR[pensadas % PENSAR.length];
-    pensadas++;
-    tono(392, .3, .07);
-  });
-  $("si").addEventListener("click", function(){
-    ir("p4");
-    pintarVidas("vidasC", {hecha: true});
-    miau();
-    [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach(function(f, i){ setTimeout(function(){ tono(f, .6, .09); }, i * 110); });
-    vibrar([40, 60, 40, 60, 140]);
-    particulas(30, ["💛", "🐾", "✨", "😻"]);
+  (function(){
+    var m = new Date(); m.setDate(m.getDate() + 1);
+    var iso = m.getFullYear() + "-" + ("0" + (m.getMonth() + 1)).slice(-2) + "-" + ("0" + m.getDate()).slice(-2);
+    $("nuevoDia").min = iso;
+  })();
+  function actualizarPropuesta(){
+    var d = $("nuevoDia").value, h = $("nuevaHora").value;
+    if (!d || !h){ $("proponer").setAttribute("aria-disabled", "true"); return; }
+    activar($("proponer"), linkWa("🐾 Hoy no puedo… ¿reagendamos la cita misteriosa para el " + fechaBonita(d) + " a las " + bonita(h) + "? 🙈"));
+  }
+  $("nuevoDia").addEventListener("change", actualizarPropuesta);
+  $("nuevaHora").addEventListener("change", actualizarPropuesta);
+  $("aReagendar").addEventListener("click", function(){ ir("p3"); });
+  $("volverHoy").addEventListener("click", function(){ ir("p2"); });
+  $("proponer").addEventListener("click", function(){
+    var d = $("nuevoDia").value, h = $("nuevaHora").value;
+    if (!d || !h) return;
+    $("otraVez").href = this.href;
+    $("listoTitulo").textContent = "¡Nueva fecha propuesta! 🐾";
+    $("listoTxt").textContent = "El " + fechaBonita(d) + " a las " + bonita(h) + ". El misterio te espera… 🤫";
+    setTimeout(function(){ ir("p4"); exito(); particulas(18, ["🐾", "✨", "🤫"]); }, 150);
   });
 })();
 </script>
