@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Batería baja 🔋</title>
+<meta name="description" content="Estoy en modo ahorro de energía… pero tengo algo que decirte.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🔋 Batería baja… pero tengo algo que decirte">
+<meta property="og:description" content="Una cartica pequeña para ti 🤍">
+<meta property="og:url" content="https://felipeanali.github.io/mensajito/bateria/">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/bateria/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141826">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#141826;
+    --azul:#232a40;
+    --texto:#eef0f6;
+    --suave:rgba(238,240,246,.66);
+    --rojo:#ff5a5a;
+    --verde:#5ee08a;
+    --papel:#fbf7ef;
+    --tinta:#2e2a33;
+  }
+  *{box-sizing:border-box}
+  button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit}
+  html,body{margin:0;height:100%}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:#141826;
+    background:radial-gradient(100% 60% at 50% 0%, #232a40 0%, #141826 70%);
+    color:var(--texto);
+    font-family:"Nunito",system-ui,-apple-system,sans-serif;
+    -webkit-text-size-adjust:100%;
+            text-size-adjust:100%;
+    overflow:hidden;
+    -webkit-user-select:none;
+            user-select:none;
+  }
+  .lluvia{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.35}
+  .lluvia i{position:absolute;top:-20px;width:1px;height:60px;background:linear-gradient(transparent, rgba(180,195,230,.5));animation:cae linear infinite}
+  @keyframes cae{to{transform:translateY(110vh)}}
+  .escena{
+    position:fixed;top:0;right:0;bottom:0;left:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+  }
+  .paso{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center;animation:entra 1s cubic-bezier(.2,.8,.2,1)}
+  .paso[hidden]{display:none}
+  @keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;margin:0}
+  h1{font-size:28px;line-height:1.2}
+  h2{font-size:23px;line-height:1.25}
+  .sub{margin:10px 0 0;color:var(--suave);font-size:15.5px;line-height:1.55;max-width:30ch}
+  .btn{
+    margin-top:22px;
+    border:0;border-radius:999px;
+    padding:13px 26px;
+    background:var(--texto);
+    color:var(--noche);
+    font-weight:800;font-size:15.5px;
+    cursor:pointer;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,.7);
+  }
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible,.corazon:focus-visible{outline:3px solid var(--verde);outline-offset:4px}
+
+  /* ---------- Batería ---------- */
+  .bateria{
+    position:relative;
+    width:170px;height:84px;
+    margin:24px 0 10px;
+    border:5px solid rgba(238,240,246,.85);
+    border-radius:18px;
+    padding:6px;
+  }
+  .bateria:after{content:"";position:absolute;right:-16px;top:50%;width:9px;height:30px;margin-top:-15px;border-radius:0 6px 6px 0;background:rgba(238,240,246,.85)}
+  .bateria .carga{height:100%;width:7%;border-radius:9px;background:var(--rojo);transition:width .2s linear, background .4s ease}
+  .bateria.baja .carga{animation:parpadeo 1.6s ease-in-out infinite}
+  @keyframes parpadeo{50%{opacity:.35}}
+  .porcentaje{font-weight:800;font-size:15px;letter-spacing:.06em;color:var(--suave)}
+  .porcentaje b{color:var(--texto)}
+
+  /* ---------- Carta ---------- */
+  .carta{
+    width:100%;
+    padding:24px 22px 16px;
+    border-radius:14px;
+    background:var(--papel);
+    color:var(--tinta);
+    text-align:left;
+    box-shadow:0 30px 60px -26px rgba(0,0,0,.85);
+  }
+  .carta .pagina{
+    min-height:250px;
+    max-height:58vh;
+    overflow:auto;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-user-select:text;
+            user-select:text;
+  }
+  .carta .pagina.anim{animation:entra .6s ease}
+  .carta .pagina p{margin:0}
+  .carta .controles{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+  .carta .controles button{border:0;background:var(--tinta);color:#fff;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer}
+  .carta .controles button:disabled{opacity:.2}
+  .carta .controles button:focus-visible{outline:3px solid #6a7bd8;outline-offset:2px}
+  .puntos{display:flex;gap:6px}
+  .puntos i{width:7px;height:7px;border-radius:50%;background:rgba(46,42,51,.2)}
+  .puntos i.on{background:var(--tinta)}
+  .bateria-mini{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:12px;font-weight:800;color:#8a8494;letter-spacing:.08em}
+  .bateria-mini span{display:inline-block;width:26px;height:12px;border:2px solid #8a8494;border-radius:3px;position:relative}
+  .bateria-mini span:before{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:3px;background:var(--rojo);border-radius:1px}
+
+  /* ---------- Recargar ---------- */
+  .corazon{
+    position:relative;
+    width:120px;height:120px;
+    margin-top:20px;
+    border:0;border-radius:50%;
+    background:rgba(255,255,255,.08);
+    font-size:54px;
+    cursor:pointer;
+    -webkit-touch-callout:none;
+    transition:transform .2s ease;
+  }
+  .corazon.apretado{transform:scale(.94);background:rgba(94,224,138,.16)}
+  .pista{margin-top:12px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+  .te-amo{font-family:"Caveat",cursive;font-size:64px;line-height:1;color:var(--texto);margin-top:10px;text-shadow:0 0 30px rgba(94,224,138,.45)}
+  .firma{margin-top:10px;font-family:"Caveat",cursive;font-size:26px;color:var(--suave)}
+  .particula{position:fixed;z-index:20;pointer-events:none;font-size:20px;animation:sube 1.6s ease-out forwards}
+  @keyframes sube{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x,0),-110px) scale(1.1)}}
+
+  .musica{
+    position:fixed;z-index:10;
+    top:max(12px, env(safe-area-inset-top));right:12px;
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;font-size:18px;cursor:pointer;
+  }
+  [hidden]{display:none !important}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important}
+    .lluvia{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="lluvia" id="lluvia" aria-hidden="true"></div>
+<button class="musica" id="musica" type="button" aria-label="Pausar la canción" hidden>🔊</button>
+<audio id="cancion" preload="none" loop playsinline></audio>
+
+<main class="escena">
+
+  <!-- 0. Batería baja -->
+  <section class="paso" id="p0">
+    <div class="bateria baja" aria-hidden="true"><div class="carga" id="carga0"></div></div>
+    <div class="porcentaje"><b>7 %</b> · modo ahorro de energía</div>
+    <h1 style="margin-top:22px">Ando con la batería baja…</h1>
+    <p class="sub">pero tengo algo que decirte. Ponte cómoda y, si puedes, sube el volumen 🎧</p>
+    <button class="btn" id="leer" type="button">Leer la carta 💌</button>
+  </section>
+
+  <!-- 1. La carta -->
+  <section class="paso" id="p1" hidden>
+    <div class="carta">
+      <div class="bateria-mini"><span></span> 7 % · PARA TI</div>
+      <div class="pagina" id="pagina"></div>
+      <div class="controles">
+        <button id="ant" type="button" aria-label="Página anterior">‹</button>
+        <div class="puntos" id="puntos"></div>
+        <button id="sig" type="button" aria-label="Página siguiente">›</button>
+      </div>
+    </div>
+    <button class="btn" id="aRecargar" type="button" hidden>Una última cosa 🤍</button>
+  </section>
+
+  <!-- 2. Recargar -->
+  <section class="paso" id="p2" hidden>
+    <h2 id="tituloRecarga">Tu compañía es lo que me recarga</h2>
+    <div class="bateria baja" id="bateria2" aria-hidden="true"><div class="carga" id="carga2"></div></div>
+    <div class="porcentaje" id="porcentaje2"><b>7 %</b></div>
+    <button class="corazon" id="corazon" type="button" aria-label="Mantén presionado para recargar">🤍</button>
+    <div class="pista" id="pistaRecarga">mantén presionado el corazón</div>
+    <div id="final" hidden>
+      <div class="te-amo">Te amo</div>
+      <div class="firma" id="firma"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===================================================================
+  //  EDITA AQUÍ
+  // ===================================================================
+  var CONFIG = {
+    firma: "— Pipe 🤍",
+    // La canción: sube el MP3 a esta misma carpeta (bateria/) con uno de estos nombres
+    canciones: ["cancion.mp3", "500 Miles.mp3", "500_Miles.mp3", "500 miles.mp3"],
+    paginas: [
+      "No soy bueno con las palabras bonitas, nunca lo he sido, y estos últimos días seguro has sentido que estoy lejos, que hablo menos, que me quedo mirando la pared o me pierdo en la nada. La verdad es que ni yo sé qué carajos pasa en mi cabeza. A veces me pierdo en el mundo, el cuerpo entra en piloto automático y la mente solo pide quedarse en blanco, apagar el ruido, descansar un maldito segundo.",
+      "Pero no escribo esto para que me tengas lástima ni para hablar de mí. Escribo para decirte que, aunque esté agotado y con la cabeza hecha un desastre, te amo.",
+      "Quizás no te di ese abrazo que esperabas, o se me olvidó decirte lo hermosa que te ves. No es falta de ganas. Es que a veces siento que tengo la batería tan muerta que, si te abrazo ahora, te voy a contagiar este cansancio y vas a pensar que no es real, que es por compromiso. Y contigo nada es por compromiso.",
+      "Por eso busco otras formas. Un mensaje corto, un detalle tonto, cualquier gesto pequeño para que sepas que sigo ahí, aunque esté hecho mirando a la nada.",
+      "Me haces falta. Y eso me asusta un poco porque siempre fui un tipo solitario, alguien que aprendió a estar bien consigo mismo y a no necesitar a nadie. Que me den ganas de verte, de tenerte cerca, no es algo que me pase todos los días. Es raro para mí, pero es verdad: te amo en serio.",
+      "Puedo perderme en la nada mil veces, quedarme mudo y desaparecer en mis propios pensamientos, pero incluso en medio de ese vacío siempre termino buscándote. Tal vez no sea de la forma perfecta que ves en las películas, pero siempre vuelvo a ti. Porque al final del día, en medio de la nada, tu compañía es lo único que me da un poco de paz.",
+      "Y esta carta suena triste, como si estuviera mal, pero no: sé que estoy bien, solo estoy un poco bajo de energía. Y más allá de cómo suene la carta, solo quiero que sepas que te amo."
+    ]
+  };
+  // ===================================================================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function azar(a, b){ return a + Math.random() * (b - a); }
+  function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function sesionAudio(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
+  sesionAudio("playback");
+  $("firma").textContent = CONFIG.firma;
+
+  // Lluvia suave de fondo
+  (function(){
+    for (var i = 0; i < 26; i++){
+      var g = document.createElement("i");
+      g.style.left = azar(0, 100) + "%";
+      g.style.animationDuration = azar(1.6, 3.2) + "s";
+      g.style.animationDelay = azar(0, 3) + "s";
+      $("lluvia").appendChild(g);
+    }
+  })();
+
+  // ===================================================================
+  //  La canción: suena apenas abre la carta
+  // ===================================================================
+  var cancion = $("cancion"), idx = 0, empezo = false, pausada = false;
+  function cargar(){ cancion.src = encodeURI(CONFIG.canciones[idx]); cancion.load(); }
+  cancion.addEventListener("error", function(){
+    idx++;
+    if (idx < CONFIG.canciones.length){ cargar(); var p = cancion.play(); if (p && p.catch) p.catch(function(){}); }
+  });
+  cancion.addEventListener("playing", function(){ $("musica").hidden = false; });
+  function sonar(){
+    if (empezo) return;
+    empezo = true;
+    sesionAudio("playback");
+    cargar();
+    try { cancion.volume = 0; } catch(e){}
+    var p = cancion.play(); if (p && p.catch) p.catch(function(){});
+    var v = 0, t = setInterval(function(){
+      v = Math.min(.9, v + .05);
+      try { cancion.volume = v; } catch(e){}
+      if (v >= .9) clearInterval(t);
+    }, 160);
+  }
+  $("musica").addEventListener("click", function(){
+    pausada = !pausada;
+    if (pausada){ cancion.pause(); this.textContent = "🔈"; this.setAttribute("aria-label", "Poner la canción"); }
+    else { var p = cancion.play(); if (p && p.catch) p.catch(function(){}); this.textContent = "🔊"; this.setAttribute("aria-label", "Pausar la canción"); }
+  });
+
+  function ir(id){ ["p0", "p1", "p2"].forEach(function(p){ $(p).hidden = p !== id; }); }
+
+  // ===================================================================
+  //  La carta
+  // ===================================================================
+  var pag = 0, total = CONFIG.paginas.length;
+  for (var d = 0; d < total; d++) $("puntos").appendChild(document.createElement("i"));
+  function pintar(){
+    var el = $("pagina");
+    el.classList.remove("anim"); void el.offsetWidth; el.classList.add("anim");
+    el.innerHTML = "";
+    var p = document.createElement("p"); p.textContent = CONFIG.paginas[pag]; el.appendChild(p);
+    el.scrollTop = 0;
+    $("ant").disabled = pag === 0;
+    $("sig").disabled = pag === total - 1;
+    var ds = $("puntos").children;
+    for (var i = 0; i < ds.length; i++) ds[i].className = i === pag ? "on" : "";
+    if (pag === total - 1) setTimeout(function(){ $("aRecargar").hidden = false; }, 1200);
+  }
+  $("leer").addEventListener("click", function(){ sonar(); ir("p1"); pintar(); });
+  $("ant").addEventListener("click", function(){ if (pag > 0){ pag--; pintar(); } });
+  $("sig").addEventListener("click", function(){ if (pag < total - 1){ pag++; pintar(); } });
+  (function(){
+    var x0 = null, el = $("pagina");
+    el.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    el.addEventListener("touchend", function(e){
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (dx < -50 && pag < total - 1){ pag++; pintar(); }
+      else if (dx > 50 && pag > 0){ pag--; pintar(); }
+    });
+  })();
+
+  // ===================================================================
+  //  Recargar: mantener presionado el corazón
+  // ===================================================================
+  $("aRecargar").addEventListener("click", function(){ ir("p2"); });
+  (function(){
+    var cor = $("corazon"), carga = $("carga2"), DUR = 3200, nivel = 7, activo = false, ultimo = 0, listo = false, ultimoVib = 0;
+    function pintarCarga(){
+      carga.style.width = nivel + "%";
+      carga.style.background = nivel < 20 ? "var(--rojo)" : (nivel < 50 ? "#ffc24a" : "var(--verde)");
+      $("porcentaje2").innerHTML = "<b>" + Math.round(nivel) + " %</b>" + (nivel >= 100 ? " · cargado 🤍" : "");
+    }
+    function paso(t){
+      if (!activo || listo) return;
+      var dt = t - ultimo; ultimo = t;
+      nivel = Math.min(100, nivel + dt / DUR * 93);
+      pintarCarga();
+      if (t - ultimoVib > 180){ ultimoVib = t; vibrar(8); }
+      if (Math.random() < .12){ var r = cor.getBoundingClientRect(); particula(r.left + r.width / 2 + azar(-40, 40), r.top + azar(0, 30), "🤍"); }
+      if (nivel >= 100){ terminar(); return; }
+      requestAnimationFrame(paso);
+    }
+    function terminar(){
+      listo = true; activo = false;
+      cor.classList.remove("apretado");
+      cor.textContent = "💚";
+      $("bateria2").classList.remove("baja");
+      $("tituloRecarga").textContent = "Batería al 100 %";
+      $("pistaRecarga").hidden = true;
+      $("final").hidden = false;
+      vibrar([40, 60, 40, 60, 120]);
+      for (var i = 0; i < 22; i++) (function(i){ setTimeout(function(){ particula(azar(20, window.innerWidth - 20), azar(window.innerHeight * .4, window.innerHeight * .9), ["🤍", "💚", "✨"][i % 3]); }, i * 80); })(i);
+    }
+    cor.addEventListener("pointerdown", function(e){
+      if (listo) return;
+      e.preventDefault();
+      try { cor.setPointerCapture(e.pointerId); } catch(err){}
+      activo = true; ultimo = performance.now();
+      cor.classList.add("apretado");
+      $("bateria2").classList.remove("baja");
+      requestAnimationFrame(paso);
+    });
+    function soltar(){
+      if (!activo) return;
+      activo = false;
+      cor.classList.remove("apretado");
+      if (!listo) $("pistaRecarga").textContent = "no sueltes… un poquito más 🤍";
+    }
+    cor.addEventListener("pointerup", soltar);
+    cor.addEventListener("pointercancel", soltar);
+    cor.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+    cor.addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && !listo){ e.preventDefault(); nivel = 100; pintarCarga(); terminar(); } });
+    pintarCarga();
+  })();
+
+  function particula(x, y, txt){
+    if (reduce) return;
+    var s = document.createElement("span");
+    s.className = "particula"; s.textContent = txt;
+    s.style.left = (x - 10) + "px"; s.style.top = (y - 10) + "px";
+    s.style.setProperty("--x", azar(-40, 40) + "px");
+    document.body.appendChild(s);
+    setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1700);
+  }
+})();
+</script>
+</body>
+</html>
