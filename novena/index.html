@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Novena de Aguinaldos 🌟</title>
+<meta name="description" content="La Novena de Aguinaldos completa, paso a paso, para rezarla en familia del 16 al 24 de diciembre.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🌟 Novena de Aguinaldos">
+<meta property="og:description" content="Para rezarla en familia, paso a paso, del 16 al 24 de diciembre 🕯️">
+<meta property="og:url" content="https://felipeanali.github.io/mensajito/novena/">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/novena/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16382a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#16382a;
+    --verde-2:#1f4a37;
+    --oro:#e2b45a;
+    --oro-2:#c8963a;
+    --crema:#fbf6ea;
+    --crema-2:#f3e9d2;
+    --tinta:#1e2b24;
+    --vino:#8c2a2a;
+    --suave:#5d6a62;
+    --letra:18px;
+  }
+  *{box-sizing:border-box}
+  button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit}
+  html,body{margin:0}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:#16382a;
+    background:radial-gradient(120% 70% at 50% 0%, #245540 0%, #16382a 60%, #10291f 100%);
+    background-attachment:fixed;
+    color:var(--crema);
+    font-family:"Nunito",system-ui,-apple-system,sans-serif;
+    -webkit-text-size-adjust:100%;
+            text-size-adjust:100%;
+  }
+  .estrellas{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0}
+  .estrellas i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff7d6;opacity:.55;animation:titila 3.2s ease-in-out infinite}
+  @keyframes titila{50%{opacity:.12}}
+  .app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:max(14px, env(safe-area-inset-top)) 14px calc(100px + env(safe-area-inset-bottom))}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;margin:0}
+  [hidden]{display:none !important}
+  .btn{
+    border:0;border-radius:999px;
+    padding:13px 22px;
+    background:linear-gradient(135deg, #f0c873, var(--oro-2));
+    color:#2a1c05;
+    font-weight:800;font-size:16px;
+    cursor:pointer;
+    box-shadow:0 12px 26px -12px rgba(0,0,0,.6);
+  }
+  .btn.claro{background:rgba(255,255,255,.1);color:var(--crema);box-shadow:none;border:1px solid rgba(255,255,255,.22)}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.35}
+  .btn:focus-visible,.vela:focus-visible,.cuenta:focus-visible,.icono:focus-visible{outline:3px solid #fff3c4;outline-offset:3px}
+
+  /* ---------- Portada ---------- */
+  .portada{text-align:center;padding-top:22px}
+  .estrella-grande{font-size:56px;line-height:1;filter:drop-shadow(0 0 18px rgba(255,214,120,.8));animation:brilla 3s ease-in-out infinite}
+  @keyframes brilla{50%{transform:scale(1.08);filter:drop-shadow(0 0 28px rgba(255,214,120,1))}}
+  .pre{margin-top:12px;font-size:13px;font-weight:800;letter-spacing:.32em;color:var(--oro)}
+  .portada h1{font-size:44px;line-height:1.02;margin-top:6px;letter-spacing:.01em}
+  .lema{margin:10px auto 0;font-family:"Lora",serif;font-style:italic;font-size:16px;color:rgba(251,246,234,.8);max-width:30ch}
+  .fechas{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--oro)}
+  .velas{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:26px 0 8px}
+  .vela{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--crema)}
+  .vela .cirio{position:relative;width:16px;height:46px;margin-top:22px;border-radius:4px 4px 3px 3px;background:linear-gradient(90deg,#fffaf0,#efe0c2 60%,#d6c19b)}
+  .vela .cirio:before{content:"";position:absolute;left:50%;top:-6px;width:2px;height:7px;margin-left:-1px;background:#3b2a1c}
+  .vela .llama{position:absolute;left:50%;top:0;width:12px;height:20px;margin-left:-6px;border-radius:50% 50% 45% 45% / 65% 65% 35% 35%;background:radial-gradient(60% 50% at 50% 75%, #fff8d8 0%, #ffd36b 40%, #ff8a2b 75%, rgba(255,90,20,0) 100%);opacity:0;transform:scale(.3);transform-origin:50% 100%;transition:all .5s cubic-bezier(.3,1.6,.5,1)}
+  .vela.hecha .llama{opacity:1;transform:none;animation:flama .2s ease-in-out infinite alternate}
+  @keyframes flama{to{transform:scale(.92,1.08) rotate(2deg)}}
+  .vela .n{margin-top:6px;font-size:13px;font-weight:800}
+  .vela .f{font-size:10px;opacity:.7}
+  .vela.hoy .cirio{box-shadow:0 0 0 2px var(--oro), 0 0 16px rgba(226,180,90,.6)}
+  .vela.elegida .n{color:var(--oro)}
+  .ayuda-velas{font-size:12.5px;color:rgba(251,246,234,.7)}
+  .portada .btn{margin-top:22px;font-size:17px;padding:15px 28px}
+  .como{margin:24px auto 0;max-width:420px;text-align:left;font-size:14px;line-height:1.5;color:rgba(251,246,234,.82);background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px}
+  .como b{color:var(--oro)}
+
+  /* ---------- Novena ---------- */
+  .barra-sup{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 0 10px;background:linear-gradient(#16382a 70%, rgba(22,56,42,0))}
+  .icono{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:var(--crema);font-size:17px;font-weight:800;cursor:pointer}
+  .titulo-dia{flex:1;min-width:0}
+  .titulo-dia b{display:block;font-family:"Fraunces",serif;font-size:18px}
+  .titulo-dia small{font-size:12px;color:rgba(251,246,234,.7);font-weight:800}
+  .progreso{height:5px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:5px}
+  .progreso i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c873,var(--oro-2));transition:width .4s ease}
+  .hoja{
+    margin-top:6px;
+    padding:22px 20px 20px;
+    border-radius:20px;
+    background:var(--crema);
+    color:var(--tinta);
+    box-shadow:0 30px 60px -28px rgba(0,0,0,.8);
+    animation:entra .45s ease;
+  }
+  @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hoja .rotulo{font-size:11px;font-weight:800;letter-spacing:.24em;color:var(--oro-2);text-transform:uppercase}
+  .hoja h2{margin-top:4px;font-size:25px;line-height:1.15;color:var(--verde)}
+  .hoja .linea{display:flex;align-items:center;gap:8px;margin:10px 0 14px;color:var(--oro-2)}
+  .hoja .linea:before{content:"";width:70px;height:1px;background:var(--oro-2)}
+  .texto{font-family:"Lora",Georgia,serif;font-size:var(--letra);line-height:1.62}
+  .texto p{margin:0 0 .75em}
+  .nota{font-family:"Lora",serif;font-style:italic;color:var(--vino);font-size:calc(var(--letra) - 1px);margin:.4em 0 .2em}
+  .lector{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;background:var(--crema-2);font-size:12px;font-weight:800;color:var(--suave)}
+
+  /* Contadores */
+  .contador{margin-top:16px;padding:14px 14px 12px;border-radius:16px;background:var(--crema-2)}
+  .contador .cab{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--verde);font-size:15px}
+  .contador .cab span{font-size:13px;color:var(--suave)}
+  .cuentas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .cuenta{width:38px;height:38px;border-radius:50%;border:2px solid var(--oro-2);background:#fffdf7;cursor:pointer;color:var(--verde);font-weight:800;font-size:14px;transition:all .2s ease}
+  .cuenta.ok{background:radial-gradient(circle at 35% 30%, #f6d58c, var(--oro-2));border-color:transparent;color:#3a2a08;transform:scale(1.06)}
+  .contador details{margin-top:10px;font-size:14px}
+  .contador summary{cursor:pointer;color:var(--vino);font-weight:800}
+  .contador details p{font-family:"Lora",serif;font-size:calc(var(--letra) - 2px);line-height:1.55;margin:.5em 0 0}
+  .contador.completo{background:#e6efdc}
+  .contador.completo .cab span:after{content:" ✓"}
+
+  /* Gozos */
+  .gozo{margin:0 0 14px;font-family:"Lora",serif;font-size:var(--letra);line-height:1.5}
+  .gozo small{display:block;font-family:"Nunito",sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--oro-2);margin-bottom:2px}
+  .gozo .q{margin-bottom:.5em}
+  .coro{margin:4px 0 16px;padding:10px 14px;border-radius:12px;border-left:4px solid var(--vino);background:#f6e3dc;font-family:"Lora",serif;font-style:italic;font-weight:600;color:var(--vino);font-size:var(--letra);line-height:1.45}
+  .coro small{display:block;font-family:"Nunito",sans-serif;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.18em;margin-bottom:2px}
+
+  /* Villancicos */
+  .villancico{border-top:1px solid rgba(30,43,36,.12)}
+  .villancico summary{list-style:none;cursor:pointer;padding:14px 2px;font-family:"Fraunces",serif;font-weight:700;font-size:19px;color:var(--verde);display:flex;justify-content:space-between;align-items:center}
+  .villancico summary::-webkit-details-marker{display:none}
+  .villancico summary:after{content:"＋";color:var(--oro-2);font-size:20px}
+  .villancico[open] summary:after{content:"－"}
+  .villancico .letra{padding:0 2px 12px;font-family:"Lora",serif;font-size:var(--letra);line-height:1.5}
+  .villancico .letra p{margin:0 0 .8em}
+
+  /* Navegación inferior */
+  .nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:6;
+    display:flex;gap:10px;justify-content:center;
+    padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(rgba(16,41,31,0), #10291f 35%);
+  }
+  .nav .btn{flex:1;max-width:260px}
+
+  /* Final del día */
+  .fin{text-align:center;padding-top:30px}
+  .fin .vela-grande{position:relative;width:60px;height:150px;margin:20px auto 10px}
+  .fin .vela-grande .cirio{position:absolute;left:12px;bottom:0;width:36px;height:110px;border-radius:8px 8px 5px 5px;background:linear-gradient(90deg,#fffaf0,#efe0c2 60%,#d6c19b)}
+  .fin .vela-grande .llama{position:absolute;left:50%;top:0;width:26px;height:42px;margin-left:-13px;border-radius:50% 50% 45% 45% / 65% 65% 35% 35%;background:radial-gradient(60% 50% at 50% 75%, #fff8d8 0%, #ffd36b 40%, #ff8a2b 75%, rgba(255,90,20,0) 100%);animation:flama .2s ease-in-out infinite alternate;box-shadow:0 0 50px 18px rgba(255,190,90,.35)}
+  .fin h2{font-size:30px;margin-top:6px}
+  .fin p{font-family:"Lora",serif;font-size:17px;line-height:1.55;color:rgba(251,246,234,.88);max-width:30ch;margin:10px auto 0}
+  .fin .btns{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
+  .chispa{position:fixed;z-index:20;pointer-events:none;font-size:20px;animation:sube 1.6s ease-out forwards}
+  @keyframes sube{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x,0),-120px) scale(1.1)}}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important;animation-iteration-count:1 !important} }
+</style>
+</head>
+<body>
+<div class="estrellas" id="estrellas" aria-hidden="true"></div>
+<div class="app">
+
+  <!-- Portada -->
+  <section class="portada" id="portada">
+    <div class="estrella-grande" aria-hidden="true">🌟</div>
+    <div class="pre">NOVENA DE</div>
+    <h1>Aguinaldos</h1>
+    <p class="lema">Una tradición para compartir en familia</p>
+    <div class="fechas">DEL 16 AL 24 DE DICIEMBRE</div>
+    <div class="velas" id="velas" role="group" aria-label="Escoge el día de la novena"></div>
+    <div class="ayuda-velas" id="ayudaVelas">Toca una velita para escoger el día. Se encienden cuando terminan cada día.</div>
+    <button class="btn" id="empezar" type="button">Empezar</button>
+    <div class="como">
+      <b>¿Cómo se reza?</b> Una persona lee en voz alta y todos responden. Vayan tocando <b>Siguiente</b>.
+      En las oraciones que se repiten, toquen las cuentitas para no perder la cuenta. En los gozos, el <b>coro</b> lo responden todos.
+    </div>
+  </section>
+
+  <!-- La novena paso a paso -->
+  <section id="novena" hidden>
+    <div class="barra-sup">
+      <button class="icono" id="inicio" type="button" aria-label="Volver al inicio">⌂</button>
+      <div class="titulo-dia"><b id="tituloDia"></b><small id="pasoTxt"></small><div class="progreso"><i id="progreso"></i></div></div>
+      <button class="icono" id="menos" type="button" aria-label="Letra más pequeña">A−</button>
+      <button class="icono" id="mas" type="button" aria-label="Letra más grande">A+</button>
+      <button class="icono" id="musica" type="button" aria-label="Pausar la música">🔊</button>
+    </div>
+    <div class="hoja" id="hoja"></div>
+  </section>
+
+  <!-- Día terminado -->
+  <section class="fin" id="fin" hidden>
+    <div class="vela-grande" aria-hidden="true"><div class="llama"></div><div class="cirio"></div></div>
+    <h2 id="finTitulo"></h2>
+    <p id="finTexto"></p>
+    <div class="btns">
+      <button class="btn" id="verVillancicos" type="button">🎶 Cantar villancicos</button>
+      <button class="btn claro" id="volver" type="button">Volver al inicio</button>
+    </div>
+  </section>
+</div>
+
+<nav class="nav" id="nav" hidden>
+  <button class="btn claro" id="anterior" type="button">‹ Anterior</button>
+  <button class="btn" id="siguiente" type="button">Siguiente ›</button>
+</nav>
+
+<script>
+var NOVENA = {"oraciones": {"todos": {"parrafos": ["Benignísimo Dios de infinita caridad, que tanto amasteis a los hombres, que les disteis en vuestro Hijo la mejor prenda de vuestro amor, para que hecho hombre en las entrañas de una Virgen naciese en un pesebre para nuestra salud y remedio; yo, en nombre de todos los mortales, os doy infinitas gracias por tan soberano beneficio.", "En retorno de él os ofrezco la pobreza, humildad y demás virtudes de vuestro Hijo humanado, suplicándoos por sus divinos méritos, por las incomodidades con que nació y por las tiernas lágrimas que derramó en el pesebre, que dispongáis nuestros corazones con humildad profunda, con amor encendido, con total desprecio de todo lo terreno, para que Jesús recién nacido tenga en ellos su cuna y more eternamente. Amén."], "nota": "Se reza tres veces el Gloria al Padre."}, "maria": {"parrafos": ["Soberana María, que por vuestras grandes virtudes y especialmente por vuestra humildad merecisteis que todo un Dios os escogiese por madre suya, os suplico que vos misma preparéis y dispongáis mi alma y la de todos los que en este tiempo hicieren esta novena para el nacimiento espiritual de vuestro adorado Hijo.", "¡Oh dulcísima Madre! Comunicadme algo del profundo recogimiento y divina ternura con que le aguardasteis vos, para que nos hagáis menos indignos de verle, amarle y adorarle por toda la eternidad. Amén."], "nota": "Se reza nueve veces el Avemaría y tres veces el Gloria al Padre."}, "jose": {"parrafos": ["¡Oh santísimo José, esposo de María y padre putativo de Jesús! Infinitas gracias doy a Dios porque os escogió para tan soberanos ministerios y os adornó con todos los dones proporcionados a tan excelente grandeza. Os ruego, por el amor que tuvisteis al Divino Niño, me abracéis en fervorosos deseos de verle y recibirle sacramentalmente, mientras en su divina esencia le veo y le gozo en el cielo. Amén."], "nota": "Se reza un Padrenuestro, un Avemaría y un Gloria."}, "nino": {"parrafos": ["Acordáos ¡oh dulcísimo Niño Jesús!, que dijisteis a la venerable Margarita del Santísimo Sacramento, y en persona suya a todos vuestros devotos estas palabras tan consoladoras para nuestra pobre humanidad agobiada y doliente: “Todo lo que quieras pedir, pídelo por los méritos de mi infancia y nada te será negado”. Llenos de confianza en Vos, oh Jesús, que sois la misma verdad, venimos a exponeros toda nuestra miseria. Ayudadnos a llevar una vida santa, para conseguir una eternidad bienaventurada. Concedednos por los méritos de vuestra encarnación y de vuestra infancia, la gracia de la cual necesitamos tanto. Nos entregamos a Vos, ¡oh Niño omnipotente! seguros de que no quedará frustrada nuestra esperanza y de que en virtud de vuestra divina promesa, acogeréis y despacharéis favorablemente nuestra súplica. Amén."], "nota": null}}, "dias": [["En el principio de los tiempos el Verbo reposaba en el seno de su Padre, en lo más alto de los cielos; allí era la causa, a la par que el modelo de toda la creación.", "En esas profundidades de una incalculable eternidad permanecía el Niño de Belén. Allí es donde debemos buscar sus principios que jamás han comenzado; de allí debemos datar la genealogía del Eterno, que no tiene antepasados, y contemplar la vida de complacencia infinita que allí llevaba.", "La vida del Verbo Eterno en el seno de su Padre era una vida maravillosa y sin embargo, misterio sublime, busca otra morada: una mansión creada.", "No era porque en su mansión eterna faltase algo a su infinita felicidad, sino porque su misericordia infinita anhelaba la redención y la salvación del género humano, que sin Él no podría verificarse.", "El pecado de Adán había ofendido a un Dios y esa ofensa infinita no podría ser condonada sino por los méritos del mismo Dios.", "La raza de Adán había desobedecido y merecido un castigo eterno; era, pues, necesario para salvarla y satisfacer su culpa, que Dios, sin dejar el cielo, tomase la forma del hombre sobre la tierra y con la obediencia a los designios de su Padre, expiase aquella desobediencia, ingratitud y rebeldía.", "Era necesario en las miras de su amor, que tomase la forma, las debilidades e ignorancia inconcientes de la infancia, para expiar las debilidades e ignorancia sistemáticas del hombre; que creciese para darle crecimiento espiritual; que sufriese, para enseñarle a morir a sus pasiones y a su orgullo y por eso el Verbo Eterno ardiendo en deseos de salvar al hombre resolvió hacerse hombre también y así redimir al culpable."], ["El Verbo Eterno se halla a punto de tomar su naturaleza creada en la santa casa de Nazaret, en donde moraban María y José.", "Cuando la sombra del secreto divino vino a deslizarse sobre ella, María estaba sola y engolfada en la oración.", "Pasaba las silenciosas horas de la noche en la unión más estrecha con Dios y mientras oraba, el Verbo tomó posesión de su morada creada.", "Sin embargo, no llegó inopinadamente; antes de presentarse, envió un mensajero que fue el Arcángel San Gabriel, para pedir a María de parte de Dios su consentimiento para la encarnación.", "El Creador no quiso efectuar este gran misterio sin la aquiescencia de su criatura. Aquel momento fue muy solemne: era potestativo en María el rehusar… con qué adorables delicias, con qué inefable complacencia aguardaría la Santísima Trinidad a que María abriese los labios y pronunciase el fiat que debió de ser suave melodía para sus oídos, y con el cual se conformaba su profunda humildad a la omnipotente voluntad divina.", "La Virgen inmaculada ha dado su asentimiento.", "El Arcángel ha desaparecido.", "Dios se ha revestido de una naturaleza creada; la voluntad eterna está cumplida y la creación completa.", "En las regiones del mundo angélico estallaba un júbilo inmenso, pero la Virgen María ni lo oía, ni hubiera prestado atención a él.", "Tenía inclinada la cabeza y su alma estaba sumida en un silencio que se asemejaba al de Dios. El Verbo se había hecho carne y aunque todavía invisible para el mundo, habitaba ya entre los hombres a quienes su inmenso amor había venido a rescatar.", "No era ya sólo el Verbo Eterno, era el Niño Jesús, revestido de la apariencia humana y justificando ya el elogio que de Él han hecho todas las generaciones al llamarle: el más hermoso de los hijos de los hombres."], ["Así había comenzado su vida encarnada el Niño Jesús.", "Consideremos el alma gloriosa y el santo cuerpo que había tomado, adorándolos profundamente.", "Admirando en primer lugar el alma de ese divino Niño, consideremos en ella la plenitud de su gracia santificadora, la de su ciencia beatífica y por la cual, desde el primer momento de su vida vio la divina Esencia más claramente que todos los ángeles y leyó lo pasado y lo porvenir con todos sus arcanos conocimientos.", "No supo nunca por adquisición voluntaria nada que no supiese por infusión desde el primer momento de su ser; pero Él adoptó todas las enfermedades de nuestra naturaleza a que dignamente podía someterse aún cuando no fuesen necesarias para la grande obra que debía cumplir.", "Pidámosle que sus divinas facultades suplan la debilidad de las nuestras y les dé nueva energía; que su memoria nos enseñe a recordar sus beneficios; su entendimiento a pensar en Él, a no hacer sino su voluntad, lo que Él quiere y en servicio suyo.", "Del alma del Niño Jesús pasemos ahora a su cuerpo, que era un mundo de maravillas, una obra maestra de la mano de Dios.", "No era, como el nuestro, una traba para el alma, era, por el contrario, un nuevo elemento de santidad.", "Quiso que fuese pequeño y débil como el de todos los niños y sujeto a todas las incomodidades de la infancia, para asemejarse más a nosotros y participar en nuestras humillaciones. El Espíritu Santo formó ese cuerpecito con tal delicadeza y tal capacidad de sentir, que pudiese sufrir hasta el exceso para cumplir la grande obra de nuestra Redención.", "La belleza de ese cuerpo del Divino Niño fue superior a cuanto se ha imaginado jamás; y la divina sangre que por sus venas empezó a circular desde el momento de su Encarnación, es la que lava todas las manchas del mundo culpable.", "Pidámosle que lave las nuestras en el sacramento de la penitencia, para que el día de su dichosa Navidad nos encuentre purificados, perdonados y dispuestos a recibirle con amor y provecho espiritual."], ["Desde el seno de su Madre comenzó el Niño Jesús a poner en práctica su eterna sumisión a Dios, que continuó sin la menor interrupción durante toda su vida.", "Adoraba a su Eterno Padre, le amaba, se sometía a su voluntad; aceptaba con resignación el estado en que se hallaba, conociendo toda su debilidad, toda su humillación, todas sus incomodidades.", "¿Quién de nosotros quisiera retroceder a un estado semejante con el pleno goce de la razón y de la reflexión?", "¿Quién pudiera sostener a sabiendas un martirio tan prolongado, tan penoso de todas maneras?", "Por ahí entró el Divino Niño en su dolorosa y humillante carrera; así empezó a anonadarse delante de su Padre; a enseñarnos lo que Dios merece por parte de su criatura; a expiar nuestro orgullo, origen de todos nuestros pecados y hacernos sentir toda la criminalidad y el desorden de este orgullo.", "¿Deseamos hacer una verdadera oración?", "Empecemos por formarnos de ella una exacta idea, contemplando al Niño en el seno de su Madre.", "El Divino Niño ora del modo más excelente.", "No habla, no medita, ni se deshace en tiernos afectos.", "Su mismo estado, aceptado con la intención de honrar a Dios en su oración: y en ese estado expresa altamente todo lo que Dios merece, y de qué modo quiere ser adorado por nosotros. Unámonos a las adoraciones del Niño Dios en el seno de María; unámonos a su profundo abatimiento, y sea éste el primer efecto de nuestro sacrificio a Dios, no para ser algo como lo pretende continuamente nuestra vanidad, sino para ser nada, para quedar eternamente consumidos y anonadados, para renunciar a la estimación de nosotros mismos, a todo cuidado de nuestra grandeza, aunque sea espiritual; a todo movimiento de vanagloria. Desaparezcamos a nuestros propios ojos, y que Dios sólo sea todo para nosotros."], ["Ya hemos visto la vida que llevaba el Niño Jesús en el seno de su purísima Madre; veamos hoy también la vida que llevaba también María, durante el mismo espacio de tiempo.", "Necesidad hay de que nos detengamos en ella si queremos comprender, en cuanto es posible a nuestra limitada capacidad, los sublimes misterios de la Encarnación y el modo como hemos de corresponder a ellos.", "María no cesaba de suspirar por el momento en que gozaría de esa visión beatífica terrestre: la faz de Dios encarnado.", "Estaba a punto de ver aquella faz humana que debía iluminar el cielo durante toda la eternidad. Iba a leer el amor filial en aquellos mismos ojos cuyos rayos debían esparcir para siempre la felicidad en millones de elegidos.", "Iba a ver aquel rostro todos los días, a todas horas, cada instante durante muchos años. Iba a verle en la ignorancia aparente de la infancia, en los encantos particulares de la juventud y en la serenidad reflexiva de la edad madura.", "Haría todo lo que quisiese de aquella faz divina: podría estrecharla contra la suya con toda la libertad del amor materno; cubrir de besos los labios que debían pronunciar la sentencia a todos los hombres; contemplarla a su gusto durante su sueño o despierto hasta que la hubiese aprendido de memoria. ¡Cuán ardientemente deseaba ese día!", "¡Tal era la vida de expectativa de María!", "Era inaudita en sí misma, más no por eso dejaba de ser el tipo magnífico de toda vida cristiana. No nos contentemos con admirar a Jesús residiendo en María, sino que pensemos que en nosotros también reside por esencia, potencia y presencia.", "Si Jesús nace continuamente en nosotros y de nosotros por las buenas obras que nos hacen capaces de cumplir, y por nuestra cooperación a la gracia; por manera que el alma del que se halla en gracia es un seno perpetuo de María, un Belén interior sin fin.", "Después de la comunión, Jesús habita en nosotros, durante algunos instantes, real y sustancialmente como Dios y como hombre, porque el mismo Niño que estaba en María está también en el Santísimo Sacramento.", "¿Qué es todo eso sino una participación de la vida de María durante esos maravillosos meses y una expectativa tan llena de delicias como la suya?"], ["Jesús había sido concebido en Nazaret, domicilio de José y María, y allí era de creerse que había de nacer, según todas las probabilidades.", "Más Dios lo tenía dispuesto de otra manera y los profetas habían anunciado que el Mesías nacería en Belén de Judá, ciudad de David.", "Para que se cumpliera esta predicción, Dios se sirvió de un medio que no parecía tener ninguna relación con este objeto, a saber: la orden dada por el emperador Augusto de que todos los súbditos del imperio romano se empadronasen en el lugar de donde eran originarios.", "María y José, como descendientes que eran de David, no estaban dispensados de ir a Belén; y ni la situación de la Virgen Santísima, ni la necesidad en que estaba José del trabajo diario que le aseguraba la subsistencia, pudo eximirles de este largo y penoso viaje, en la estación más rigurosa e incómoda del año.", "No ignoraba Jesús en qué lugar debía nacer, e inspira a sus padres que se entreguen a la Providencia, y que de esta manera concurran inconcientemente a la ejecución de sus designios.", "Almas interiores: observad este manejo del Divino Niño, porque es el más importante de la vida espiritual: aprended que quien se haya entregado a Dios ya no ha de pertenecerse a sí mismo, ni ha de querer a cada instante sino lo que Dios quiera para él, siguiéndole ciegamente aún en las cosas exteriores, tales como el cambio de lugar donde quiera que le plazca conducirle.", "Ocasión tendréis de observar esta dependencia y esta fidelidad inviolable en toda la vida de Jesucristo y este es el punto sobre el cual se han esmerado en imitarle los santos y las almas verdaderamente interiores, renunciando absolutamente a su propia voluntad."], ["Representémonos el viaje de María y José hacia Belén, llevando consigo, aún no nacido, al creador del Universo, hecho hombre.", "Contemplemos la humildad y la obediencia de ese Divino Niño, que aunque de raza judía y habiendo amado durante siglos a su pueblo con una predilección inexplicable obedece así a un príncipe extranjero que forma el censo de población de su provincia, como si hubiese para él en esa circunstancia algo que le halagase, y quisiese apresurarse a aprovechar la ocasión de hacerse empadronar oficial y auténticamente como súbdito en el momento en que venía al mundo.", "¿No es extraño que la humillación, que causa tan invencible repugnancia a la criatura, parezca ser la única cosa creada que tenga atractivos para el Creador?", "¿No nos enseñará la humildad de Jesús a amar esa hermosa virtud?", "¡Ah!", "Que llegue el momento en que aparezca el deseado de las naciones, porque todo clama por ese feliz acontecimiento.", "El mundo sumido en la oscuridad y en el malestar, buscando y no encontrando el alivio de sus males, suspira por su libertador.", "El anhelo de José y la expectativa de María, son cosas que no pueden explicar el lenguaje humano.", "El Padre Eterno se halla, si nos es lícito emplear esta expresión, adorablemente impaciente por dar a su hijo único al mundo y verle ocupar su puesto entre las criaturas visibles. El Espíritu Santo arde en deseos de presentar a la luz del día esa santa humanidad tan bella y que Él mismo ha formado con tan especial y divino esmero.", "En cuanto al Divino Niño, objeto de tantos anhelos, recordemos que hacia nosotros avanza lo mismo que hacia Belén.", "Apresuremos con nuestro deseo el momento de su llegada; purifiquemos nuestras almas para que sean su mística morada y nuestros corazones para que sean su mansión terrenal; que nuestros actos de mortificación y desprendimiento “preparen los caminos del Señor y hagan rectos sus senderos”."], ["Llegan a Belén José y María, buscando hospedaje en los mesones; pero no lo encuentran, ya por hallarse todos ocupados, ya porque se les desechase a causa de su pobreza.", "Empero, nada puede turbar la paz interior de los que están fijos en Dios.", "Si José experimentaba tristeza cuando era rechazado de casa en casa, porque pensaba en María y en el Niño, sonreíase también con santa tranquilidad cuando fijaba la mirada en su casta esposa. El Niño, aún no nacido, regocijábase de aquellas negativas, que eran el preludio de sus humillaciones venideras.", "Cada voz áspera, el ruido de cada puerta que se cerraba ante ellos, era una dulce melodía para sus oídos. Eso era lo que había venido a buscar.", "El deseo de esas humillaciones era lo que había contribuido a hacerle tomar la forma humana. ¡Oh Divino Niño de Belén!", "Esos días que tantos han pasado en fiestas y diversiones o descansando muellemente en cómodas y ricas mansiones, han sido para vuestros padres un día de fatiga y vejaciones de toda clase. ¡Ay! el espíritu de Belén es el de un mundo que ha olvidado a Dios.", "¿Cuántas veces no ha sido también el nuestro?", "¿No cerramos continuamente con ruda ignorancia la puerta a los llamamientos de Dios que nos solicita a convertirnos, o a santificarnos o a conformarnos con su voluntad?", "¿No hacemos mal uso de nuestras penas, desconociendo su carácter celestial, aunque cada uno a su modo lo lleva grabado en sí?", "Dios viene a nosotros muchas veces en la vida, pero no conocemos su faz.", "No le conocemos sino cuando nos vuelve la espalda y se aleja después de nuestra negativa. Pónese el sol del 24 de diciembre detrás de los tejados de Belén y sus últimos rayos doran la cima de las rocas escarpadas que le rodean.", "Hombres groseros codean rudamente al Señor en las calles de aquella aldea oriental y cierran sus puertas al ver a su Madre.", "La bóveda de los cielos aparece purpurina por encima de aquellas colinas frecuentadas por los pastores. Las estrellas van apareciendo una tras otra.", "Algunas horas más y aparecerá el Verbo Eterno."], ["La noche ha cerrado del todo en las campiñas de Belén.", "Desechados por los hombres y viéndose sin abrigo, María y José han salido de la inhospitalaria población y se han refugiado en una gruta que se encontraba al pié de la colina.", "Seguía a la Reina de los ángeles el jumento que les había servido de humilde cabalgadura durante el viaje y en aquella cueva hallaron un manso buey, dejado allí probablemente por alguno de los caminantes que habían ido a buscar hospedaje en la ciudad.", "El Divino Niño, desconocido por sus criaturas racionales, va a tener que acudir a las irracionales para que calienten con su tibio aliento la atmósfera helada de esa noche de invierno y le manifiesten con esto su humilde actitud, el respeto y la adoración que le había negado Belén.", "La rojiza linterna que José tenía en la mano iluminaba tenuemente ese pobrísimo recinto, ese pesebre lleno de paja, que es figura profética de las maravillas del altar y de la íntima y prodigiosa unión eucarística que Jesús ha de contraer con los hombres.", "María está en adoración en medio de la gruta, y así van pasando silenciosamente las horas de esa noche llena de misterio.", "Pero ha llegado la media noche y de repente vemos dentro de ese pesebre poco antes vacío, al Divino Niño esperado, vaticinado, deseado durante cuatro mil años con tan inefables anhelos.", "A sus pies se postra su Santísima Madre en los transportes de una adoración de la cual nada puede dar idea. José también se le acerca y le rinde el homenaje con que inaugura su misterioso e imponderable oficio de padre putativo del Redentor de los hombres.", "La multitud de ángeles que descienden del cielo a contemplar esa maravilla sin par, deja estallar su alegría y hace vibrar en los aires las armonías de ese Gloria in excelsis, que es el eco de adoración que se produce en torno del trono del Altísimo, hecha perceptible por un instante a los oídos de la pobre tierra.", "Convocados por ellos, vienen en tropel los pastores de la comarca a adorar al “recién nacido” y a presentarle sus humildes ofrendas.", "Ya brilla en Oriente la misteriosa estrella de Jacob; y ya se pone en marcha hacia Belén la caravana espléndida de los Reyes Magos, que dentro de pocos días vendrán a depositar a los pies del Divino Niño el oro, el incienso y la mirra, que son símbolos de la caridad, de la oración y de la mortificación.", "¡Oh, adorable Niño!", "Nosotros también, los que hemos hecho esta novena, para prepararnos al día de vuestra Navidad, queremos ofreceros nuestra pobre adoración; ¡no la rechacéis!, venid a nuestras almas, venid a nuestros corazones llenos de amor. Encended en ellos la devoción a vuestra santa infancia, no intermitente y sólo circunscrita al tiempo de vuestra Navidad, sino siempre y en todos los tiempos; devoción que fielmente practicada y celosamente propagada, nos conduzca a la vida eterna, librándonos del pecado y sembrando en nosotros todas las virtudes cristianas."]], "base": {"gloria": "Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.", "avemaria": "Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.", "padrenuestro": "Padre nuestro, que estás en el cielo, santificado sea tu nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén."}, "gozos": {"inicio": ["Dulce Jesús mío,", "mi Niño adorado,", "¡ven a nuestras almas!", "¡Ven, no tardes tanto!"], "coro": ["¡Ven a nuestras almas!", "¡Ven, no tardes tanto!"], "estrofas": [[["¡Oh Sapiencia suma", "del Dios soberano,", "que a infantil alcance", "te rebajas sacro!"], ["¡Oh Divino Niño,", "ven para enseñarnos", "la prudencia que hace", "verdaderos sabios!"]], [["¡Oh Adonai potente", "que a Moisés hablando,", "de Israel al pueblo", "disteis los mandatos!"], ["¡Ah, ven prontamente", "para rescatarnos,", "y que un Niño débil", "muestre fuerte brazo!"]], [["¡Oh raíz sagrada", "de Jesé, que en lo alto", "presentas al orbe", "tu fragante nardo!"], ["¡Dulcísimo Niño,", "que has sido llamado", "Lirio de los valles,", "Bella flor del campo!"]], [["¡Llave de David", "que abre al desterrado", "las cerradas puertas", "de regio palacio!"], ["¡Sácanos, oh Niño,", "con tu blanda mano,", "de la cárcel triste", "que labró el pecado!"]], [["¡Oh lumbre de Oriente,", "sol de eternos rayos,", "que entre las tinieblas", "tu esplendor veamos!"], ["¡Niño tan precioso,", "dicha del cristiano,", "luzca la sonrisa", "de tus dulces labios!"]], [["¡Espejo sin mancha,", "Santo de los santos,", "sin igual imagen", "del Dios soberano!"], ["¡Borra nuestras culpas,", "salva al desterrado,", "y en forma de Niño", "da al mísero amparo!"]], [["¡Rey de las naciones,", "Emmanuel preclaro,", "de Israel anhelo,", "Pastor del rebaño!"], ["¡Niño que apacientas", "con suave cayado,", "ya a la oveja arisca,", "ya al cordero manso!"]], [["¡Ábranse los cielos", "y llueva de lo alto", "bienhechor rocío,", "como riego santo!"], ["¡Ven, hermoso Niño!", "¡Ven, Dios humanado!", "¡Luce, hermosa estrella!", "¡Brota, flor del campo!"]], [["¡Ven, que ya María", "previene sus brazos,", "do su Niño vean", "en tiempo cercano!"], ["¡Ven, que ya José,", "con anhelo sacro,", "se dispone a hacerse", "de tu amor sagrario!"]], [["¡Del débil, auxilio;", "del doliente, amparo;", "consuelo del triste,", "luz del desterrado!"], ["¡Vida de mi vida,", "mi dueño adorado,", "mi constante amigo,", "mi divino hermano!"]], [["¡Veante mis ojos", "de ti enamorados!", "¡Bese ya tus plantas!", "¡Bese ya tus manos!"], ["¡Postrado en tierra,", "te tiendo los brazos,", "y aún más que mis frases", "te dice mi llanto!"]], [["¡Ven, Salvador nuestro,", "por quien suspiramos!", "¡Ven a nuestras almas!", "¡Ven, no tardes tanto!"]]]}, "villancicos": [{"titulo": "Antón Tiruriru", "estrofas": [["Antón tiruriru,", "Antón tirurá.", "Antón tiruriru,", "Antón tirurá.", "Jesús al pesebre,", "vamos a adorar.", "Jesús al pesebre,", "vamos a adorar."], ["Duérmete niño chiquito,", "que la noche viene ya.", "Cierra pronto tus ojitos,", "que el cielo te arrullará."], ["Antón tiruriru,", "Antón tirurá.", "Antón tiruriru,", "Antón tirurá.", "Jesús al pesebre,", "vamos a adorar.", "Jesús al pesebre,", "vamos a adorar…"]]}, {"titulo": "Tutaina", "estrofas": [["Tutaina tuturuma", "Tutaina tuturumaina", "Tutaina tuturuma turuma", "Tutaina tuturumaina"], ["Los pastores de Belén", "Vienen a adorar al niño", "La Virgen y San José", "Los reciben con cariño"], ["Tutaina tuturuma", "Tutaina tuturumaina", "Tutaina tuturuma turuma", "Tutaina tuturumaina"], ["Tres reyes vienen también", "Con incienso, mirra y oro", "A ofrendar a Dios su bien", "Con el más grande tesoro"], ["Tutaina tuturuma", "Tutaina tuturumaina", "Tutaina tuturuma turuma", "Tutaina tuturumaina"], ["Vamos todos a cantar", "Con amor y alegría", "Porque acaba de llegar", "De los cielos el Mesías"], ["Tutaina tuturuma", "Tutaina tuturumaina", "Tutaina tuturuma turuma", "Tutaina tuturumaina"]]}, {"titulo": "Noche de Paz", "estrofas": [["Noche de paz, noche de amor", "Todo duerme en derredor", "Solo se escucha en un pobre portal", "De una doncella, la voz celestial"], ["Duerme mi dulce Jesús,", "duerme mi dulce Jesús", "Noche de paz, noche de luz", "Ha nacido Jesús."], ["Pastorcillos que oíd anunciad,", "no temas cuando entréis a adorar", "que ha nacido el amor,", "que ha nacido el amor"], ["Desde el pesebre del niño Jesús,", "la tierra entera se llena de luz", "porque ha nacido Jesús", "entre canciones de amor"]]}, {"titulo": "A la Nanita Nana", "estrofas": [["Nanita, nana, nanita ea", "Mi Jesús tiene sueño", "Bendito sea, bendito sea"], ["A la nanita, nana", "Nanita, nana, nanita ea", "Mi Jesús tiene sueño", "Bendito sea, bendito sea"], ["Pimpollo de canela", "Lirio en capullo", "Duérmete, vida mía", "Mientras te arrullo"], ["Duérmete que del alma", "Mi canto brota", "Y un delirio de amores", "Es cada nota"], ["Duérmete que del alma", "Mi canto brota", "Y un delirio de amores", "Es cada nota…"]]}, {"titulo": "Los Peces en el Río", "estrofas": [["La Virgen se está peinando", "Entre cortina y cortina", "Sus cabellos son de oro", "Y el peine de plata fina"], ["Pero mira cómo beben los peces en el río", "Pero mira cómo beben por ver al Dios nacido", "Beben y beben y vuelven a beber", "Los peces en el río por ver al Dios nacer"], ["La Virgen está lavando y los tendió en el romero", "Los angelitos cantando y el romero florecido"], ["Pero mira cómo beben los peces en el río", "Pero mira cómo beben por ver al Dios nacido", "Beben y beben y vuelven a beber", "Los peces en el río por ver al Dios nacer"], ["Pero mira cómo beben los peces en el río", "Pero mira cómo beben al ver al Dios nacido…"]]}]};
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function azar(a, b){ return a + Math.random() * (b - a); }
+  function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function guardar(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function leer(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+  function sesionAudio(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
+  sesionAudio("playback");
+  function el(tag, clase, texto){ var e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; }
+
+  (function(){
+    for (var i = 0; i < 70; i++){
+      var s = el("i");
+      s.style.left = azar(0, 100) + "%"; s.style.top = azar(0, 100) + "%";
+      s.style.animationDelay = azar(0, 3.2) + "s";
+      $("estrellas").appendChild(s);
+    }
+  })();
+
+  // ---------- Música ----------
+  var musica = new Audio("musica.mp3");
+  musica.loop = true; musica.preload = "auto"; musica.setAttribute("playsinline", "");
+  var conMusica = leer("novena-musica", true), sonando = false;
+  function aplicarMusica(){
+    $("musica").textContent = conMusica ? "🔊" : "🔈";
+    $("musica").setAttribute("aria-label", conMusica ? "Pausar la música" : "Poner la música");
+    if (conMusica){ try { musica.volume = .55; } catch(e){} var p = musica.play(); if (p && p.catch) p.catch(function(){}); sonando = true; }
+    else { musica.pause(); sonando = false; }
+  }
+  $("musica").addEventListener("click", function(){ conMusica = !conMusica; guardar("novena-musica", conMusica); aplicarMusica(); });
+
+  // ---------- Tamaño de letra ----------
+  var letra = leer("novena-letra", 18);
+  function aplicarLetra(){ document.documentElement.style.setProperty("--letra", letra + "px"); }
+  aplicarLetra();
+  $("mas").addEventListener("click", function(){ letra = Math.min(26, letra + 2); guardar("novena-letra", letra); aplicarLetra(); });
+  $("menos").addEventListener("click", function(){ letra = Math.max(14, letra - 2); guardar("novena-letra", letra); aplicarLetra(); });
+
+  // ---------- Días ----------
+  var hechos = leer("novena-hechos", []);
+  function diaDeHoy(){
+    var h = new Date();
+    if (h.getMonth() === 11 && h.getDate() >= 16 && h.getDate() <= 24) return h.getDate() - 15;
+    if (h.getMonth() === 11 && h.getDate() > 24) return 9;
+    return 1;
+  }
+  var hoy = diaDeHoy(), dia = hoy;
+  function pintarVelas(){
+    var c = $("velas"); c.innerHTML = "";
+    for (var d = 1; d <= 9; d++){
+      var b = el("button", "vela" + (hechos.indexOf(d) >= 0 ? " hecha" : "") + (d === hoy ? " hoy" : "") + (d === dia ? " elegida" : ""));
+      b.type = "button";
+      b.setAttribute("aria-label", "Día " + d + " (" + (15 + d) + " de diciembre)" + (hechos.indexOf(d) >= 0 ? ", ya rezado" : ""));
+      b.setAttribute("aria-pressed", d === dia ? "true" : "false");
+      b.innerHTML = '<div class="llama"></div><div class="cirio"></div>';
+      b.appendChild(el("div", "n", String(d)));
+      b.appendChild(el("div", "f", (15 + d) + " dic"));
+      (function(d){ b.addEventListener("click", function(){ dia = d; pintarVelas(); }); })(d);
+      c.appendChild(b);
+    }
+    $("empezar").textContent = "Empezar el Día " + dia + " 🙏";
+  }
+  pintarVelas();
+
+  // ---------- Pasos de cada día ----------
+  var PASOS = [
+    {rotulo: "Para todos los días", titulo: "Oración para todos los días", tipo: "oracion", clave: "todos", cuentas: [["gloria", 3]]},
+    {rotulo: "Consideración", titulo: "", tipo: "dia"},
+    {rotulo: "Para todos los días", titulo: "Oración a la Santísima Virgen María", tipo: "oracion", clave: "maria", cuentas: [["avemaria", 9], ["gloria", 3]]},
+    {rotulo: "Para todos los días", titulo: "Oración a San José", tipo: "oracion", clave: "jose", cuentas: [["padrenuestro", 1], ["avemaria", 1], ["gloria", 1]]},
+    {rotulo: "Cantados por todos", titulo: "Gozos al Niño Jesús", tipo: "gozos"},
+    {rotulo: "Para todos los días", titulo: "Oración al Niño Jesús", tipo: "oracion", clave: "nino"}
+  ];
+  var NOMBRES = {gloria: "Gloria al Padre", avemaria: "Avemaría", padrenuestro: "Padrenuestro"};
+  var paso = 0;
+
+  function contador(tipo, veces){
+    var box = el("div", "contador");
+    var cab = el("div", "cab");
+    cab.appendChild(el("div", null, NOMBRES[tipo]));
+    var cuenta = el("span", null, "0 / " + veces);
+    cab.appendChild(cuenta);
+    box.appendChild(cab);
+    var fila = el("div", "cuentas"), hechas = 0;
+    for (var i = 0; i < veces; i++){
+      var b = el("button", "cuenta", String(i + 1));
+      b.type = "button";
+      b.setAttribute("aria-label", NOMBRES[tipo] + " " + (i + 1));
+      (function(i, b){
+        b.addEventListener("click", function(){
+          // Se marca hasta esa cuenta (o se desmarca si ya estaba)
+          hechas = (i + 1 === hechas) ? i : i + 1;
+          var bs = fila.children;
+          for (var k = 0; k < bs.length; k++) bs[k].classList.toggle("ok", k < hechas);
+          cuenta.textContent = hechas + " / " + veces;
+          box.classList.toggle("completo", hechas === veces);
+          vibrar(hechas === veces ? [20, 40, 20] : 10);
+        });
+      })(i, b);
+      fila.appendChild(b);
+    }
+    box.appendChild(fila);
+    var det = el("details");
+    det.appendChild(el("summary", null, "Ver la oración"));
+    det.appendChild(el("p", null, NOVENA.base[tipo]));
+    box.appendChild(det);
+    return box;
+  }
+
+  function cabecera(h, rotulo, titulo){
+    h.appendChild(el("div", "rotulo", rotulo));
+    h.appendChild(el("h2", null, titulo));
+    var l = el("div", "linea"); l.textContent = "✦"; h.appendChild(l);
+  }
+  function parrafos(cont, lista){
+    var t = el("div", "texto");
+    lista.forEach(function(p){ t.appendChild(el("p", null, p)); });
+    cont.appendChild(t);
+  }
+
+  function pintarPaso(){
+    var h = $("hoja"); h.innerHTML = "";
+    h.style.animation = "none"; void h.offsetWidth; h.style.animation = "";
+    var P = PASOS[paso];
+    $("tituloDia").textContent = "Día " + dia + " · " + (15 + dia) + " dic";
+    $("pasoTxt").textContent = "Paso " + (paso + 1) + " de " + PASOS.length;
+    $("progreso").style.width = ((paso + 1) / PASOS.length * 100) + "%";
+    if (P.tipo === "oracion"){
+      cabecera(h, P.rotulo, P.titulo);
+      var o = NOVENA.oraciones[P.clave];
+      h.appendChild(el("div", "lector", "📖 Lee una persona"));
+      parrafos(h, o.parrafos);
+      if (o.nota) h.appendChild(el("p", "nota", o.nota));
+      (P.cuentas || []).forEach(function(c){ h.appendChild(contador(c[0], c[1])); });
+    } else if (P.tipo === "dia"){
+      cabecera(h, "Consideraciones de los nueve días", "Día " + dia + ": Consideración");
+      h.appendChild(el("div", "lector", "📖 Lee una persona"));
+      if (dia === 9) h.appendChild(el("p", "nota", "Todo lo demás se reza como en el día primero."));
+      parrafos(h, NOVENA.dias[dia - 1]);
+    } else if (P.tipo === "gozos"){
+      cabecera(h, P.rotulo, P.titulo);
+      var G = NOVENA.gozos;
+      h.appendChild(el("div", "lector", "🎶 Una persona canta la estrofa y todos responden el coro"));
+      var ini = el("div", "coro"); ini.appendChild(el("small", null, "TODOS")); ini.appendChild(document.createTextNode(G.inicio.join(" ")));
+      h.appendChild(ini);
+      G.estrofas.forEach(function(est, i){
+        var g = el("div", "gozo");
+        g.appendChild(el("small", null, "ESTROFA " + (i + 1)));
+        est.forEach(function(q){
+          var d = el("div", "q");
+          q.forEach(function(v, k){ if (k) d.appendChild(el("br")); d.appendChild(document.createTextNode(v)); });
+          g.appendChild(d);
+        });
+        h.appendChild(g);
+        var c = el("div", "coro"); c.appendChild(el("small", null, "CORO · TODOS")); c.appendChild(document.createTextNode(G.coro.join(" ")));
+        h.appendChild(c);
+      });
+    }
+    $("anterior").disabled = paso === 0;
+    $("siguiente").textContent = paso === PASOS.length - 1 ? "Terminar el día ✨" : "Siguiente ›";
+    window.scrollTo(0, 0);
+  }
+
+  function villancicos(){
+    var h = $("hoja"); h.innerHTML = "";
+    $("tituloDia").textContent = "Villancicos";
+    $("pasoTxt").textContent = "Para cantar en familia";
+    $("progreso").style.width = "100%";
+    cabecera(h, "Para cantar juntos", "Villancicos de Navidad");
+    NOVENA.villancicos.forEach(function(v, i){
+      var d = el("details", "villancico");
+      if (i === 0) d.open = true;
+      d.appendChild(el("summary", null, v.titulo));
+      var l = el("div", "letra");
+      v.estrofas.forEach(function(e){
+        var p = el("p");
+        e.forEach(function(x, k){ if (k) p.appendChild(el("br")); p.appendChild(document.createTextNode(x)); });
+        l.appendChild(p);
+      });
+      d.appendChild(l);
+      h.appendChild(d);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function mostrar(seccion){
+    ["portada", "novena", "fin"].forEach(function(s){ $(s).hidden = s !== seccion; });
+    $("nav").hidden = seccion !== "novena" || modoVillancicos;
+  }
+  var modoVillancicos = false;
+
+  $("empezar").addEventListener("click", function(){
+    if (!sonando) aplicarMusica();
+    paso = 0; modoVillancicos = false;
+    mostrar("novena");
+    pintarPaso();
+  });
+  $("anterior").addEventListener("click", function(){ if (paso > 0){ paso--; pintarPaso(); } });
+  $("siguiente").addEventListener("click", function(){
+    if (paso < PASOS.length - 1){ paso++; pintarPaso(); return; }
+    terminar();
+  });
+  $("inicio").addEventListener("click", function(){ modoVillancicos = false; pintarVelas(); mostrar("portada"); window.scrollTo(0, 0); });
+  $("volver").addEventListener("click", function(){ pintarVelas(); mostrar("portada"); window.scrollTo(0, 0); });
+  $("verVillancicos").addEventListener("click", function(){ modoVillancicos = true; mostrar("novena"); villancicos(); });
+
+  function terminar(){
+    if (hechos.indexOf(dia) < 0){ hechos.push(dia); guardar("novena-hechos", hechos); }
+    $("finTitulo").textContent = "¡Día " + dia + " completo! 🙏";
+    $("finTexto").textContent = dia < 9
+      ? "Ya está encendida la velita del día " + dia + ". Nos vemos mañana, " + (16 + dia) + " de diciembre, para el día " + (dia + 1) + "."
+      : "¡Terminaron la novena! Que el Niño Dios llene su casa de paz, de amor y de alegría. ¡Feliz Navidad! 🎄";
+    mostrar("fin");
+    window.scrollTo(0, 0);
+    vibrar([30, 50, 30, 50, 90]);
+    if (!reduce){
+      for (var i = 0; i < 24; i++) (function(i){
+        setTimeout(function(){
+          var s = el("span", "chispa", ["✨", "⭐", "🌟"][i % 3]);
+          s.style.left = azar(20, window.innerWidth - 20) + "px";
+          s.style.top = azar(window.innerHeight * .4, window.innerHeight * .9) + "px";
+          s.style.setProperty("--x", azar(-40, 40) + "px");
+          document.body.appendChild(s);
+          setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1700);
+        }, i * 70);
+      })(i);
+    }
+  }
+})();
+</script>
+</body>
+</html>
