@@ -174,6 +174,12 @@
   .premio .que{margin-top:8px;font-family:"Fraunces",serif;font-weight:700;font-size:30px;line-height:1.15}
   .premio .tip{margin-top:8px;font-size:14.5px;opacity:.92}
   a.btn{display:inline-block;text-decoration:none}
+  .resumen{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .resumen div{padding:14px 16px;border-radius:16px;text-align:left;color:#fff;font-weight:800;font-size:16px;line-height:1.35}
+  .resumen small{display:block;font-size:11px;letter-spacing:.18em;opacity:.85;margin-bottom:2px}
+  .resumen .hot{background:linear-gradient(135deg,#ff8fab,#e0405e)}
+  .resumen .pasion{background:linear-gradient(135deg,#e0405e,#6d0f24)}
+  .resumen .tierno{background:linear-gradient(135deg,#ffe7a3,#f6b1c3);color:#4a1f2c}
   .bono{
     position:relative;width:100%;margin-top:18px;padding:18px 20px 16px;
     border-radius:18px;
@@ -205,7 +211,7 @@
   <section class="paso" id="pPortada">
     <div class="regalo" aria-hidden="true">🎁</div>
     <h1 style="margin-top:6px">Ruleta con premio</h1>
-    <p class="sub">Aviso: no tengo mucho presupuesto 😅… pero la idea es jugar. Son tres ruletas y cada premio me llega a mi WhatsApp.</p>
+    <p class="sub">Aviso: no tengo mucho presupuesto 😅… pero la idea es jugar. Son tres ruletas y, al final, todo me llega junto a mi WhatsApp.</p>
     <button class="btn" id="aMenu" type="button">¡A jugar! 🎲</button>
   </section>
 
@@ -214,7 +220,7 @@
     <div class="mano">Escoge una ruleta</div>
     <div class="menu" id="menu"></div>
     <p class="sub" id="menuNota"></p>
-    <button class="btn oro" id="aFinal" type="button" hidden>Ya jugué las tres 💛</button>
+    <button class="btn oro" id="aFinal" type="button" hidden>Ya jugué las tres: ver y enviar 💌</button>
   </section>
 
   <!-- 2. La ruleta -->
@@ -229,7 +235,7 @@
     <button class="btn" id="girar" type="button">Girar 🎲</button>
   </section>
 
-  <!-- 3a. Reto hot: enviar foto o video -->
+  <!-- 3a. Reto hot: tomar o elegir (se envía todo al final) -->
   <section class="paso" id="pReto" hidden>
     <div class="reto">
       <small>TU RETO 😈</small>
@@ -239,25 +245,32 @@
     <input type="file" id="archivo" hidden>
     <button class="btn oro" id="tomar" type="button">📸 Tomar o elegir</button>
     <div class="miniaturas" id="miniaturas"></div>
-    <button class="btn" id="enviar" type="button" hidden>Enviármelo por WhatsApp 💌</button>
     <div class="estado" id="estado" aria-live="polite"></div>
-    <p class="privado">🔒 Nada se sube a internet: lo que tomes se queda en tu celular y va directo a mi WhatsApp.</p>
-    <div class="candado" id="candado">🔒 Para seguir, primero cumple el reto 😈</div>
-    <button class="btn claro" id="retoListo" type="button" hidden>Volver a las ruletas ✓</button>
+    <div class="candado" id="candado">🔒 Para seguir, primero toma o escoge lo que pide el reto 😈</div>
+    <button class="btn" id="guardarReto" type="button" hidden>Guardar mi reto ✓</button>
+    <p class="privado">🔒 Nada se sube a internet: se queda en tu celular y al final me lo envías todo junto por WhatsApp.</p>
     <button class="link" id="rendirse" type="button">Mejor no quiero seguir jugando</button>
   </section>
 
-  <!-- 3b. Premio (noche de pasión o lado tierno): se envía el resultado -->
+  <!-- 3b. Premio (noche de pasión o lado tierno) -->
   <section class="paso" id="pPremio" hidden>
     <div class="premio" id="premioCaja">
       <small id="premioRotulo"></small>
       <div class="que" id="premioQue"></div>
       <div class="tip" id="premioTip"></div>
     </div>
-    <a class="btn" id="premioEnviar" href="#" target="_blank" rel="noopener">Enviarle mi premio a Pipe 💌</a>
-    <div class="estado" id="premioEstado" aria-live="polite"></div>
-    <div class="candado" id="premioCandado">🔒 Envíaselo para seguir jugando</div>
-    <button class="btn claro" id="premioListo" type="button" hidden>Volver a las ruletas ✓</button>
+    <button class="btn" id="premioGuardar" type="button">Guardar mi premio ✓</button>
+    <p class="privado">Al final me llega todo junto 💌</p>
+  </section>
+
+  <!-- 3c. Resumen: se envía todo junto -->
+  <section class="paso" id="pResumen" hidden>
+    <div class="mano">Esto fue lo que te salió</div>
+    <div class="resumen" id="resumen"></div>
+    <div class="miniaturas" id="miniResumen"></div>
+    <button class="btn" id="enviarTodo" type="button">Enviarle todo a Pipe 💌</button>
+    <div class="estado" id="estadoTodo" aria-live="polite"></div>
+    <p class="privado">🔒 Se abre el menú de compartir de tu celular: escoge WhatsApp y mi chat.</p>
   </section>
 
   <!-- 4. Final -->
@@ -297,7 +310,7 @@
           {txt: "Varias fotos", acepta: "image/*", varios: true},
           {txt: "Varios videos", acepta: "video/*", varios: true}
         ],
-        partes: ["Tu rostro 😘", "Tus nalgas 🍑", "Tus senos 🔥", "Tu zona más íntima 😈", "De pie, cuerpo completo", "Tu mejor ángulo 😏", "En lencería 👙", "En la ducha 🚿", "Bailando para mí 💃", "Mordiéndote el labio 😏", "Tus piernas 🦵"]
+        partes: ["Tu rostro 😘", "Tus nalgas 🍑", "Tus senos 🔥", "Tu zona más íntima 😈", "De pie, cuerpo completo", "Tu mejor ángulo 😏", "En lencería 👙", "En la ducha 🚿", "Bailando para mí 💃", "Mordiéndote el labio 😏"]
       },
       pasion: {
         titulo: "Noche de pasión", icono: "🔥", desc: "Lo que haremos la próxima vez 😏",
@@ -322,7 +335,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function azar(a, b){ return a + Math.random() * (b - a); }
   function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
-  function ir(id){ ["pPortada", "pMenu", "pRuleta", "pReto", "pPremio", "pFinal"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
+  function ir(id){ ["pPortada", "pMenu", "pRuleta", "pReto", "pPremio", "pResumen", "pFinal"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
   function centro(e){ var r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
   function particulas(x, y, n, cosas){
     if (reduce) return;
@@ -456,9 +469,9 @@
   });
 
   // ===================================================================
-  //  Reto hot: tomar o elegir y enviar (sin cumplirlo no se sigue)
+  //  Reto hot: tomar o elegir (obligatorio para seguir); se envía al final
   // ===================================================================
-  var archivos = [], minimo = 1, retoTexto = "";
+  var archivos = [], minimo = 1, retoTexto = "", archivosHot = [];
   function esTipo(f){
     var img = f.type.indexOf("image") === 0, vid = f.type.indexOf("video") === 0;
     if (formato.acepta === "image/*") return img;
@@ -469,33 +482,35 @@
     var c = formato.acepta === "image/*" ? "foto" : (formato.acepta === "video/*" ? "video" : "foto o video");
     return n + " " + (n === 1 ? c : (c === "foto o video" ? "fotos o videos" : c + "s"));
   }
-  function bloquearReto(si){ $("retoListo").hidden = si; $("candado").hidden = !si; }
   function mostrarReto(parte){
     archivos = []; minimo = formato.varios ? 2 : 1;
     retoTexto = formato.txt + ": " + parte.charAt(0).toLowerCase() + parte.slice(1);
     $("retoQue").textContent = retoTexto;
     $("retoTip").textContent = formato.varios ? "Mínimo 2 😏 Puedes escoger varios a la vez." : "Tómala con calma… yo espero 😏";
-    $("miniaturas").innerHTML = ""; $("enviar").hidden = true; $("estado").textContent = "";
+    $("miniaturas").innerHTML = ""; $("estado").textContent = "";
     $("tomar").textContent = "📸 Tomar o elegir";
+    $("guardarReto").hidden = true; $("candado").hidden = false;
     var inp = $("archivo"); inp.value = ""; inp.setAttribute("accept", formato.acepta);
     if (formato.varios) inp.setAttribute("multiple", ""); else inp.removeAttribute("multiple");
-    bloquearReto(true);
     ir("pReto");
   }
-  function pintarArchivos(){
-    var m = $("miniaturas"); m.innerHTML = "";
-    archivos.slice(0, 8).forEach(function(f){
+  function miniaturas(cont, lista){
+    var m = $(cont); m.innerHTML = "";
+    lista.slice(0, 8).forEach(function(f){
       var url = URL.createObjectURL(f), e;
       if (f.type.indexOf("video") === 0){ e = document.createElement("video"); e.src = url; e.muted = true; e.setAttribute("playsinline", ""); }
       else { e = document.createElement("img"); e.src = url; e.alt = ""; }
       m.appendChild(e);
     });
+  }
+  function pintarArchivos(){
+    miniaturas("miniaturas", archivos);
     var faltan = minimo - archivos.length, fem = formato.acepta === "image/*";
     if (faltan > 0){
-      $("enviar").hidden = true;
+      $("guardarReto").hidden = true; $("candado").hidden = false;
       $("estado").textContent = archivos.length ? "Llevas " + nombreCosa(archivos.length) + "… te falta " + nombreCosa(faltan) + " 😈" : "";
     } else {
-      $("enviar").hidden = false;
+      $("guardarReto").hidden = false; $("candado").hidden = true;
       $("estado").textContent = nombreCosa(archivos.length) + (archivos.length === 1 ? (fem ? " lista" : " listo") : (fem ? " listas" : " listos")) + " 😈 (aquí se ven borrosos, para ti nomás 🙈)";
     }
     if (formato.varios && archivos.length) $("tomar").textContent = "➕ Agregar más";
@@ -510,53 +525,76 @@
     archivos = formato.varios ? archivos.concat(buenos) : buenos.slice(0, 1);
     pintarArchivos();
   });
-  function retoCumplido(){ jugadas.hot = retoTexto; bloquearReto(false); vibrar([30, 50, 30]); }
-  $("enviar").addEventListener("click", function(){
+  $("guardarReto").addEventListener("click", function(){
     if (archivos.length < minimo) return;
-    var texto = "😈 Ruleta hot, reto cumplido: " + retoTexto;
-    if (navigator.canShare && navigator.share && navigator.canShare({files: archivos})){
-      navigator.share({files: archivos, text: texto}).then(function(){
-        $("estado").textContent = "¡Enviado! 🔥 Reto cumplido.";
-        retoCumplido();
+    archivosHot = archivos.slice();
+    jugadas.hot = retoTexto + " (" + nombreCosa(archivosHot.length) + ")";
+    vibrar([30, 50, 30]);
+    pintarMenu(); ir("pMenu");
+  });
+  $("rendirse").addEventListener("click", function(){ final(CONFIG.rendirse); });
+
+  // ===================================================================
+  //  Premio de "noche de pasión" o "lado tierno": se guarda
+  // ===================================================================
+  var premioActual = "";
+  function mostrarPremio(gano){
+    var R = CONFIG.ruletas[actual];
+    premioActual = gano;
+    $("premioCaja").className = "premio " + actual;
+    $("premioRotulo").textContent = (actual === "pasion" ? "NOCHE DE PASIÓN 🔥" : "LADO TIERNO 💛");
+    $("premioQue").textContent = gano;
+    $("premioTip").textContent = R.tip;
+    ir("pPremio");
+    var p = centro($("premioCaja")); particulas(p[0], p[1], 14, [R.icono, "✨", "🎉"]);
+  }
+  $("premioGuardar").addEventListener("click", function(){
+    jugadas[actual] = premioActual;
+    vibrar([30, 50, 30]);
+    pintarMenu(); ir("pMenu");
+  });
+
+  // ===================================================================
+  //  Resumen: se envía todo junto por WhatsApp
+  // ===================================================================
+  function textoResumen(){
+    return "🎁 Ruleta con premio: ¡ya jugué las tres!\n" +
+      "😈 Hot: " + jugadas.hot + "\n" +
+      "🔥 Noche de pasión: " + jugadas.pasion + "\n" +
+      "💛 Lado tierno: " + jugadas.tierno + "\n" +
+      "¿Cuándo me pagas? 😘";
+  }
+  function abrirResumen(){
+    var r = $("resumen"); r.innerHTML = "";
+    [["hot", "RULETA HOT 😈"], ["pasion", "NOCHE DE PASIÓN 🔥"], ["tierno", "LADO TIERNO 💛"]].forEach(function(x){
+      var d = document.createElement("div");
+      d.className = x[0];
+      var sm = document.createElement("small"); sm.textContent = x[1];
+      d.appendChild(sm);
+      d.appendChild(document.createTextNode(jugadas[x[0]]));
+      r.appendChild(d);
+    });
+    miniaturas("miniResumen", archivosHot);
+    $("estadoTodo").textContent = "";
+    ir("pResumen");
+  }
+  $("enviarTodo").addEventListener("click", function(){
+    var texto = textoResumen();
+    if (archivosHot.length && navigator.canShare && navigator.share && navigator.canShare({files: archivosHot})){
+      navigator.share({files: archivosHot, text: texto}).then(function(){
+        final(CONFIG.final);
       }).catch(function(e){
-        if (e && e.name === "AbortError"){ $("estado").textContent = "No se envió… sin enviarlo no se sigue 😏"; return; }
+        if (e && e.name === "AbortError"){ $("estadoTodo").textContent = "No se envió… mándamelo para ver tu sorpresa final 😏"; return; }
         chatManual(texto);
       });
     } else chatManual(texto);
   });
   function chatManual(texto){
-    $("estado").textContent = "Se abrió mi chat: adjunta lo que tomaste con el 📎 y envíamelo 😈";
+    // Sin "compartir" con archivos (computador): se abre el chat con el resumen y se adjuntan a mano
     window.open(linkWa(texto), "_blank", "noopener");
-    retoCumplido();
+    $("estadoTodo").textContent = "Se abrió mi chat con el resumen: adjunta tus fotos o videos con el 📎 😈";
+    setTimeout(function(){ final(CONFIG.final); }, 1500);
   }
-  $("retoListo").addEventListener("click", function(){ pintarMenu(); ir("pMenu"); });
-  $("rendirse").addEventListener("click", function(){ final(CONFIG.rendirse); });
-
-  // ===================================================================
-  //  Premio de "noche de pasión" o "lado tierno": se envía por WhatsApp
-  // ===================================================================
-  function mostrarPremio(gano){
-    var R = CONFIG.ruletas[actual];
-    $("premioCaja").className = "premio " + actual;
-    $("premioRotulo").textContent = (actual === "pasion" ? "NOCHE DE PASIÓN 🔥" : "LADO TIERNO 💛");
-    $("premioQue").textContent = gano;
-    $("premioTip").textContent = R.tip;
-    $("premioEnviar").href = linkWa(R.mensaje(gano));
-    $("premioEnviar").setAttribute("data-gano", gano);
-    $("premioEstado").textContent = "";
-    $("premioListo").hidden = true;
-    $("premioCandado").hidden = false;
-    ir("pPremio");
-    var p = centro($("premioCaja")); particulas(p[0], p[1], 14, [R.icono, "✨", "🎉"]);
-  }
-  $("premioEnviar").addEventListener("click", function(){
-    jugadas[actual] = this.getAttribute("data-gano");
-    $("premioEstado").textContent = "¡Listo! Ya me llegó 💌";
-    $("premioCandado").hidden = true;
-    $("premioListo").hidden = false;
-    vibrar([30, 50, 30]);
-  });
-  $("premioListo").addEventListener("click", function(){ pintarMenu(); ir("pMenu"); });
 
   // ===================================================================
   //  Final
@@ -568,7 +606,7 @@
     vibrar([40, 60, 40, 60, 120]);
     particulas(window.innerWidth / 2, window.innerHeight * .6, 26, ["💛", "❤️", "✨", "😘"]);
   }
-  $("aFinal").addEventListener("click", function(){ final(CONFIG.final); });
+  $("aFinal").addEventListener("click", abrirResumen);
 })();
 </script>
 </body>
