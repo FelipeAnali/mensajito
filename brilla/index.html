@@ -122,7 +122,8 @@
   /* ---------- Ruleta ---------- */
   .diablito{font-size:72px;line-height:1;animation:flota 2.4s ease-in-out infinite}
   .ruleta-caja{position:relative;width:min(80vw, 300px);aspect-ratio:1;margin-top:14px}
-  .ruleta{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;border:6px solid #fff;box-shadow:0 20px 40px -16px rgba(0,0,0,.8), inset 0 0 0 2px rgba(0,0,0,.15);transition:transform 4.2s cubic-bezier(.17,.67,.12,1)}
+  .ruleta{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;border:6px solid #fff;box-shadow:0 20px 40px -16px rgba(0,0,0,.8), inset 0 0 0 2px rgba(0,0,0,.15);will-change:transform}
+  .ruleta span.gana{font-size:14px;color:#fff6c8}
   .ruleta span{position:absolute;left:50%;top:50%;width:44%;margin-top:-10px;transform-origin:0 50%;font-weight:800;font-size:12.5px;line-height:1.1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);text-align:right;padding-right:10px}
   .flecha{position:absolute;left:50%;top:-14px;margin-left:-14px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--oro);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));z-index:2}
   .centro{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.4)}
@@ -368,15 +369,13 @@
 
   // 4. Ruletas
   var COLORES = ["#e0405e", "#ff8fab", "#a3213f", "#f2a93b", "#c2185b", "#ff6f61"];
-  var etapa = 0, formato = null, parte = null, giro = 0, girando = false;
+  var etapa = 0, formato = null, parte = null, giro = 0, ocupado = false;
+  var ultimos = [-1, -1];              // para no repetir el mismo resultado seguido
   function armarRuleta(opciones){
     var r = $("ruleta"), n = opciones.length, paso = 360 / n, grad = [];
     r.innerHTML = "";
-    r.style.transition = "none";
     giro = 0;
     r.style.transform = "rotate(0deg)";
-    void r.offsetWidth;
-    r.style.transition = "";
     for (var i = 0; i < n; i++){
       grad.push(COLORES[i % COLORES.length] + " " + (i * paso) + "deg " + ((i + 1) * paso) + "deg");
       var s = document.createElement("span");
@@ -387,48 +386,68 @@
     }
     r.style.background = "conic-gradient(" + grad.join(",") + ")";
   }
+  function bloquear(si){ ocupado = si; $("girar").disabled = si; }
   function empezarRuletas(){
     etapa = 0; formato = null; parte = null;
     $("ruletaTitulo").textContent = "Ruleta 1: ¿qué me envías?";
     $("elegido").textContent = "";
     $("girar").textContent = "Girar 🎲";
     armarRuleta(CONFIG.formatos);
+    bloquear(false);
     ir("p4");
   }
+  // Giro animado con JavaScript: siempre gira, frena suave y termina exacto donde se calculó
+  function animarGiro(desde, hasta, dur, listo){
+    var r = $("ruleta"), t0 = null, ultimoTic = desde;
+    function cuadro(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 4);
+      var a = desde + (hasta - desde) * e;
+      r.style.transform = "rotate(" + a + "deg)";
+      if (a - ultimoTic > 30){ ultimoTic = a; vibrar(4); }
+      if (p < 1) requestAnimationFrame(cuadro); else listo();
+    }
+    requestAnimationFrame(cuadro);
+  }
   $("girar").addEventListener("click", function(){
-    if (girando) return;
+    if (ocupado) return;
     var opciones = etapa === 0 ? CONFIG.formatos : CONFIG.partes;
     var n = opciones.length, paso = 360 / n;
-    var k = Math.floor(Math.random() * n);
+    var k;
+    do { k = Math.floor(Math.random() * n); } while (n > 1 && k === ultimos[etapa]);
+    ultimos[etapa] = k;
     // la flecha está arriba (0°): girar para que el centro de la porción k quede arriba
-    var destino = 360 * (5 + Math.floor(Math.random() * 3)) + (360 - (k * paso + paso / 2)) + azar(-paso * .3, paso * .3);
-    giro = giro - (giro % 360) + destino;
-    girando = true;
-    $("girar").disabled = true;
+    var vueltas = reduce ? 2 : 5 + Math.floor(Math.random() * 3);
+    var destino = 360 * vueltas + (360 - (k * paso + paso / 2)) + azar(-paso * .3, paso * .3);
+    var desde = giro;
+    giro = desde - (desde % 360) + 360 + destino;
+    bloquear(true);
     $("elegido").textContent = "girando…";
-    vibrar(15);
-    $("ruleta").style.transform = "rotate(" + giro + "deg)";
-    setTimeout(function(){
-      girando = false;
-      $("girar").disabled = false;
+    var spans = $("ruleta").querySelectorAll("span");
+    for (var x = 0; x < spans.length; x++) spans[x].className = "";
+    animarGiro(desde, giro, reduce ? 1600 : 4200, function(){
       vibrar([30, 40, 60]);
+      spans[k].className = "gana";
       var p = centro($("ruleta")); particulas(p[0], p[1] - 40, 10, ["😈", "🔥", "✨"]);
       if (etapa === 0){
         formato = opciones[k];
         $("elegido").textContent = "→ " + formato.txt;
         etapa = 1;
+        // el botón sigue bloqueado hasta que la segunda ruleta esté lista
         setTimeout(function(){
           $("ruletaTitulo").textContent = "Ruleta 2: ¿de qué?";
           $("elegido").textContent = formato.txt + " de…";
-          $("girar").textContent = "Girar otra vez 🎲";
+          $("girar").textContent = "Girar 🎲";
           armarRuleta(CONFIG.partes);
-        }, reduce ? 0 : 1400);
+          bloquear(false);
+        }, 1400);
       } else {
         parte = opciones[k];
         $("elegido").textContent = "→ " + parte;
-        setTimeout(mostrarReto, reduce ? 0 : 1300);
+        setTimeout(mostrarReto, 1300);
       }
-    }, reduce ? 50 : 4300);
+    });
   });
 
   // 5. El reto: tomar o elegir y enviar
@@ -438,7 +457,7 @@
     $("miniaturas").innerHTML = "";
     $("enviar").hidden = true;
     $("estado").textContent = "";
-    $("retoQue").textContent = formato.txt + ": " + parte.replace(/^Tu |^Tus /, function(m){ return m.toLowerCase(); });
+    $("retoQue").textContent = formato.txt + ": " + parte.charAt(0).toLowerCase() + parte.slice(1);
     $("retoTip").textContent = formato.varios ? "Puedes escoger varios a la vez 😏" : "Tómala con calma… yo espero 😏";
     var inp = $("archivo");
     inp.value = "";
