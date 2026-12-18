@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ruleta con premio 🎁</title>
+<meta name="description" content="Tres ruletas, tres premios.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎁 Ruleta con premio">
+<meta property="og:description" content="Tres ruletas, tres premios… ¿qué te saldrá? 😏">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/premios/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a0f1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vino:#2a0f1c;
+    --rojo:#e0405e;
+    --rosa:#ff8fab;
+    --oro:#ffd27a;
+    --crema:#fff6ef;
+    --tinta:#33141f;
+    --texto:#fff3f5;
+    --suave:rgba(255,243,245,.74);
+  }
+  *{box-sizing:border-box}
+  button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit}
+  html,body{margin:0}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:#2a0f1c;
+    background:radial-gradient(110% 70% at 50% 0%, #5a1a33 0%, #2a0f1c 62%, #1a0811 100%);
+    background-attachment:fixed;
+    color:var(--texto);
+    font-family:"Nunito",system-ui,-apple-system,sans-serif;
+    -webkit-text-size-adjust:100%;
+            text-size-adjust:100%;
+    -webkit-user-select:none;
+            user-select:none;
+  }
+  .brillos{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none}
+  .brillos i{position:absolute;font-style:normal;font-size:12px;opacity:.35;animation:titila 3s ease-in-out infinite}
+  @keyframes titila{50%{opacity:.06}}
+  .escena{
+    position:relative;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    padding:max(18px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+  }
+  .paso{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center;animation:entra .7s cubic-bezier(.2,.8,.2,1)}
+  .paso[hidden]{display:none}
+  [hidden]{display:none !important}
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:700;margin:0}
+  h1{font-size:32px;line-height:1.15}
+  h2{font-size:25px;line-height:1.2}
+  .mano{font-family:"Caveat",cursive;font-size:28px;color:var(--oro)}
+  .sub{margin:10px 0 0;color:var(--suave);font-size:16px;line-height:1.55;max-width:32ch}
+  .tarjeta{
+    width:100%;
+    margin-top:14px;
+    padding:18px 18px;
+    border-radius:18px;
+    background:var(--crema);
+    color:var(--tinta);
+    text-align:left;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:17px;
+    line-height:1.6;
+    box-shadow:0 26px 50px -24px rgba(0,0,0,.8);
+  }
+  .tarjeta p{margin:0 0 10px}
+  .tarjeta p:last-child{margin:0}
+  .btn{
+    margin-top:18px;
+    border:0;border-radius:999px;
+    padding:14px 26px;
+    background:linear-gradient(135deg, var(--rosa), var(--rojo));
+    color:#fff;
+    font-weight:800;font-size:16px;
+    cursor:pointer;
+    box-shadow:0 12px 28px -12px rgba(224,64,94,.9);
+  }
+  .btn.claro{background:rgba(255,255,255,.1);color:var(--texto);box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+  .btn.oro{background:linear-gradient(135deg, #ffe39a, #f2a93b);color:#3a1d08}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.4}
+  .btn:focus-visible,.camisa:focus-visible,.estrella:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+  .fila{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .fila .btn{margin-top:14px}
+  .particula{position:fixed;z-index:30;pointer-events:none;font-size:22px;animation:sube 1.5s ease-out forwards}
+  @keyframes sube{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x,0),-110px) scale(1.2)}}
+
+  /* ---------- Sobre ---------- */
+  .sobre{font-size:90px;line-height:1;margin:18px 0 4px;border:0;background:none;cursor:pointer;animation:flota 2.8s ease-in-out infinite}
+  @keyframes flota{50%{transform:translateY(-8px) rotate(-4deg)}}
+  .pista{margin-top:6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+
+  /* ---------- Camisa ---------- */
+  .camisa{position:relative;width:170px;height:170px;margin-top:10px;border:0;background:none;padding:0;cursor:pointer}
+  .camisa svg{width:100%;height:100%;overflow:visible;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+  .camisa.puesta svg{transform:scale(1.08) rotate(-4deg)}
+  .camisa .brillo-c{opacity:0;transition:opacity .4s}
+  .camisa.puesta .brillo-c{opacity:1}
+
+  /* ---------- Estrellas de ánimo ---------- */
+  .cielo-estrellas{position:relative;width:100%;height:210px;margin-top:8px}
+  .estrella{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;border-radius:50%;background:rgba(255,255,255,.06);font-size:30px;cursor:pointer;filter:grayscale(1) brightness(.7);transition:all .4s ease}
+  .estrella.prendida{filter:none;background:rgba(255,210,122,.18);box-shadow:0 0 26px 6px rgba(255,210,122,.45);transform:scale(1.1)}
+  .estrella:not(.prendida){animation:late 1.8s ease-in-out infinite}
+  @keyframes late{50%{transform:scale(1.08)}}
+  .frase-animo{min-height:3.2em;margin-top:6px;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:20px;line-height:1.35;color:var(--oro);max-width:26ch}
+
+  /* ---------- Ruleta ---------- */
+  .diablito{font-size:72px;line-height:1;animation:flota 2.4s ease-in-out infinite}
+  .ruleta-caja{position:relative;width:min(80vw, 300px);aspect-ratio:1;margin-top:14px}
+  .ruleta{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;border:6px solid #fff;box-shadow:0 20px 40px -16px rgba(0,0,0,.8), inset 0 0 0 2px rgba(0,0,0,.15);will-change:transform}
+  .ruleta span.gana{font-size:14px;color:#fff6c8}
+  .ruleta span{position:absolute;left:50%;top:50%;width:44%;margin-top:-10px;transform-origin:0 50%;font-weight:800;font-size:12.5px;line-height:1.1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);text-align:right;padding-right:10px}
+  .flecha{position:absolute;left:50%;top:-14px;margin-left:-14px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--oro);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));z-index:2}
+  .centro{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  .elegido{min-height:1.6em;margin-top:12px;font-weight:800;font-size:18px;color:var(--oro)}
+
+  /* ---------- Reto ---------- */
+  .reto{
+    width:100%;
+    margin-top:10px;
+    padding:22px 18px;
+    border-radius:20px;
+    background:linear-gradient(160deg, #ff8fab, #e0405e 60%, #a3213f);
+    color:#fff;
+    box-shadow:0 26px 50px -20px rgba(224,64,94,.8);
+  }
+  .reto small{font-size:12px;font-weight:800;letter-spacing:.2em;opacity:.85}
+  .reto .que{margin-top:6px;font-family:"Fraunces",serif;font-weight:700;font-size:28px;line-height:1.15}
+  .reto .tip{margin-top:8px;font-size:14px;opacity:.9}
+  .miniaturas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .miniaturas img,.miniaturas video{width:76px;height:96px;object-fit:cover;border-radius:10px;border:3px solid #fff;box-shadow:0 8px 16px -8px rgba(0,0,0,.7);filter:blur(6px)}
+  .privado{margin-top:10px;font-size:12.5px;color:var(--suave);max-width:34ch}
+  .estado{min-height:1.4em;margin-top:8px;font-weight:800;color:var(--oro);font-size:14.5px;max-width:32ch}
+  .candado{margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:800;font-size:14px;color:var(--suave)}
+  .link{margin-top:12px;border:0;background:none;color:var(--suave);text-decoration:underline;font-size:14px;font-weight:700;cursor:pointer}
+
+  /* ---------- Final ---------- */
+  .corazon-grande{font-size:84px;line-height:1;animation:late 1.2s ease-in-out infinite}
+  .te-amo{font-family:"Caveat",cursive;font-size:58px;line-height:1;margin-top:8px;color:var(--rosa);text-shadow:0 0 26px rgba(255,143,171,.5)}
+  .firma{margin-top:12px;font-family:"Caveat",cursive;font-size:26px;color:var(--suave)}
+  .regalo{font-size:90px;line-height:1;animation:flota 2.6s ease-in-out infinite}
+  .menu{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:14px}
+  .opcion{display:flex;align-items:center;gap:14px;width:100%;padding:16px 16px;border:0;border-radius:18px;text-align:left;cursor:pointer;color:#fff;box-shadow:0 18px 34px -20px rgba(0,0,0,.8)}
+  .opcion.hot{background:linear-gradient(135deg,#ff8fab,#e0405e)}
+  .opcion.pasion{background:linear-gradient(135deg,#e0405e,#6d0f24)}
+  .opcion.tierno{background:linear-gradient(135deg,#ffe7a3,#f6b1c3);color:#4a1f2c}
+  .opcion .ic{font-size:36px;line-height:1}
+  .opcion .tx{flex:1;min-width:0}
+  .opcion b{display:block;font-family:"Fraunces",serif;font-size:20px}
+  .opcion small{display:block;margin-top:2px;font-size:13px;opacity:.9}
+  .opcion .ok{font-size:24px;font-weight:800}
+  .opcion.hecha{opacity:.85}
+  .opcion.hecha .ok{background:rgba(255,255,255,.3);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .opcion:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+  .premio{width:100%;margin-top:10px;padding:24px 18px;border-radius:20px;color:#fff;box-shadow:0 26px 50px -20px rgba(0,0,0,.8);animation:entra .6s cubic-bezier(.3,1.4,.5,1)}
+  .premio.pasion{background:linear-gradient(160deg,#e0405e,#8a1538 60%,#4a0a1a)}
+  .premio.tierno{background:linear-gradient(160deg,#fff1c9,#f6b1c3);color:#4a1f2c}
+  .premio small{font-size:12px;font-weight:800;letter-spacing:.2em;opacity:.85}
+  .premio .que{margin-top:8px;font-family:"Fraunces",serif;font-weight:700;font-size:30px;line-height:1.15}
+  .premio .tip{margin-top:8px;font-size:14.5px;opacity:.92}
+  a.btn{display:inline-block;text-decoration:none}
+  .bono{
+    position:relative;width:100%;margin-top:18px;padding:18px 20px 16px;
+    border-radius:18px;
+    background:linear-gradient(150deg,#fff6dd,#ffe2a6);
+    color:#4a2a10;
+    border:2px dashed #c98a2a;
+    box-shadow:0 26px 50px -22px rgba(0,0,0,.8), 0 0 30px rgba(255,210,122,.25);
+    text-align:left;
+    animation:entra .8s cubic-bezier(.3,1.4,.5,1) .6s both;
+  }
+  .bono:before,.bono:after{content:"";position:absolute;top:58%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:#2a0f1c}
+  .bono:before{left:-13px}
+  .bono:after{right:-13px}
+  .bono-cab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.18em;color:#a5651a}
+  .bono-gracias{margin-top:6px;font-family:"Caveat",cursive;font-size:30px;color:#c2185b}
+  .bono-monto{font-family:"Fraunces",serif;font-weight:700;font-size:40px;line-height:1;color:#4a2a10}
+  .bono-monto small{display:block;font-family:"Nunito",sans-serif;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a5651a;margin-bottom:4px}
+  .bono-corte{margin:14px -20px 12px;border-top:2px dashed rgba(165,101,26,.45)}
+  .bono-letra{margin:0;font-size:13.5px;line-height:1.5}
+  .bono-firma{margin-top:10px;font-family:"Caveat",cursive;font-size:22px;color:#a5651a}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important} }
+</style>
+</head>
+<body>
+<div class="brillos" id="brillos" aria-hidden="true"></div>
+<main class="escena">
+
+  <!-- 0. Portada -->
+  <section class="paso" id="pPortada">
+    <div class="regalo" aria-hidden="true">🎁</div>
+    <h1 style="margin-top:6px">Ruleta con premio</h1>
+    <p class="sub">Aviso: no tengo mucho presupuesto 😅… pero la idea es jugar. Son tres ruletas y cada premio me llega a mi WhatsApp.</p>
+    <button class="btn" id="aMenu" type="button">¡A jugar! 🎲</button>
+  </section>
+
+  <!-- 1. Menú de ruletas -->
+  <section class="paso" id="pMenu" hidden>
+    <div class="mano">Escoge una ruleta</div>
+    <div class="menu" id="menu"></div>
+    <p class="sub" id="menuNota"></p>
+    <button class="btn oro" id="aFinal" type="button" hidden>Ya jugué las tres 💛</button>
+  </section>
+
+  <!-- 2. La ruleta -->
+  <section class="paso" id="pRuleta" hidden>
+    <div class="mano" id="ruletaTitulo"></div>
+    <div class="ruleta-caja">
+      <div class="flecha" aria-hidden="true"></div>
+      <div class="ruleta" id="ruleta" aria-hidden="true"></div>
+      <div class="centro" id="centroIcono" aria-hidden="true">😈</div>
+    </div>
+    <div class="elegido" id="elegido" aria-live="polite"></div>
+    <button class="btn" id="girar" type="button">Girar 🎲</button>
+  </section>
+
+  <!-- 3a. Reto hot: enviar foto o video -->
+  <section class="paso" id="pReto" hidden>
+    <div class="reto">
+      <small>TU RETO 😈</small>
+      <div class="que" id="retoQue"></div>
+      <div class="tip" id="retoTip"></div>
+    </div>
+    <input type="file" id="archivo" hidden>
+    <button class="btn oro" id="tomar" type="button">📸 Tomar o elegir</button>
+    <div class="miniaturas" id="miniaturas"></div>
+    <button class="btn" id="enviar" type="button" hidden>Enviármelo por WhatsApp 💌</button>
+    <div class="estado" id="estado" aria-live="polite"></div>
+    <p class="privado">🔒 Nada se sube a internet: lo que tomes se queda en tu celular y va directo a mi WhatsApp.</p>
+    <div class="candado" id="candado">🔒 Para seguir, primero cumple el reto 😈</div>
+    <button class="btn claro" id="retoListo" type="button" hidden>Volver a las ruletas ✓</button>
+    <button class="link" id="rendirse" type="button">Mejor no quiero seguir jugando</button>
+  </section>
+
+  <!-- 3b. Premio (noche de pasión o lado tierno): se envía el resultado -->
+  <section class="paso" id="pPremio" hidden>
+    <div class="premio" id="premioCaja">
+      <small id="premioRotulo"></small>
+      <div class="que" id="premioQue"></div>
+      <div class="tip" id="premioTip"></div>
+    </div>
+    <a class="btn" id="premioEnviar" href="#" target="_blank" rel="noopener">Enviarle mi premio a Pipe 💌</a>
+    <div class="estado" id="premioEstado" aria-live="polite"></div>
+    <div class="candado" id="premioCandado">🔒 Envíaselo para seguir jugando</div>
+    <button class="btn claro" id="premioListo" type="button" hidden>Volver a las ruletas ✓</button>
+  </section>
+
+  <!-- 4. Final -->
+  <section class="paso" id="pFinal" hidden>
+    <div class="corazon-grande" aria-hidden="true">💛</div>
+    <div class="te-amo">Te amo</div>
+    <div class="tarjeta" id="finalTxt" style="text-align:center"></div>
+    <div class="bono" id="bono" hidden>
+      <div class="bono-cab"><span>🎁 BONO REGALO</span><span>ENERO</span></div>
+      <div class="bono-gracias">¡Gracias por jugar!</div>
+      <div class="bono-monto"><small>Monto máximo</small>$150.000</div>
+      <div class="bono-corte"></div>
+      <p class="bono-letra">Bono redimible en enero. Su monto máximo de uso es de <b>$150.000</b>, con posibilidad de <b>aumento</b> si jugaste y diste más de lo que pedía el juego 😏. Y si tú regalas algo de tu parte, también ayuda 😉.</p>
+      <div class="bono-firma">Válido para: la mujer más linda 💛</div>
+    </div>
+    <div class="firma" id="firma"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===================================================================
+  //  EDITA AQUÍ
+  // ===================================================================
+  var CONFIG = {
+    whatsapp: "573160438600",
+    firma: "— Pipe 💛",
+    ruletas: {
+      hot: {
+        titulo: "Ruleta hot", icono: "😈", desc: "Fotos y videos para mí 📸",
+        formatos: [
+          {txt: "Una foto", acepta: "image/*", varios: false},
+          {txt: "Un video", acepta: "video/*", varios: false},
+          {txt: "Foto o video", acepta: "image/*,video/*", varios: false},
+          {txt: "Varias fotos", acepta: "image/*", varios: true},
+          {txt: "Varios videos", acepta: "video/*", varios: true}
+        ],
+        partes: ["Tu rostro 😘", "Tus nalgas 🍑", "Tus senos 🔥", "Tu zona más íntima 😈", "De pie, cuerpo completo", "Tu mejor ángulo 😏", "En lencería 👙", "En la ducha 🚿", "Bailando para mí 💃", "Mordiéndote el labio 😏", "Tus piernas 🦵"]
+      },
+      pasion: {
+        titulo: "Noche de pasión", icono: "🔥", desc: "Lo que haremos la próxima vez 😏",
+        opciones: ["Yo me dedico solo a ti 👅", "Juego de roles 🎭", "Sado suave (con palabra de seguridad) ⛓️", "Frío o calor 🧊🔥", "Tú en lencería 👙", "Anal 🍑", "Masaje con final feliz 💆", "En un lugar arriesgado 😏", "En un río 🏞️", "En un parque 🌳"],
+        mensaje: function(x){ return "🔥 Noche de pasión: me salió «" + x + "». ¿Cuándo lo cumplimos? 😏"; },
+        tip: "Ya quedó dicho… y se cumple 😈"
+      },
+      tierno: {
+        titulo: "Lado tierno", icono: "💛", desc: "Premios con amor (y poco presupuesto 😅)",
+        opciones: ["Una cena 🍽️", "Yo hago el almuerzo 👨‍🍳", "Ir a un brunch 🥞", "Un regalo 🎁", "Un bono de Shein 🛍️", "Un masaje 💆", "Una ida a cine 🎬", "Jugar realidad virtual 🥽", "El peluche de Lotso 🧸"],
+        mensaje: function(x){ return "💛 Lado tierno: me gané «" + x + "» 🎁 ¡Págame! 😘"; },
+        tip: "¡Te lo ganaste! Yo cumplo 😘"
+      }
+    },
+    orden: ["hot", "pasion", "tierno"],
+    final: "Eres una mujer maravillosa. Más que el juego y los premios, todo esto es para demostrarte que te amo mucho. 💛",
+    rendirse: "Te amo tanto. Eres una mujer maravillosa, y esto era solo para recordártelo. 💛"
+  };
+  // ===================================================================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function azar(a, b){ return a + Math.random() * (b - a); }
+  function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function ir(id){ ["pPortada", "pMenu", "pRuleta", "pReto", "pPremio", "pFinal"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
+  function centro(e){ var r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+  function particulas(x, y, n, cosas){
+    if (reduce) return;
+    for (var i = 0; i < n; i++) (function(i){
+      setTimeout(function(){
+        var s = document.createElement("span");
+        s.className = "particula"; s.textContent = cosas[i % cosas.length];
+        s.style.left = (x + azar(-60, 60)) + "px"; s.style.top = (y + azar(-30, 30)) + "px";
+        s.style.setProperty("--x", azar(-40, 40) + "px");
+        document.body.appendChild(s);
+        setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1600);
+      }, i * 70);
+    })(i);
+  }
+  function linkWa(t){ return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t); }
+  (function(){
+    for (var i = 0; i < 26; i++){
+      var s = document.createElement("i");
+      s.textContent = ["✦", "♥", "✧"][i % 3];
+      s.style.left = azar(0, 96) + "%"; s.style.top = azar(0, 96) + "%";
+      s.style.animationDelay = azar(0, 3) + "s";
+      $("brillos").appendChild(s);
+    }
+  })();
+  $("firma").textContent = CONFIG.firma;
+
+  // ===================================================================
+  //  Menú de las tres ruletas
+  // ===================================================================
+  var jugadas = {}, actual = null;
+  function pintarMenu(){
+    var m = $("menu"); m.innerHTML = "";
+    CONFIG.orden.forEach(function(id){
+      var R = CONFIG.ruletas[id];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opcion " + id + (jugadas[id] ? " hecha" : "");
+      b.innerHTML = '<span class="ic"></span><span class="tx"><b></b><small></small></span><span class="ok"></span>';
+      b.querySelector(".ic").textContent = R.icono;
+      b.querySelector("b").textContent = R.titulo;
+      b.querySelector("small").textContent = jugadas[id] ? "Te salió: " + jugadas[id] : R.desc;
+      b.querySelector(".ok").textContent = jugadas[id] ? "✓" : "›";
+      b.addEventListener("click", function(){ abrirRuleta(id); });
+      m.appendChild(b);
+    });
+    var n = Object.keys(jugadas).length;
+    $("menuNota").textContent = n === 0 ? "Puedes jugarlas en el orden que quieras." : (n < 3 ? "Llevas " + n + " de 3 😏" : "¡Jugaste las tres! 🎉");
+    $("aFinal").hidden = n < 3;
+  }
+  $("aMenu").addEventListener("click", function(){ vibrar(20); pintarMenu(); ir("pMenu"); });
+
+  // ===================================================================
+  //  La ruleta (giro animado con JavaScript, sin trabarse ni repetir)
+  // ===================================================================
+  var COLORES = {hot: ["#e0405e", "#ff8fab", "#a3213f", "#f2a93b", "#c2185b", "#ff6f61"],
+                 pasion: ["#b3122e", "#e0405e", "#6d0f24", "#ff6f61", "#8a1538", "#f2643b"],
+                 tierno: ["#f6b1c3", "#ffd27a", "#f28fb0", "#ffe7a3", "#e98aa8", "#ffc6a8"]};
+  var etapa = 0, opcionesActuales = [], giro = 0, ocupado = false, ultimos = {}, formato = null;
+  function armarRuleta(opciones, colores){
+    var r = $("ruleta"), n = opciones.length, paso = 360 / n, grad = [];
+    r.innerHTML = "";
+    giro = 0;
+    r.style.transform = "rotate(0deg)";
+    for (var i = 0; i < n; i++){
+      grad.push(colores[i % colores.length] + " " + (i * paso) + "deg " + ((i + 1) * paso) + "deg");
+      var s = document.createElement("span");
+      s.textContent = typeof opciones[i] === "string" ? opciones[i] : opciones[i].txt;
+      s.style.transform = "rotate(" + (i * paso + paso / 2 - 90) + "deg)";
+      if (n > 9) s.style.fontSize = "11px";
+      r.appendChild(s);
+    }
+    r.style.background = "conic-gradient(" + grad.join(",") + ")";
+    opcionesActuales = opciones;
+  }
+  function bloquear(si){ ocupado = si; $("girar").disabled = si; }
+  function abrirRuleta(id){
+    actual = id; etapa = 0; formato = null;
+    var R = CONFIG.ruletas[id];
+    $("centroIcono").textContent = R.icono;
+    $("elegido").textContent = "";
+    $("girar").textContent = "Girar 🎲";
+    if (id === "hot"){ $("ruletaTitulo").textContent = "Ruleta hot 1: ¿qué me envías?"; armarRuleta(R.formatos, COLORES.hot); }
+    else { $("ruletaTitulo").textContent = R.titulo; armarRuleta(R.opciones, COLORES[id]); }
+    bloquear(false);
+    ir("pRuleta");
+  }
+  function animarGiro(desde, hasta, dur, listo){
+    var r = $("ruleta"), t0 = null, tic = desde;
+    function cuadro(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4), a = desde + (hasta - desde) * e;
+      r.style.transform = "rotate(" + a + "deg)";
+      if (a - tic > 30){ tic = a; vibrar(4); }
+      if (p < 1) requestAnimationFrame(cuadro); else listo();
+    }
+    requestAnimationFrame(cuadro);
+  }
+  $("girar").addEventListener("click", function(){
+    if (ocupado) return;
+    var opciones = opcionesActuales, n = opciones.length, paso = 360 / n, clave = actual + etapa, k;
+    do { k = Math.floor(Math.random() * n); } while (n > 1 && k === ultimos[clave]);
+    ultimos[clave] = k;
+    var vueltas = reduce ? 2 : 5 + Math.floor(Math.random() * 3);
+    var destino = 360 * vueltas + (360 - (k * paso + paso / 2)) + azar(-paso * .3, paso * .3);
+    var desde = giro;
+    giro = desde - (desde % 360) + 360 + destino;
+    bloquear(true);
+    $("elegido").textContent = "girando…";
+    var spans = $("ruleta").querySelectorAll("span");
+    for (var x = 0; x < spans.length; x++) spans[x].className = "";
+    animarGiro(desde, giro, reduce ? 1600 : 4200, function(){
+      vibrar([30, 40, 60]);
+      spans[k].className = "gana";
+      var p = centro($("ruleta")); particulas(p[0], p[1] - 40, 10, [CONFIG.ruletas[actual].icono, "✨"]);
+      var gano = opciones[k];
+      $("elegido").textContent = "→ " + (typeof gano === "string" ? gano : gano.txt);
+      if (actual === "hot" && etapa === 0){
+        formato = gano; etapa = 1;
+        setTimeout(function(){
+          $("ruletaTitulo").textContent = "Ruleta hot 2: ¿de qué?";
+          $("elegido").textContent = formato.txt + " de…";
+          armarRuleta(CONFIG.ruletas.hot.partes, COLORES.hot);
+          bloquear(false);
+        }, 1400);
+      } else if (actual === "hot"){
+        setTimeout(function(){ mostrarReto(gano); }, 1300);
+      } else {
+        setTimeout(function(){ mostrarPremio(gano); }, 1300);
+      }
+    });
+  });
+
+  // ===================================================================
+  //  Reto hot: tomar o elegir y enviar (sin cumplirlo no se sigue)
+  // ===================================================================
+  var archivos = [], minimo = 1, retoTexto = "";
+  function esTipo(f){
+    var img = f.type.indexOf("image") === 0, vid = f.type.indexOf("video") === 0;
+    if (formato.acepta === "image/*") return img;
+    if (formato.acepta === "video/*") return vid;
+    return img || vid;
+  }
+  function nombreCosa(n){
+    var c = formato.acepta === "image/*" ? "foto" : (formato.acepta === "video/*" ? "video" : "foto o video");
+    return n + " " + (n === 1 ? c : (c === "foto o video" ? "fotos o videos" : c + "s"));
+  }
+  function bloquearReto(si){ $("retoListo").hidden = si; $("candado").hidden = !si; }
+  function mostrarReto(parte){
+    archivos = []; minimo = formato.varios ? 2 : 1;
+    retoTexto = formato.txt + ": " + parte.charAt(0).toLowerCase() + parte.slice(1);
+    $("retoQue").textContent = retoTexto;
+    $("retoTip").textContent = formato.varios ? "Mínimo 2 😏 Puedes escoger varios a la vez." : "Tómala con calma… yo espero 😏";
+    $("miniaturas").innerHTML = ""; $("enviar").hidden = true; $("estado").textContent = "";
+    $("tomar").textContent = "📸 Tomar o elegir";
+    var inp = $("archivo"); inp.value = ""; inp.setAttribute("accept", formato.acepta);
+    if (formato.varios) inp.setAttribute("multiple", ""); else inp.removeAttribute("multiple");
+    bloquearReto(true);
+    ir("pReto");
+  }
+  function pintarArchivos(){
+    var m = $("miniaturas"); m.innerHTML = "";
+    archivos.slice(0, 8).forEach(function(f){
+      var url = URL.createObjectURL(f), e;
+      if (f.type.indexOf("video") === 0){ e = document.createElement("video"); e.src = url; e.muted = true; e.setAttribute("playsinline", ""); }
+      else { e = document.createElement("img"); e.src = url; e.alt = ""; }
+      m.appendChild(e);
+    });
+    var faltan = minimo - archivos.length, fem = formato.acepta === "image/*";
+    if (faltan > 0){
+      $("enviar").hidden = true;
+      $("estado").textContent = archivos.length ? "Llevas " + nombreCosa(archivos.length) + "… te falta " + nombreCosa(faltan) + " 😈" : "";
+    } else {
+      $("enviar").hidden = false;
+      $("estado").textContent = nombreCosa(archivos.length) + (archivos.length === 1 ? (fem ? " lista" : " listo") : (fem ? " listas" : " listos")) + " 😈 (aquí se ven borrosos, para ti nomás 🙈)";
+    }
+    if (formato.varios && archivos.length) $("tomar").textContent = "➕ Agregar más";
+  }
+  $("tomar").addEventListener("click", function(){ $("archivo").click(); });
+  $("archivo").addEventListener("change", function(){
+    var lista = Array.prototype.slice.call(this.files || []);
+    this.value = "";
+    if (!lista.length) return;
+    var buenos = lista.filter(esTipo);
+    if (!buenos.length){ $("estado").textContent = "Eso no vale 😏 el reto pide " + nombreCosa(minimo) + "."; return; }
+    archivos = formato.varios ? archivos.concat(buenos) : buenos.slice(0, 1);
+    pintarArchivos();
+  });
+  function retoCumplido(){ jugadas.hot = retoTexto; bloquearReto(false); vibrar([30, 50, 30]); }
+  $("enviar").addEventListener("click", function(){
+    if (archivos.length < minimo) return;
+    var texto = "😈 Ruleta hot, reto cumplido: " + retoTexto;
+    if (navigator.canShare && navigator.share && navigator.canShare({files: archivos})){
+      navigator.share({files: archivos, text: texto}).then(function(){
+        $("estado").textContent = "¡Enviado! 🔥 Reto cumplido.";
+        retoCumplido();
+      }).catch(function(e){
+        if (e && e.name === "AbortError"){ $("estado").textContent = "No se envió… sin enviarlo no se sigue 😏"; return; }
+        chatManual(texto);
+      });
+    } else chatManual(texto);
+  });
+  function chatManual(texto){
+    $("estado").textContent = "Se abrió mi chat: adjunta lo que tomaste con el 📎 y envíamelo 😈";
+    window.open(linkWa(texto), "_blank", "noopener");
+    retoCumplido();
+  }
+  $("retoListo").addEventListener("click", function(){ pintarMenu(); ir("pMenu"); });
+  $("rendirse").addEventListener("click", function(){ final(CONFIG.rendirse); });
+
+  // ===================================================================
+  //  Premio de "noche de pasión" o "lado tierno": se envía por WhatsApp
+  // ===================================================================
+  function mostrarPremio(gano){
+    var R = CONFIG.ruletas[actual];
+    $("premioCaja").className = "premio " + actual;
+    $("premioRotulo").textContent = (actual === "pasion" ? "NOCHE DE PASIÓN 🔥" : "LADO TIERNO 💛");
+    $("premioQue").textContent = gano;
+    $("premioTip").textContent = R.tip;
+    $("premioEnviar").href = linkWa(R.mensaje(gano));
+    $("premioEnviar").setAttribute("data-gano", gano);
+    $("premioEstado").textContent = "";
+    $("premioListo").hidden = true;
+    $("premioCandado").hidden = false;
+    ir("pPremio");
+    var p = centro($("premioCaja")); particulas(p[0], p[1], 14, [R.icono, "✨", "🎉"]);
+  }
+  $("premioEnviar").addEventListener("click", function(){
+    jugadas[actual] = this.getAttribute("data-gano");
+    $("premioEstado").textContent = "¡Listo! Ya me llegó 💌";
+    $("premioCandado").hidden = true;
+    $("premioListo").hidden = false;
+    vibrar([30, 50, 30]);
+  });
+  $("premioListo").addEventListener("click", function(){ pintarMenu(); ir("pMenu"); });
+
+  // ===================================================================
+  //  Final
+  // ===================================================================
+  function final(texto){
+    $("finalTxt").textContent = texto;
+    $("bono").hidden = texto !== CONFIG.final;   // el bono es por haber jugado las tres
+    ir("pFinal");
+    vibrar([40, 60, 40, 60, 120]);
+    particulas(window.innerWidth / 2, window.innerHeight * .6, 26, ["💛", "❤️", "✨", "😘"]);
+  }
+  $("aFinal").addEventListener("click", function(){ final(CONFIG.final); });
+})();
+</script>
+</body>
+</html>
