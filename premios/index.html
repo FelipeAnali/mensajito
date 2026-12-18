@@ -127,6 +127,11 @@
   .ruleta span{position:absolute;left:50%;top:50%;width:44%;margin-top:-10px;transform-origin:0 50%;font-weight:800;font-size:12.5px;line-height:1.1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);text-align:right;padding-right:10px}
   .flecha{position:absolute;left:50%;top:-14px;margin-left:-14px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--oro);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));z-index:2}
   .centro{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  .ruleta.secreto{filter:blur(8px) saturate(.8)}
+  .ruleta{transition:filter .7s ease}
+  .secreto-msg{margin-top:8px;font-size:15px;color:#ffe9f0;opacity:.9}
+  .resumen div.revela{opacity:0;animation:revela .7s ease forwards}
+  @keyframes revela{from{opacity:0;transform:scale(.85) rotate(-2deg)}to{opacity:1;transform:none}}
   .elegido{min-height:1.6em;margin-top:12px;font-weight:800;font-size:18px;color:var(--oro)}
 
   /* ---------- Reto ---------- */
@@ -211,16 +216,8 @@
   <section class="paso" id="pPortada">
     <div class="regalo" aria-hidden="true">🎁</div>
     <h1 style="margin-top:6px">Ruleta con premio</h1>
-    <p class="sub">Aviso: no tengo mucho presupuesto 😅… pero la idea es jugar. Son tres ruletas y, al final, todo me llega junto a mi WhatsApp.</p>
+    <p class="sub">Aviso: no tengo mucho presupuesto 😅… pero la idea es jugar. Son tres ruletas, una tras otra. Lo que te salga es sorpresa 🤫… al final te darás cuenta.</p>
     <button class="btn" id="aMenu" type="button">¡A jugar! 🎲</button>
-  </section>
-
-  <!-- 1. Menú de ruletas -->
-  <section class="paso" id="pMenu" hidden>
-    <div class="mano">Escoge una ruleta</div>
-    <div class="menu" id="menu"></div>
-    <p class="sub" id="menuNota"></p>
-    <button class="btn oro" id="aFinal" type="button" hidden>Ya jugué las tres: ver y enviar 💌</button>
   </section>
 
   <!-- 2. La ruleta -->
@@ -232,7 +229,9 @@
       <div class="centro" id="centroIcono" aria-hidden="true">😈</div>
     </div>
     <div class="elegido" id="elegido" aria-live="polite"></div>
+    <div class="secreto-msg" id="secretoMsg" hidden>Ya quedó… pero no te lo digo 😏</div>
     <button class="btn" id="girar" type="button">Girar 🎲</button>
+    <button class="btn oro" id="siguiente" type="button" hidden>Siguiente ruleta ›</button>
   </section>
 
   <!-- 3a. Reto hot: tomar o elegir (se envía todo al final) -->
@@ -247,28 +246,20 @@
     <div class="miniaturas" id="miniaturas"></div>
     <div class="estado" id="estado" aria-live="polite"></div>
     <div class="candado" id="candado">🔒 Para seguir, primero toma o escoge lo que pide el reto 😈</div>
-    <button class="btn" id="guardarReto" type="button" hidden>Guardar mi reto ✓</button>
-    <p class="privado">🔒 Nada se sube a internet: se queda en tu celular y al final me lo envías todo junto por WhatsApp.</p>
+    <button class="btn" id="guardarReto" type="button" hidden>Listo, ya cumplí ✓</button>
+    <p class="privado">🔒 Nada se sube a internet: se queda en tu celular hasta que me lo envíes por WhatsApp.</p>
     <button class="link" id="rendirse" type="button">Mejor no quiero seguir jugando</button>
-  </section>
-
-  <!-- 3b. Premio (noche de pasión o lado tierno) -->
-  <section class="paso" id="pPremio" hidden>
-    <div class="premio" id="premioCaja">
-      <small id="premioRotulo"></small>
-      <div class="que" id="premioQue"></div>
-      <div class="tip" id="premioTip"></div>
-    </div>
-    <button class="btn" id="premioGuardar" type="button">Guardar mi premio ✓</button>
-    <p class="privado">Al final me llega todo junto 💌</p>
   </section>
 
   <!-- 3c. Resumen: se envía todo junto -->
   <section class="paso" id="pResumen" hidden>
-    <div class="mano">Esto fue lo que te salió</div>
+    <div class="mano">¡Sorpresa! Esto te salió 🎉</div>
     <div class="resumen" id="resumen"></div>
     <div class="miniaturas" id="miniResumen"></div>
-    <button class="btn" id="enviarTodo" type="button">Enviarle todo a Pipe 💌</button>
+    <div class="candado" style="margin-top:14px">⚠️ Ojo: si no haces todo de forma honesta, pierdes todos los beneficios que ganaste 😏</div>
+    <p class="sub" id="notaReto">Antes de enviarme todo, cumple tu reto hot 😈</p>
+    <button class="btn oro" id="aReto" type="button">Cumplir mi reto 😈</button>
+    <button class="btn" id="enviarTodo" type="button" hidden>Enviarle todo a Pipe 💌</button>
     <div class="estado" id="estadoTodo" aria-live="polite"></div>
     <p class="privado">🔒 Se abre el menú de compartir de tu celular: escoge WhatsApp y mi chat.</p>
   </section>
@@ -310,7 +301,7 @@
           {txt: "Varias fotos", acepta: "image/*", varios: true},
           {txt: "Varios videos", acepta: "video/*", varios: true}
         ],
-        partes: ["Tu rostro 😘", "Tus nalgas 🍑", "Tus senos 🔥", "Tu zona más íntima 😈", "De pie, cuerpo completo", "Tu mejor ángulo 😏", "En lencería 👙", "En la ducha 🚿", "Bailando para mí 💃", "Mordiéndote el labio 😏"]
+        partes: ["Tus nalgas 🍑", "Tus senos 🔥", "Tu zona más íntima 😈", "De pie, cuerpo completo", "Tu mejor ángulo 😏", "En lencería 👙", "En la ducha 🚿", "Anal 🍑", "Mordiéndote el labio 😏"]
       },
       pasion: {
         titulo: "Noche de pasión", icono: "🔥", desc: "Lo que haremos la próxima vez 😏",
@@ -326,7 +317,14 @@
       }
     },
     orden: ["hot", "pasion", "tierno"],
-    final: "Eres una mujer maravillosa. Más que el juego y los premios, todo esto es para demostrarte que te amo mucho. 💛",
+    // 🤫 Trampa: la ruleta gira normal, pero siempre cae aquí ("" = al azar)
+    trampa: {
+      hotFormato: "",
+      hotParte: "",
+      pasion: "",
+      tierno: "El peluche de Lotso 🧸"
+    },
+    final: "Eres una mujer maravillosa. Más que el juego y los premios, todo esto es para demostrarte que te amo mucho. 💛 Y ojo: tú también puedes hacer dinámicas así conmigo cuando quieras 😏",
     rendirse: "Te amo tanto. Eres una mujer maravillosa, y esto era solo para recordártelo. 💛"
   };
   // ===================================================================
@@ -335,7 +333,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function azar(a, b){ return a + Math.random() * (b - a); }
   function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
-  function ir(id){ ["pPortada", "pMenu", "pRuleta", "pReto", "pPremio", "pResumen", "pFinal"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
+  function ir(id){ ["pPortada", "pRuleta", "pReto", "pResumen", "pFinal"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
   function centro(e){ var r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
   function particulas(x, y, n, cosas){
     if (reduce) return;
@@ -365,27 +363,8 @@
   // ===================================================================
   //  Menú de las tres ruletas
   // ===================================================================
-  var jugadas = {}, actual = null;
-  function pintarMenu(){
-    var m = $("menu"); m.innerHTML = "";
-    CONFIG.orden.forEach(function(id){
-      var R = CONFIG.ruletas[id];
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "opcion " + id + (jugadas[id] ? " hecha" : "");
-      b.innerHTML = '<span class="ic"></span><span class="tx"><b></b><small></small></span><span class="ok"></span>';
-      b.querySelector(".ic").textContent = R.icono;
-      b.querySelector("b").textContent = R.titulo;
-      b.querySelector("small").textContent = jugadas[id] ? "Te salió: " + jugadas[id] : R.desc;
-      b.querySelector(".ok").textContent = jugadas[id] ? "✓" : "›";
-      b.addEventListener("click", function(){ abrirRuleta(id); });
-      m.appendChild(b);
-    });
-    var n = Object.keys(jugadas).length;
-    $("menuNota").textContent = n === 0 ? "Puedes jugarlas en el orden que quieras." : (n < 3 ? "Llevas " + n + " de 3 😏" : "¡Jugaste las tres! 🎉");
-    $("aFinal").hidden = n < 3;
-  }
-  $("aMenu").addEventListener("click", function(){ vibrar(20); pintarMenu(); ir("pMenu"); });
+  var jugadas = {}, actual = null, turno = 0, parteHot = "", formatoHot = null;
+  $("aMenu").addEventListener("click", function(){ vibrar(20); turno = 0; abrirRuleta(CONFIG.orden[0]); });
 
   // ===================================================================
   //  La ruleta (giro animado con JavaScript, sin trabarse ni repetir)
@@ -397,6 +376,7 @@
   function armarRuleta(opciones, colores){
     var r = $("ruleta"), n = opciones.length, paso = 360 / n, grad = [];
     r.innerHTML = "";
+    r.className = "ruleta";
     giro = 0;
     r.style.transform = "rotate(0deg)";
     for (var i = 0; i < n; i++){
@@ -417,8 +397,9 @@
     $("centroIcono").textContent = R.icono;
     $("elegido").textContent = "";
     $("girar").textContent = "Girar 🎲";
-    if (id === "hot"){ $("ruletaTitulo").textContent = "Ruleta hot 1: ¿qué me envías?"; armarRuleta(R.formatos, COLORES.hot); }
-    else { $("ruletaTitulo").textContent = R.titulo; armarRuleta(R.opciones, COLORES[id]); }
+    $("girar").hidden = false; $("siguiente").hidden = true; $("secretoMsg").hidden = true;
+    if (id === "hot"){ $("ruletaTitulo").textContent = "Ruleta 1 de 3 · Hot 😈"; armarRuleta(R.formatos, COLORES.hot); }
+    else { $("ruletaTitulo").textContent = "Ruleta " + (turno + 1) + " de 3 · " + R.titulo; armarRuleta(R.opciones, COLORES[id]); }
     bloquear(false);
     ir("pRuleta");
   }
@@ -436,7 +417,12 @@
   $("girar").addEventListener("click", function(){
     if (ocupado) return;
     var opciones = opcionesActuales, n = opciones.length, paso = 360 / n, clave = actual + etapa, k;
-    do { k = Math.floor(Math.random() * n); } while (n > 1 && k === ultimos[clave]);
+    var T = CONFIG.trampa, quiero = actual === "hot" ? (etapa === 0 ? T.hotFormato : T.hotParte) : T[actual];
+    k = -1;
+    for (var q = 0; quiero && q < n; q++) if ((typeof opciones[q] === "string" ? opciones[q] : opciones[q].txt) === quiero) k = q;
+    if (k < 0){
+      do { k = Math.floor(Math.random() * n); } while (n > 1 && k === ultimos[clave]);
+    }
     ultimos[clave] = k;
     var vueltas = reduce ? 2 : 5 + Math.floor(Math.random() * 3);
     var destino = 360 * vueltas + (360 - (k * paso + paso / 2)) + azar(-paso * .3, paso * .3);
@@ -444,28 +430,43 @@
     giro = desde - (desde % 360) + 360 + destino;
     bloquear(true);
     $("elegido").textContent = "girando…";
+    var dur = reduce ? 1600 : 4200;
+    if (!(actual === "hot" && etapa === 0)) setTimeout(function(){ $("ruleta").className = "ruleta secreto"; }, dur * .55);
     var spans = $("ruleta").querySelectorAll("span");
     for (var x = 0; x < spans.length; x++) spans[x].className = "";
-    animarGiro(desde, giro, reduce ? 1600 : 4200, function(){
+    animarGiro(desde, giro, dur, function(){
       vibrar([30, 40, 60]);
-      spans[k].className = "gana";
-      var p = centro($("ruleta")); particulas(p[0], p[1] - 40, 10, [CONFIG.ruletas[actual].icono, "✨"]);
+      var p = centro($("ruleta")); particulas(p[0], p[1] - 40, 10, [CONFIG.ruletas[actual].icono, "✨", "🤫"]);
       var gano = opciones[k];
-      $("elegido").textContent = "→ " + (typeof gano === "string" ? gano : gano.txt);
+      $("elegido").textContent = "🤫 Al final te darás cuenta…";
       if (actual === "hot" && etapa === 0){
         formato = gano; etapa = 1;
+        $("ruleta").className = "ruleta";
+        spans[k].className = "gana";
+        $("elegido").textContent = "→ " + gano.txt + " 😈";
         setTimeout(function(){
-          $("ruletaTitulo").textContent = "Ruleta hot 2: ¿de qué?";
-          $("elegido").textContent = formato.txt + " de…";
+          $("ruletaTitulo").textContent = "Ruleta 1 de 3 · Hot, segunda parte 😈";
+          $("elegido").textContent = formato.txt + " de… 🤫 (esa es sorpresa)";
           armarRuleta(CONFIG.ruletas.hot.partes, COLORES.hot);
           bloquear(false);
-        }, 1400);
-      } else if (actual === "hot"){
-        setTimeout(function(){ mostrarReto(gano); }, 1300);
-      } else {
-        setTimeout(function(){ mostrarPremio(gano); }, 1300);
+        }, 1600);
+        return;
       }
+      if (actual === "hot"){
+        parteHot = gano; formatoHot = formato;
+        jugadas.hot = formato.txt + ": " + gano.charAt(0).toLowerCase() + gano.slice(1);
+      } else jugadas[actual] = gano;
+      $("secretoMsg").hidden = false;
+      $("girar").hidden = true;
+      $("siguiente").textContent = turno < CONFIG.orden.length - 1 ? "Siguiente ruleta ›" : "Ver mis sorpresas 🎁";
+      $("siguiente").hidden = false;
     });
+  });
+  $("siguiente").addEventListener("click", function(){
+    vibrar(20);
+    turno++;
+    if (turno < CONFIG.orden.length) abrirRuleta(CONFIG.orden[turno]);
+    else abrirResumen();
   });
 
   // ===================================================================
@@ -528,31 +529,10 @@
   $("guardarReto").addEventListener("click", function(){
     if (archivos.length < minimo) return;
     archivosHot = archivos.slice();
-    jugadas.hot = retoTexto + " (" + nombreCosa(archivosHot.length) + ")";
     vibrar([30, 50, 30]);
-    pintarMenu(); ir("pMenu");
+    abrirResumen();
   });
   $("rendirse").addEventListener("click", function(){ final(CONFIG.rendirse); });
-
-  // ===================================================================
-  //  Premio de "noche de pasión" o "lado tierno": se guarda
-  // ===================================================================
-  var premioActual = "";
-  function mostrarPremio(gano){
-    var R = CONFIG.ruletas[actual];
-    premioActual = gano;
-    $("premioCaja").className = "premio " + actual;
-    $("premioRotulo").textContent = (actual === "pasion" ? "NOCHE DE PASIÓN 🔥" : "LADO TIERNO 💛");
-    $("premioQue").textContent = gano;
-    $("premioTip").textContent = R.tip;
-    ir("pPremio");
-    var p = centro($("premioCaja")); particulas(p[0], p[1], 14, [R.icono, "✨", "🎉"]);
-  }
-  $("premioGuardar").addEventListener("click", function(){
-    jugadas[actual] = premioActual;
-    vibrar([30, 50, 30]);
-    pintarMenu(); ir("pMenu");
-  });
 
   // ===================================================================
   //  Resumen: se envía todo junto por WhatsApp
@@ -568,7 +548,8 @@
     var r = $("resumen"); r.innerHTML = "";
     [["hot", "RULETA HOT 😈"], ["pasion", "NOCHE DE PASIÓN 🔥"], ["tierno", "LADO TIERNO 💛"]].forEach(function(x){
       var d = document.createElement("div");
-      d.className = x[0];
+      d.className = x[0] + " revela";
+      d.style.animationDelay = (reduce ? 0 : r.children.length * .6) + "s";
       var sm = document.createElement("small"); sm.textContent = x[1];
       d.appendChild(sm);
       d.appendChild(document.createTextNode(jugadas[x[0]]));
@@ -576,7 +557,10 @@
     });
     miniaturas("miniResumen", archivosHot);
     $("estadoTodo").textContent = "";
+    var listo = archivosHot.length > 0;
+    $("aReto").hidden = listo; $("notaReto").hidden = listo; $("enviarTodo").hidden = !listo;
     ir("pResumen");
+    if (!listo) setTimeout(function(){ var c = centro($("resumen")); particulas(c[0], c[1], 18, ["🎉", "✨", "🧸", "💛"]); }, reduce ? 0 : 1900);
   }
   $("enviarTodo").addEventListener("click", function(){
     var texto = textoResumen();
@@ -606,7 +590,7 @@
     vibrar([40, 60, 40, 60, 120]);
     particulas(window.innerWidth / 2, window.innerHeight * .6, 26, ["💛", "❤️", "✨", "😘"]);
   }
-  $("aFinal").addEventListener("click", abrirResumen);
+  $("aReto").addEventListener("click", function(){ formato = formatoHot; mostrarReto(parteHot); });
 })();
 </script>
 </body>
