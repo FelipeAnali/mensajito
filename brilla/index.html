@@ -146,6 +146,7 @@
   .miniaturas img,.miniaturas video{width:76px;height:96px;object-fit:cover;border-radius:10px;border:3px solid #fff;box-shadow:0 8px 16px -8px rgba(0,0,0,.7);filter:blur(6px)}
   .privado{margin-top:10px;font-size:12.5px;color:var(--suave);max-width:34ch}
   .estado{min-height:1.4em;margin-top:8px;font-weight:800;color:var(--oro);font-size:14.5px;max-width:32ch}
+  .candado{margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:800;font-size:14px;color:var(--suave)}
   .link{margin-top:12px;border:0;background:none;color:var(--suave);text-decoration:underline;font-size:14px;font-weight:700;cursor:pointer}
 
   /* ---------- Final ---------- */
@@ -199,7 +200,7 @@
   <section class="paso" id="p3" hidden>
     <div class="diablito" aria-hidden="true">😈</div>
     <h1 style="margin-top:8px">¿Jugamos en modo diablito?</h1>
-    <p class="sub">Una ruleta decide qué me envías por WhatsApp… Tú tienes el control: puedes girar otra vez o saltarte lo que quieras.</p>
+    <p class="sub">Dos ruletas deciden qué me envías por WhatsApp… y lo que salga, se cumple 😈 Para pasar a la siguiente ronda, primero me lo tienes que enviar.</p>
     <div class="fila">
       <button class="btn" id="siJugar" type="button">Sí, juguemos 😈</button>
       <button class="btn claro" id="noJugar" type="button">Hoy no 🙈</button>
@@ -231,11 +232,12 @@
     <button class="btn" id="enviar" type="button" hidden>Enviármelo por WhatsApp 💌</button>
     <div class="estado" id="estado" aria-live="polite"></div>
     <p class="privado">🔒 Nada se sube a internet: lo que tomes se queda en tu celular y va directo a mi WhatsApp.</p>
-    <div class="fila">
-      <button class="btn claro" id="otraVez" type="button">🎲 Girar otra vez</button>
-      <button class="btn claro" id="saltar" type="button">Me lo salto 🙈</button>
+    <div class="candado" id="candado">🔒 Para seguir, primero cumple el reto 😈</div>
+    <div class="fila" id="despues" hidden>
+      <button class="btn claro" id="otraVez" type="button">🎲 Otra ronda</button>
+      <button class="btn oro" id="terminar" type="button">Ya terminé 💛</button>
     </div>
-    <button class="link" id="terminar" type="button">Ya terminé 💛</button>
+    <button class="link" id="rendirse" type="button">Mejor no quiero seguir jugando</button>
   </section>
 
   <!-- 6. Final -->
@@ -450,45 +452,78 @@
     });
   });
 
-  // 5. El reto: tomar o elegir y enviar
-  var archivos = [];
+  // 5. El reto: tomar o elegir y enviar (sin cumplirlo no se puede seguir)
+  var archivos = [], minimo = 1;
+  function esTipo(f){
+    var img = f.type.indexOf("image") === 0, vid = f.type.indexOf("video") === 0;
+    if (formato.acepta === "image/*") return img;
+    if (formato.acepta === "video/*") return vid;
+    return img || vid;
+  }
+  function nombreCosa(n){
+    var c = formato.acepta === "image/*" ? "foto" : (formato.acepta === "video/*" ? "video" : "foto o video");
+    return n + " " + (n === 1 ? c : (c === "foto o video" ? "fotos o videos" : c + "s"));
+  }
+  function bloquearSeguir(si){
+    $("despues").hidden = si;
+    $("candado").hidden = !si;
+  }
   function mostrarReto(){
     archivos = [];
+    minimo = formato.varios ? 2 : 1;
     $("miniaturas").innerHTML = "";
     $("enviar").hidden = true;
     $("estado").textContent = "";
+    $("tomar").textContent = "📸 Tomar o elegir";
     $("retoQue").textContent = formato.txt + ": " + parte.charAt(0).toLowerCase() + parte.slice(1);
-    $("retoTip").textContent = formato.varios ? "Puedes escoger varios a la vez 😏" : "Tómala con calma… yo espero 😏";
+    $("retoTip").textContent = formato.varios ? "Mínimo 2 😏 Puedes escoger varios a la vez." : "Tómala con calma… yo espero 😏";
     var inp = $("archivo");
     inp.value = "";
     inp.setAttribute("accept", formato.acepta);
     if (formato.varios) inp.setAttribute("multiple", ""); else inp.removeAttribute("multiple");
+    bloquearSeguir(true);
     ir("p5");
   }
-  $("tomar").addEventListener("click", function(){ $("archivo").click(); });
-  $("archivo").addEventListener("change", function(){
-    var lista = Array.prototype.slice.call(this.files || []);
-    if (!lista.length) return;
-    archivos = lista;
+  function pintarArchivos(){
     var m = $("miniaturas"); m.innerHTML = "";
-    lista.slice(0, 6).forEach(function(f){
+    archivos.slice(0, 8).forEach(function(f){
       var url = URL.createObjectURL(f), e;
       if (f.type.indexOf("video") === 0){ e = document.createElement("video"); e.src = url; e.muted = true; e.setAttribute("playsinline", ""); }
       else { e = document.createElement("img"); e.src = url; e.alt = ""; }
       m.appendChild(e);
     });
-    $("enviar").hidden = false;
-    $("estado").textContent = lista.length + (lista.length === 1 ? " listo 😈" : " listos 😈") + " (aquí se ven borrosos, para ti nomás 🙈)";
+    var faltan = minimo - archivos.length;
+    if (faltan > 0){
+      $("enviar").hidden = true;
+      $("estado").textContent = archivos.length ? "Llevas " + nombreCosa(archivos.length) + "… te falta " + nombreCosa(faltan) + " 😈" : "";
+    } else {
+      $("enviar").hidden = false;
+      var fem = formato.acepta === "image/*";
+      $("estado").textContent = nombreCosa(archivos.length) + (archivos.length === 1 ? (fem ? " lista" : " listo") : (fem ? " listas" : " listos")) + " 😈 (aquí se ven borrosos, para ti nomás 🙈)";
+    }
+    if (formato.varios && archivos.length) $("tomar").textContent = "➕ Agregar más";
+  }
+  $("tomar").addEventListener("click", function(){ $("archivo").click(); });
+  $("archivo").addEventListener("change", function(){
+    var lista = Array.prototype.slice.call(this.files || []);
+    this.value = "";
+    if (!lista.length) return;
+    var buenos = lista.filter(esTipo);
+    if (!buenos.length){ $("estado").textContent = "Eso no vale 😏 el reto pide " + nombreCosa(minimo) + "."; return; }
+    archivos = formato.varios ? archivos.concat(buenos) : buenos.slice(0, 1);
+    pintarArchivos();
   });
   $("enviar").addEventListener("click", function(){
+    if (archivos.length < minimo) return;
     var texto = "😈 Reto cumplido: " + $("retoQue").textContent;
     var datos = {files: archivos, text: texto};
     if (navigator.canShare && navigator.share && navigator.canShare({files: archivos})){
       navigator.share(datos).then(function(){
-        $("estado").textContent = "¡Enviado! 🔥 Escoge mi chat en WhatsApp si no lo hiciste.";
+        $("estado").textContent = "¡Enviado! 🔥 Reto cumplido.";
         vibrar([30, 50, 30]);
+        bloquearSeguir(false);
       }).catch(function(e){
-        if (e && e.name === "AbortError") { $("estado").textContent = "Cuando quieras, aquí está 😏"; return; }
+        if (e && e.name === "AbortError") { $("estado").textContent = "No se envió… sin enviarlo no hay siguiente ronda 😏"; return; }
         abrirChat(texto);
       });
     } else {
@@ -499,9 +534,11 @@
     // Sin "compartir" (computador o navegador viejo): se abre el chat y se adjunta a mano
     $("estado").textContent = "Se abrió mi chat: adjunta lo que tomaste con el 📎 y envíamelo 😈";
     window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+    bloquearSeguir(false);
   }
   $("otraVez").addEventListener("click", empezarRuletas);
-  $("saltar").addEventListener("click", empezarRuletas);
+  // Siempre puede dejar de jugar: termina con amor, sin presión
+  $("rendirse").addEventListener("click", function(){ final(CONFIG.noJuega); });
   $("terminar").addEventListener("click", function(){ final(jugo ? CONFIG.siJuega : CONFIG.noJuega); });
 })();
 </script>
