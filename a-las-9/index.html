@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A las 9 👀</title>
+<meta name="description" content="Agéndate: a las 9 te llega algo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="👀 Agéndate: a las 9 te llega algo">
+<meta property="og:description" content="No digo más 🤐">
+<meta property="og:url" content="https://felipeanali.github.io/mensajito/a-las-9/">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/a-las-9/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151225">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@400;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--fondo:#151225;--texto:#f4f0ff;--suave:rgba(244,240,255,.66);--oro:#ffd36e;--rosa:#ff8fb1}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:#151225}
+  body{margin:0;min-height:100vh;min-height:100dvh;background:var(--fondo);
+    background-image:radial-gradient(ellipse at 50% 0%, rgba(255,143,177,.16), transparent 60%);background-repeat:no-repeat;
+    color:var(--texto);font-family:"Nunito",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;
+    padding:max(24px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));text-align:center}
+  button{font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+  main{width:100%;max-width:400px}
+  .ojos{font-size:56px;animation:mira 3s ease-in-out infinite}
+  @keyframes mira{0%,40%,100%{transform:translateX(0)}50%,65%{transform:translateX(-10px)}75%,90%{transform:translateX(10px)}}
+  h1{font-family:"Fraunces",serif;font-size:32px;line-height:1.15;margin:8px 0 6px}
+  .sub{color:var(--suave);margin:0 0 22px;font-size:16px}
+  .sobre{position:relative;width:240px;height:160px;margin:0 auto;border:0;padding:0;background:none}
+  .sobre .cuerpo{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:12px;background:linear-gradient(180deg,#fff7ea,#f3e3cc);
+    box-shadow:0 22px 40px -18px #000}
+  .sobre .tapa{position:absolute;left:0;top:0;width:100%;height:100%;
+    border-radius:12px 12px 0 0;background:linear-gradient(180deg,#ecd3b2,#e3c49d);
+    -webkit-clip-path:polygon(0 0,100% 0,50% 60%);clip-path:polygon(0 0,100% 0,50% 60%)}
+  .sobre .sello{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ff7a8a,#c01f3c);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:"Space Mono",monospace;font-weight:700;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+  .sobre .rotulo{position:absolute;left:0;bottom:12px;width:100%;font-family:"Caveat",cursive;font-size:20px;color:#7a4a2a}
+  .sobre.tiembla{animation:tiembla .45s}
+  @keyframes tiembla{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+  .pista{min-height:1.5em;margin:14px 0 0;color:var(--oro);font-weight:800}
+  .reloj{display:flex;justify-content:center;gap:10px;margin:22px 0 6px}
+  .reloj div{min-width:72px;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+  .reloj b{display:block;font-family:"Space Mono",monospace;font-size:30px}
+  .reloj small{font-size:11px;letter-spacing:.14em;color:var(--suave)}
+  .falta{color:var(--suave);font-size:14px;margin:0 0 22px}
+  .btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 20px;font-weight:800;font-size:17px;margin-top:12px;
+    color:#2a1530;background:linear-gradient(180deg,#ffe29a,var(--oro));box-shadow:0 10px 24px -10px rgba(255,211,110,.6)}
+  .btn.b2{background:rgba(255,255,255,.1);color:var(--texto);box-shadow:none;border:1px solid rgba(255,255,255,.18)}
+  .btn:active{transform:scale(.97)}
+  .nota{margin-top:14px;color:var(--suave);font-size:13px;min-height:1.3em}
+  .ya{font-family:"Fraunces",serif;font-size:24px;color:var(--rosa);margin:20px 0}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important;animation-iteration-count:1 !important} }
+</style>
+</head>
+<body>
+<main>
+  <div class="ojos" aria-hidden="true">👀</div>
+  <h1 id="titulo">Agéndate: a las 9 te llega algo</h1>
+  <p class="sub" id="sub">No digo más. Solo… ten el celular cerca 🤐</p>
+
+  <button class="sobre" id="sobre" type="button" aria-label="Sobre sellado">
+    <span class="cuerpo"></span><span class="tapa"></span>
+    <span class="sello" id="sello">9:00</span>
+    <span class="rotulo">No abrir antes de las 9</span>
+  </button>
+  <div class="pista" id="pista" aria-live="polite"></div>
+
+  <div id="cuenta">
+    <div class="reloj" aria-live="off">
+      <div><b id="hh">--</b><small>HORAS</small></div>
+      <div><b id="mm">--</b><small>MIN</small></div>
+      <div><b id="ss">--</b><small>SEG</small></div>
+    </div>
+    <p class="falta">para las <span id="horaTxt"></span></p>
+  </div>
+  <div class="ya" id="ya" hidden>Ya es hora… revisa tu WhatsApp 💌</div>
+
+  <button class="btn" id="agendar" type="button">📅 Agendarlo en mi calendario</button>
+  <button class="btn b2" id="confirmar" type="button">👀 Avisarle que ya me agendé</button>
+  <div class="nota" id="nota" aria-live="polite"></div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===================================================================
+  //  EDITA AQUÍ
+  // ===================================================================
+  var CONFIG = {
+    whatsapp: "573160438600",
+    hora: 21,      // 21 = 9:00 p. m.  (9 = 9:00 a. m.)
+    minuto: 0,
+    mensaje: "Listo, ya me agendé para las 9 👀 Más te vale que valga la pena 😏",
+    evento: "👀 A las 9 me llega algo de Pipe",
+    pistas: ["Todavía no 😏", "Paciencia… 🤭", "Que no, jajaja 🙈", "Ni lo intentes 🤐", "A las 9 te digo 👀"]
+  };
+  // ===================================================================
+
+  var $ = function(id){ return document.getElementById(id); };
+  function dos(n){ return (n < 10 ? "0" : "") + n; }
+  function meta(){
+    var d = new Date();
+    d.setHours(CONFIG.hora, CONFIG.minuto, 0, 0);
+    return d;
+  }
+  var h12 = CONFIG.hora % 12 === 0 ? 12 : CONFIG.hora % 12;
+  var horaBonita = h12 + ":" + dos(CONFIG.minuto) + (CONFIG.hora < 12 ? " a. m." : " p. m.");
+  $("horaTxt").textContent = horaBonita;
+  $("sello").textContent = h12 + ":" + dos(CONFIG.minuto);
+
+  function tic(){
+    var falta = meta().getTime() - Date.now();
+    if (falta <= 0){
+      $("cuenta").hidden = true; $("ya").hidden = false;
+      $("sub").textContent = "Ya llegó la hora 😏";
+      return;
+    }
+    var s = Math.floor(falta / 1000);
+    $("hh").textContent = dos(Math.floor(s / 3600));
+    $("mm").textContent = dos(Math.floor(s % 3600 / 60));
+    $("ss").textContent = dos(s % 60);
+    setTimeout(tic, 1000 - (Date.now() % 1000) + 5);
+  }
+  tic();
+
+  // El sobre no se deja abrir
+  var n = 0;
+  $("sobre").addEventListener("click", function(){
+    var s = this;
+    s.className = "sobre"; void s.offsetWidth; s.className = "sobre tiembla";
+    try { if (navigator.vibrate) navigator.vibrate(30); } catch(e){}
+    if (meta().getTime() <= Date.now()){ $("pista").textContent = "Ya es hora: revisa tu WhatsApp 💌"; return; }
+    $("pista").textContent = CONFIG.pistas[n % CONFIG.pistas.length];
+    n++;
+  });
+
+  // Agendar: archivo de calendario con recordatorio
+  function fechaIcs(d){
+    return d.getUTCFullYear() + dos(d.getUTCMonth() + 1) + dos(d.getUTCDate()) + "T" + dos(d.getUTCHours()) + dos(d.getUTCMinutes()) + "00Z";
+  }
+  $("agendar").addEventListener("click", function(){
+    var ini = meta(), fin = new Date(ini.getTime() + 15 * 60000);
+    var ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//mensajito//a-las-9//ES", "BEGIN:VEVENT",
+      "UID:a-las-9-" + ini.getTime() + "@mensajito",
+      "DTSTAMP:" + fechaIcs(new Date()), "DTSTART:" + fechaIcs(ini), "DTEND:" + fechaIcs(fin),
+      "SUMMARY:" + CONFIG.evento, "DESCRIPTION:Ten el celular cerca 🤐",
+      "BEGIN:VALARM", "TRIGGER:-PT5M", "ACTION:DISPLAY", "DESCRIPTION:" + CONFIG.evento, "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    var blob = new Blob([ics], {type: "text/calendar;charset=utf-8"});
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = "a-las-9.ics";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    $("nota").textContent = "Ábrelo y toca «Agregar» 📅 (te avisa 5 minutos antes)";
+  });
+
+  $("confirmar").addEventListener("click", function(){
+    window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensaje), "_blank", "noopener");
+    $("nota").textContent = "Agendada ✅ Nos vemos a las " + horaBonita + " 👀";
+  });
+})();
+</script>
+</body>
+</html>
