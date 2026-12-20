@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>¿Cine? 🍿</title>
+<meta name="description" content="Nuestra primera cita en cine 🎬">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🍿 ¿Cine?">
+<meta property="og:description" content="Tengo algo para ti antes de la función 🎬">
+<meta property="og:url" content="https://felipeanali.github.io/mensajito/cine-carta/">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/cine-carta/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0607">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Nunito:wght@400;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#0b0607;
+    --terciopelo:#8f1424;
+    --terciopelo2:#5a0b16;
+    --oro:#f3c46b;
+    --texto:#f7eee6;
+    --suave:rgba(247,238,230,.7);
+    --papel:#fbf5ea;
+    --tinta:#2d2427;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  html{background:#0b0607}
+  body{
+    background:var(--noche);
+    background-image:radial-gradient(ellipse at 50% -10%, rgba(243,196,107,.16), transparent 60%);background-repeat:no-repeat;background-size:100% 900px;
+    color:var(--texto);font-family:"Nunito",system-ui,sans-serif;
+    min-height:100vh;min-height:100dvh;overflow-x:hidden;
+  }
+  button{font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+  .grano{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50;opacity:.07;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation:grano .4s steps(3) infinite}
+  @keyframes grano{33%{transform:translate(-6px,4px)}66%{transform:translate(5px,-3px)}}
+
+  .paso{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));text-align:center;position:relative}
+  .paso[hidden]{display:none}
+  .entra{animation:entra .7s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* 1. Meme */
+  .crispeta{font-size:84px;animation:brinca 1.1s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
+  @keyframes brinca{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+  .meme{font-family:"Fraunces",serif;font-weight:700;font-size:clamp(64px,22vw,120px);line-height:.95;margin:10px 0 0;letter-spacing:-.02em;
+    text-shadow:0 0 30px rgba(243,196,107,.35)}
+  .meme2{font-family:"Caveat",cursive;font-size:44px;color:var(--oro);margin-top:4px;opacity:0;animation:entra .6s .9s both}
+  .botones{display:flex;gap:14px;margin-top:34px;align-items:center;justify-content:center;position:relative;min-height:60px;width:100%;max-width:340px}
+  .btn{border:0;border-radius:999px;padding:15px 30px;font-weight:800;font-size:18px;color:#2a1608;
+    background:linear-gradient(180deg,#ffd98a,var(--oro));box-shadow:0 10px 24px -8px rgba(243,196,107,.6);transition:transform .15s}
+  .btn:active{transform:scale(.96)}
+  .btn.no{background:rgba(255,255,255,.1);color:var(--texto);box-shadow:none;border:1px solid rgba(255,255,255,.2);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .pista{margin-top:16px;color:var(--suave);font-size:14px;min-height:1.4em}
+
+  /* 2. Cuenta regresiva de película */
+  .leader{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;position:relative;
+    background:radial-gradient(circle,#d8d0c4 0 56%,#b9afa3 57% 100%);box-shadow:0 0 0 6px #1a1213, 0 0 60px rgba(255,240,210,.25);overflow:hidden}
+  .leader::before,.leader::after{content:"";position:absolute;background:#2b2224;opacity:.55}
+  .leader::before{left:50%;top:0;width:2px;height:100%;margin-left:-1px}
+  .leader::after{top:50%;left:0;height:2px;width:100%;margin-top:-1px}
+  .barrido{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;
+    background:conic-gradient(rgba(40,30,32,.45) var(--a,0deg), transparent 0)}
+  .num{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    font-family:"Space Mono",monospace;font-weight:700;font-size:min(36vw,140px);color:#241b1d}
+  .parpadeo{animation:parpadeo .12s steps(2) infinite}
+  @keyframes parpadeo{50%{opacity:.86}}
+
+  /* 3. Telón + boleta */
+  .sala{width:100%;max-width:440px;position:relative}
+  .pantalla{position:relative;border-radius:14px;overflow:hidden;padding:34px 18px 30px;min-height:330px;
+    background:radial-gradient(ellipse at 50% 30%, #2a1e1f, #120b0c 75%);box-shadow:0 0 0 3px #2a1a1c, 0 30px 60px -30px #000}
+  .telon{position:absolute;top:0;width:52%;height:100%;z-index:3;
+    background:repeating-linear-gradient(90deg,var(--terciopelo2) 0 10px,var(--terciopelo) 18px,var(--terciopelo2) 30px);
+    box-shadow:inset 0 -30px 40px rgba(0,0,0,.45);transition:transform 1.8s cubic-bezier(.6,.05,.25,1)}
+  .telon.izq{left:0;transform-origin:left}
+  .telon.der{right:0;transform-origin:right}
+  .abierto .telon.izq{transform:translateX(-92%) scaleX(.5)}
+  .abierto .telon.der{transform:translateX(92%) scaleX(.5)}
+  .cenefa{position:absolute;top:0;left:0;width:100%;height:26px;z-index:4;
+    background:repeating-radial-gradient(circle at 20px -6px,var(--terciopelo) 0 22px,transparent 23px) 0 0/40px 26px, linear-gradient(var(--terciopelo2),var(--terciopelo2)) 0 0/100% 8px no-repeat}
+  .boleta{position:relative;margin:0 auto;max-width:330px;background:linear-gradient(135deg,#fff3d6,#f3d49a);color:#3a2310;
+    border-radius:12px;padding:18px 20px 16px;text-align:left;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);transform:rotate(-2deg)}
+  .boleta::before,.boleta::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#160e0f}
+  .boleta::before{left:-11px}
+  .boleta::after{right:-11px}
+  .boleta .cab{display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;opacity:.75}
+  .boleta h2{font-family:"Fraunces",serif;font-size:26px;line-height:1.1;margin:8px 0 10px}
+  .boleta .filas{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;border-top:2px dashed rgba(58,35,16,.35);padding-top:10px}
+  .boleta .filas small{display:block;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.12em;opacity:.65}
+  .boleta .filas b{font-size:15px}
+  .sala .btn{margin-top:26px}
+  .butacas{display:flex;justify-content:center;gap:6px;margin-top:16px;opacity:.85}
+  .butacas i{width:30px;height:22px;border-radius:9px 9px 4px 4px;background:#3a1218;box-shadow:inset 0 3px 0 #561a23}
+  .butacas i.dos{background:var(--terciopelo);box-shadow:inset 0 3px 0 #c0303f, 0 0 14px rgba(243,196,107,.4)}
+
+  /* 4. Carta */
+  .carta-caja{width:100%;max-width:460px;padding:10px 0 30px}
+  .titulo-carta{font-family:"Caveat",cursive;font-size:40px;color:var(--oro);margin:0 0 14px}
+  .carta{background:var(--papel);color:var(--tinta);border-radius:6px;padding:28px 22px 24px;text-align:left;
+    font-family:"Fraunces",serif;font-size:17.5px;line-height:1.62;box-shadow:0 30px 60px -30px #000, 0 0 0 1px rgba(0,0,0,.05)}
+  .carta p{margin:0 0 16px;opacity:0;transform:translateY(10px);transition:opacity .9s ease, transform .9s ease}
+  .carta p.ve{opacity:1;transform:none}
+  .cita{margin:6px -6px 18px;padding:20px 18px 16px;border-radius:10px;background:#1a1214;color:#f5ead9;position:relative;
+    font-style:italic;font-size:17px;line-height:1.6;opacity:0;transform:scale(.97);transition:opacity 1s ease, transform 1s ease}
+  .cita.ve{opacity:1;transform:none}
+  .cita::before{content:"“";position:absolute;top:-18px;left:12px;font-size:70px;color:var(--oro);font-style:normal;line-height:1}
+  .cita .fuente{display:block;margin-top:10px;font-style:normal;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--oro)}
+  .otra{display:inline-block;opacity:0;transform:scale(.6);transition:opacity .4s ease, transform .4s cubic-bezier(.3,1.6,.5,1)}
+  .otra.ve{opacity:1;transform:none}
+  .firma{font-family:"Caveat",cursive;font-size:30px;text-align:right;margin-top:6px;color:var(--terciopelo)}
+  .fin{margin-top:26px;font-family:"Fraunces",serif;font-size:20px;opacity:0;transition:opacity 1.2s ease}
+  .fin.ve{opacity:1}
+  .fin small{display:block;margin-top:6px;font-family:"Nunito",sans-serif;font-size:14px;color:var(--suave)}
+  .link{background:none;border:0;color:var(--suave);text-decoration:underline;margin-top:18px;font-size:14px}
+  .sonido{position:fixed;z-index:60;top:max(14px,env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.2);background:rgba(20,12,13,.7);color:#fff;font-size:18px}
+  .particula{position:fixed;z-index:40;pointer-events:none;font-size:24px;animation:sube 1.8s ease-out forwards}
+  @keyframes sube{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x,0),-140px) scale(1.2)}}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important} }
+</style>
+</head>
+<body>
+<div class="grano" aria-hidden="true"></div>
+<audio id="musica" preload="auto" loop playsinline></audio>
+<button class="sonido" id="sonido" type="button" aria-label="Silenciar la música" hidden>🔊</button>
+
+<!-- 1. El meme -->
+<section class="paso" id="pMeme">
+  <div class="crispeta" aria-hidden="true">🍿</div>
+  <h1 class="meme">¿Cine?</h1>
+  <div class="meme2">…¿dale?</div>
+  <div class="botones" id="botones">
+    <button class="btn" id="dale" type="button">Dale 🍿</button>
+    <button class="btn no" id="no" type="button">No</button>
+  </div>
+  <div class="pista" id="pista"></div>
+</section>
+
+<!-- 2. Cuenta regresiva -->
+<section class="paso" id="pCuenta" hidden>
+  <div class="leader parpadeo" aria-hidden="true">
+    <div class="barrido" id="barrido"></div>
+    <div class="num" id="num">3</div>
+  </div>
+</section>
+
+<!-- 3. Telón y boleta -->
+<section class="paso" id="pSala" hidden>
+  <div class="sala">
+    <div class="pantalla" id="pantalla">
+      <div class="cenefa"></div>
+      <div class="telon izq"></div>
+      <div class="telon der"></div>
+      <div class="boleta">
+        <div class="cab"><span>ADMITE 2</span><span>FUNCIÓN DE HOY</span></div>
+        <h2>Nuestra primera cita en cine</h2>
+        <div class="filas">
+          <div><small>SALA</small><b>Tú y yo</b></div>
+          <div><small>ASIENTO</small><b>A tu lado</b></div>
+          <div><small>PELÍCULA</small><b>La que me gusta a mí 🙈</b></div>
+          <div><small>CRISPETAS</small><b>Compartidas</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="butacas" aria-hidden="true"><i></i><i></i><i class="dos"></i><i class="dos"></i><i></i><i></i></div>
+    <button class="btn" id="aCarta" type="button">Antes de la función… 🎬</button>
+  </div>
+</section>
+
+<!-- 4. La carta -->
+<section class="paso" id="pCarta" hidden>
+  <div class="carta-caja">
+    <div class="titulo-carta">Para ti, antes de que se apaguen las luces</div>
+    <div class="carta" id="carta"></div>
+    <div class="fin" id="fin">Nos vemos en la sala 🍿💛<small>Guárdame el asiento a tu lado.</small></div>
+    <button class="link" id="otraVez" type="button">Ver otra vez</button>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===================================================================
+  //  EDITA AQUÍ
+  // ===================================================================
+  var CONFIG = {
+    firma: "— Pipe 💛",
+    // La canción de la carta de la batería (no se duplica, se usa la misma)
+    canciones: ["../bateria/500 Miles.mp3", "../bateria/cancion.mp3"],
+    volumen: .55,
+    parrafos: [
+      "Quería simplemente agradecerte, porque es nuestra primera cita en cine. Siento que es un momento nuevo: por fin, después de mucho tiempo, vamos a poder ir a cine juntos.",
+      "Y además vamos a ver una película que no es que nos guste a los dos, ni que te guste a ti… es más una que me gusta a mí. Y valoro mucho eso, que vengas conmigo de todas formas.",
+      "Simplemente quería hacer esta carta, porque es un momento lindo para recordar.",
+      "Además, quería citar uno de los poemas cortos de una película que me encanta, Green Book:"
+    ],
+    cita: "Enamorarme de ti ha sido lo más fácil que he hecho en mi vida. No me importa nada más que tú, y cada día que llevamos juntos estoy consciente de eso. Puede ser muy pronto, pero te amé el día que te conocí. Te amo hoy y te amaré el resto de mi vida.",
+    fuente: "GREEN BOOK",
+    agregado: "Y agregándole un poco a esta carta: así me enoje contigo, así nos peleemos, así no estemos de acuerdo o estemos distanciados, te amaré"
+  };
+  // ===================================================================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function azar(a, b){ return a + Math.random() * (b - a); }
+  function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function ir(id){ ["pMeme", "pCuenta", "pSala", "pCarta"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
+  function particulas(x, y, n, cosas){
+    if (reduce) return;
+    for (var i = 0; i < n; i++) (function(i){
+      setTimeout(function(){
+        var s = document.createElement("span");
+        s.className = "particula"; s.textContent = cosas[i % cosas.length];
+        s.style.left = (x + azar(-90, 90)) + "px"; s.style.top = (y + azar(-30, 30)) + "px";
+        s.style.setProperty("--x", azar(-50, 50) + "px");
+        document.body.appendChild(s);
+        setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1900);
+      }, i * 80);
+    })(i);
+  }
+
+  // ---------- Sonido de proyector (se crea con el toque) ----------
+  var ctx = null, proyector = null;
+  function audio(){
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      if (!ctx){ var AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+      if (ctx && ctx.state === "suspended") ctx.resume();
+    } catch(e){ ctx = null; }
+  }
+  function encenderProyector(){
+    if (!ctx) return;
+    try {
+      var dur = 2, sr = ctx.sampleRate, buf = ctx.createBuffer(1, sr * dur, sr), d = buf.getChannelData(0);
+      for (var i = 0; i < d.length; i++){
+        var t = i / sr, clic = (t * 24) % 1 < .06 ? 1 : 0;   // traqueteo de 24 cuadros por segundo
+        d[i] = (Math.random() * 2 - 1) * (.05 + .35 * clic);
+      }
+      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      var f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800; f.Q.value = .8;
+      var g = ctx.createGain(); g.gain.value = 0;
+      src.connect(f); f.connect(g); g.connect(ctx.destination);
+      src.start();
+      g.gain.linearRampToValueAtTime(.12, ctx.currentTime + .3);
+      proyector = {src: src, g: g};
+    } catch(e){}
+  }
+  function apagarProyector(){
+    if (!proyector || !ctx) return;
+    try {
+      proyector.g.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2);
+      var p = proyector; setTimeout(function(){ try { p.src.stop(); } catch(e){} }, 1400);
+    } catch(e){}
+    proyector = null;
+  }
+  function campanita(){
+    if (!ctx) return;
+    try {
+      [523.25, 659.25, 783.99, 1046.5].forEach(function(fr, i){
+        var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * .12;
+        o.type = "sine"; o.frequency.value = fr;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1.5);
+      });
+    } catch(e){}
+  }
+
+  // ---------- Música de fondo ----------
+  var musica = $("musica"), iCancion = 0, sonando = false;
+  musica.addEventListener("error", function(){
+    iCancion++;
+    if (iCancion < CONFIG.canciones.length){ musica.src = encodeURI(CONFIG.canciones[iCancion]); if (sonando) musica.play().catch(function(){}); }
+  });
+  function ponerMusica(){
+    if (sonando) return;
+    sonando = true;
+    if (!musica.getAttribute("src")) musica.src = encodeURI(CONFIG.canciones[iCancion]);
+    musica.volume = 0;
+    var pr = musica.play();
+    if (pr && pr.catch) pr.catch(function(){ sonando = false; });
+    var v = 0, sube = setInterval(function(){ v += .05; musica.volume = Math.min(CONFIG.volumen, v); if (v >= CONFIG.volumen) clearInterval(sube); }, 120);
+    $("sonido").hidden = false;
+  }
+  $("sonido").addEventListener("click", function(){
+    musica.muted = !musica.muted;
+    this.textContent = musica.muted ? "🔇" : "🔊";
+    this.setAttribute("aria-label", musica.muted ? "Activar la música" : "Silenciar la música");
+    if (!musica.muted && musica.paused){ sonando = false; ponerMusica(); }
+  });
+
+  // ---------- 1. El meme: el "No" se escapa ----------
+  var intentos = 0, recien = false;
+  var frases = ["Uy, ese botón no sirve 😅", "Ni modo… 🙈", "Ya, no hay de otra: ¡cine! 🍿"];
+  function escapar(e){
+    if (e) e.preventDefault();
+    intentos++;
+    vibrar(15);
+    var no = $("no");
+    if (intentos >= 3){
+      no.textContent = "Bueno… dale 😅";
+      no.className = "btn";
+      no.style.transform = "";
+      no.removeEventListener("pointerdown", escapar);
+      recien = true; setTimeout(function(){ recien = false; }, 600);
+      $("pista").textContent = frases[2];
+      return;
+    }
+    no.style.transform = "translate(" + azar(-110, 40) + "px," + azar(-70, 60) + "px) rotate(" + azar(-12, 12) + "deg)";
+    $("pista").textContent = frases[intentos - 1];
+  }
+  $("no").addEventListener("pointerdown", escapar);
+  $("no").addEventListener("click", function(e){ if (recien) return; if (intentos >= 3) dale(); else escapar(e); });
+  $("dale").addEventListener("click", dale);
+
+  // ---------- 2. Cuenta regresiva ----------
+  function dale(){
+    audio();
+    ponerMusica();
+    vibrar(25);
+    var b = $("dale").getBoundingClientRect();
+    particulas(b.left + b.width / 2, b.top, 12, ["🍿", "🎬", "✨"]);
+    setTimeout(cuenta, reduce ? 0 : 500);
+  }
+  function cuenta(){
+    ir("pCuenta");
+    encenderProyector();
+    var n = 3, t0 = null, por = reduce ? 250 : 1000;
+    $("num").textContent = n;
+    function cuadro(t){
+      if (t0 === null) t0 = t;
+      var e = t - t0, k = Math.floor(e / por), frac = (e % por) / por;
+      var actual = 3 - k;
+      if (actual < 1){ abrirSala(); return; }
+      if (actual !== n){ n = actual; $("num").textContent = n; vibrar(10); }
+      $("barrido").style.setProperty("--a", (frac * 360) + "deg");
+      requestAnimationFrame(cuadro);
+    }
+    requestAnimationFrame(cuadro);
+  }
+
+  // ---------- 3. Telón ----------
+  function abrirSala(){
+    apagarProyector();
+    ir("pSala");
+    var p = $("pantalla");
+    p.className = "pantalla";
+    setTimeout(function(){ p.className = "pantalla abierto"; campanita(); }, reduce ? 0 : 350);
+    $("pSala").querySelector(".sala").className = "sala entra";
+  }
+  $("aCarta").addEventListener("click", function(){ audio(); ponerMusica(); vibrar(20); mostrarCarta(); });
+
+  // ---------- 4. La carta ----------
+  var tiempos = [];
+  function luego(f, ms){ tiempos.push(setTimeout(f, reduce ? 0 : ms)); }
+  function mostrarCarta(){
+    tiempos.forEach(clearTimeout); tiempos = [];
+    var c = $("carta"); c.innerHTML = "";
+    var piezas = [];
+    CONFIG.parrafos.forEach(function(t){
+      var p = document.createElement("p"); p.textContent = t; c.appendChild(p); piezas.push(p);
+    });
+    var q = document.createElement("div"); q.className = "cita";
+    q.appendChild(document.createTextNode(CONFIG.cita));
+    var fu = document.createElement("span"); fu.className = "fuente"; fu.textContent = "— " + CONFIG.fuente;
+    q.appendChild(fu); c.appendChild(q); piezas.push(q);
+    var ult = document.createElement("p");
+    ult.appendChild(document.createTextNode(CONFIG.agregado + " "));
+    var otras = [];
+    ["una", "y otra", "y otra", "y otra vez."].forEach(function(w, i){
+      var s = document.createElement("span"); s.className = "otra"; s.textContent = w;
+      ult.appendChild(s); otras.push(s);
+      if (i < 3) ult.appendChild(document.createTextNode(" "));
+    });
+    c.appendChild(ult); piezas.push(ult);
+    var fi = document.createElement("div"); fi.className = "firma"; fi.textContent = CONFIG.firma;
+    c.appendChild(fi);
+    $("fin").className = "fin";
+    ir("pCarta");
+
+    var ms = 300;
+    piezas.forEach(function(p, i){
+      luego(function(){ p.className = (p.className ? p.className + " " : "") + "ve"; }, ms);
+      ms += (p.className.indexOf("cita") >= 0) ? 3400 : 1700;
+    });
+    ms -= 900;
+    otras.forEach(function(s, i){
+      luego(function(){
+        s.className = "otra ve"; vibrar(12);
+        var r = s.getBoundingClientRect(); particulas(r.left + r.width / 2, r.top, 3, ["❤️", "💛"]);
+      }, ms + 900 + i * 650);
+    });
+    luego(function(){
+      $("fin").className = "fin ve";
+      campanita();
+      particulas(window.innerWidth / 2, window.innerHeight * .7, 22, ["🍿", "💛", "❤️", "✨"]);
+    }, ms + 900 + 4 * 650 + 500);
+  }
+  $("otraVez").addEventListener("click", function(){
+    tiempos.forEach(clearTimeout); tiempos = [];
+    intentos = 0;
+    var no = $("no"); no.textContent = "No"; no.className = "btn no"; no.style.transform = "";
+    no.removeEventListener("pointerdown", escapar); no.addEventListener("pointerdown", escapar);
+    $("pista").textContent = "";
+    ir("pMeme");
+  });
+})();
+</script>
+</body>
+</html>
