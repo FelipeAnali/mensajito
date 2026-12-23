@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ofertas Flash · 23 al 27 dic</title>
+<meta property="og:title" content="Ofertas Flash · 23 al 27 de diciembre">
+<meta property="og:description" content="11 volantes">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/ofertas-flash/volante-01.jpg">
+<meta name="theme-color" content="#5a1a1a">
+<style>
+  :root{--fondo:#f6f1ea;--tinta:#2b2220;--vino:#7a1f22;--verde:#3f8f2f;--borde:#e3d8ca}
+  *{box-sizing:border-box}
+  html{background:#f6f1ea}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+  header{max-width:1100px;margin:0 auto 18px}
+  h1{margin:0;font-size:24px;color:var(--vino)}
+  header p{margin:4px 0 0;color:#6d625b;font-size:14px}
+  .todo{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .item{background:#fff;border:1px solid var(--borde);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .item a.ver{display:block;aspect-ratio:1;background:#eee}
+  .item img{width:100%;height:100%;object-fit:cover;display:block}
+  .pie{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+  .pie b{font-size:14px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--borde);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--tinta)}
+  button.ok{background:var(--verde);border-color:var(--verde);color:#fff}
+  .btn-p{background:var(--vino);border-color:var(--vino);color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ofertas Flash · 23 al 27 de diciembre</h1>
+  <p>11 volantes. Toca una imagen para verla completa o copia su link directo.</p>
+  <div class="todo"><button class="btn-p" id="copiarTodos" type="button">Copiar todos los links</button></div>
+</header>
+<main class="grid" id="grid"></main>
+<script>
+(function(){
+  var base = location.href.replace(/[?#].*$/, "").replace(/index\.html$/, "");
+  if (base.slice(-1) !== "/") base += "/";
+  var g = document.getElementById("grid"), links = [];
+  function copiar(t, b, txt){
+    function ok(){ b.textContent = "¡Copiado!"; b.className = "ok"; setTimeout(function(){ b.textContent = txt; b.className = b.id === "copiarTodos" ? "btn-p" : ""; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function(){ manual(t); ok(); });
+    else { manual(t); ok(); }
+  }
+  function manual(t){
+    var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", "");
+    a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(a);
+  }
+  for (var i = 1; i <= 11; i++) (function(i){
+    var nombre = "volante-" + (i < 10 ? "0" : "") + i + ".jpg", url = base + nombre;
+    links.push(url);
+    var d = document.createElement("div"); d.className = "item";
+    d.innerHTML = '<a class="ver" target="_blank" rel="noopener"><img loading="lazy" alt=""></a><div class="pie"><b></b><button type="button">Copiar link</button></div>';
+    d.querySelector("a").href = url;
+    d.querySelector("img").src = nombre;
+    d.querySelector("img").alt = "Volante " + i;
+    d.querySelector("b").textContent = "Volante " + i;
+    var b = d.querySelector("button");
+    b.addEventListener("click", function(){ copiar(url, b, "Copiar link"); });
+    g.appendChild(d);
+  })(i);
+  var t = document.getElementById("copiarTodos");
+  t.addEventListener("click", function(){ copiar(links.join("\n"), t, "Copiar todos los links"); });
+})();
+</script>
+</body>
+</html>
