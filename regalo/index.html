@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Para ti 🎁</title>
+<meta name="description" content="Una carta corta, directa.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎁 Para ti">
+<meta property="og:description" content="Una carta corta, directa.">
+<meta property="og:url" content="https://felipeanali.github.io/mensajito/regalo/">
+<meta property="og:image" content="https://felipeanali.github.io/mensajito/regalo/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2a33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--mar:#0f2a33;--mar2:#163f4a;--papel:#fdf8ef;--tinta:#2c2a2e;--rojo:#b8323f;--suave:rgba(240,248,250,.7)}
+  *{box-sizing:border-box}
+  html{background:#0f2a33}
+  body{margin:0;min-height:100vh;min-height:100dvh;color:var(--tinta);font-family:"Fraunces",Georgia,serif;
+    background:linear-gradient(180deg,var(--mar2),var(--mar) 70%);background-attachment:scroll;
+    display:flex;justify-content:center;padding:max(26px,env(safe-area-inset-top)) 16px max(34px,env(safe-area-inset-bottom));overflow-x:hidden}
+  .nieve{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .nieve i{position:absolute;top:-10px;color:#fff;opacity:.55;font-style:normal;animation:cae linear infinite}
+  @keyframes cae{to{transform:translate(var(--x,0),110vh)}}
+  main{position:relative;z-index:1;width:100%;max-width:460px}
+  .carta{background:var(--papel);border-radius:6px;padding:30px 24px 26px;font-size:17.5px;line-height:1.65;
+    box-shadow:0 30px 60px -28px rgba(0,0,0,.75);transform-origin:50% 0;animation:abre .9s cubic-bezier(.2,.8,.2,1) both;position:relative}
+  .carta::before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;border-radius:6px 6px 0 0;
+    background:repeating-linear-gradient(90deg,var(--rojo) 0 14px,#fff 14px 20px,#2f7d5b 20px 34px,#fff 34px 40px)}
+  @keyframes abre{from{opacity:0;transform:translateY(24px) scaleY(.92)}to{opacity:1;transform:none}}
+  .carta p{margin:0 0 16px;opacity:0;animation:aparece .8s ease forwards}
+  @keyframes aparece{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .num{font-family:"Caveat",cursive;font-size:26px;line-height:1;color:var(--rojo);margin-right:4px}
+  .intro{font-style:italic;color:#5b5560}
+  .deseo{background:#f4ecdc;border-radius:10px;padding:14px 16px;margin:4px -6px 18px}
+  .firma{font-family:"Caveat",cursive;font-size:32px;color:var(--rojo);text-align:right;margin:8px 0 0;line-height:1.2}
+  .firma small{display:block;font-size:22px;color:#4b7f8c}
+  .pie{text-align:center;color:var(--suave);font-family:"Nunito",sans-serif;font-size:13px;margin-top:18px}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important} .carta p{opacity:1} }
+</style>
+</head>
+<body>
+<div class="nieve" id="nieve" aria-hidden="true"></div>
+<main>
+  <article class="carta">
+    <p class="intro">Si leíste este QR: este ya no tiene juego ni nada. Voy al grano.</p>
+    <p><span class="num">1.</span> Esto no es para que me lo contestes. Por eso hice este mensaje: para explicarte qué era.</p>
+    <p><span class="num">2.</span> Este es el regalo de Navidad que tenía comprado para darte el 25. No es mucho, pero va con todo el cariño.</p>
+    <p><span class="num">3.</span> Ya tú decides qué hacer con él.</p>
+    <p class="deseo"><span class="num">Por último,</span> te deseo una feliz Navidad: que la pases súper bien y que disfrutes mucho. Y también te deseo un feliz año. Espero que el próximo año esté lleno de mucha prosperidad, claridad, disfrute para ti… y mucha, mucha felicidad.</p>
+    <p class="firma">Te amo. Nos vemos, sirenita 🧜‍♀️<small>— Pipe</small></p>
+  </article>
+  <div class="pie">🎄 Feliz Navidad</div>
+</main>
+<script>
+(function(){
+  var ps = document.querySelectorAll(".carta p");
+  for (var i = 0; i < ps.length; i++) ps[i].style.animationDelay = (0.7 + i * 0.55) + "s";
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var n = document.getElementById("nieve");
+  for (var k = 0; k < 22; k++){
+    var e = document.createElement("i");
+    e.textContent = k % 3 ? "•" : "❄";
+    e.style.left = (Math.random() * 100) + "%";
+    e.style.fontSize = (6 + Math.random() * 10) + "px";
+    e.style.animationDuration = (9 + Math.random() * 10) + "s";
+    e.style.animationDelay = (-Math.random() * 18) + "s";
+    e.style.setProperty("--x", (Math.random() * 60 - 30) + "px");
+    n.appendChild(e);
+  }
+})();
+</script>
+</body>
+</html>
