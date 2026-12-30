@@ -139,10 +139,10 @@
     <div class="sello">FIRMADO ✓</div>
     <div class="tarjeta">
       Desde hoy eres oficialmente mi moza: planes chéveres, risas y cero dramas.
-      Prometo hacer que valga la pena 😏
+      Prometo hacer que valga la pena 😏<br><small style="color:var(--suave)">Dale «enviar» en WhatsApp para que me llegue tu sí 😉</small>
       <div class="firma">— Pipe</div>
     </div>
-    <button class="btn" id="contar" type="button">Decirle que sí por WhatsApp 💬</button>
+    <button class="btn" id="contar" type="button">¿No se envió? Mándamelo aquí 💬</button>
   </div>
 </section>
 
@@ -226,8 +226,12 @@
   $("si").addEventListener("click", dijoSi);
 
   // ---------- ¡Sí! ----------
+  function avisar(){
+    window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.respuesta), "_blank", "noopener");
+  }
   function dijoSi(){
     vibrar([40, 60, 40, 60, 120]);
+    avisar();   // se abre de una mi chat con el "sí" listo para enviar
     ir("pSi");
     if (reduce) return;
     var cosas = ["💃", "🥂", "✨", "💖", "🎉", "😏"];
@@ -243,9 +247,7 @@
       }, i * 60);
     })(i);
   }
-  $("contar").addEventListener("click", function(){
-    window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.respuesta), "_blank", "noopener");
-  });
+  $("contar").addEventListener("click", avisar);
 })();
 </script>
 </body>
