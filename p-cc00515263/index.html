@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Una propuesta 📝</title>
+<meta name="theme-color" content="#1d1330">
+<meta property="og:type" content="website">
+<meta property="og:title" content="📝 Tengo una propuesta">
+<meta property="og:description" content="Léela con calma 😌">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--fondo:#1d1330;--fondo2:#2c1d47;--texto:#fbf5ff;--suave:rgba(251,245,255,.7);--rosa:#ff7eb6;--oro:#ffd166;--papel:#fffaf2;--tinta:#2d2433;--verde:#3fbf7f}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:#1d1330}
+  body{margin:0;min-height:100vh;min-height:100dvh;color:var(--texto);font-family:"Nunito",system-ui,-apple-system,sans-serif;
+    background:radial-gradient(ellipse at 50% 0%, var(--fondo2), var(--fondo) 70%);background-repeat:no-repeat;overflow-x:hidden}
+  button{font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+  .paso{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:max(26px,env(safe-area-inset-top)) 18px max(30px,env(safe-area-inset-bottom))}
+  .paso[hidden]{display:none}
+  .caja{width:100%;max-width:420px;animation:entra .6s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  h1{font-family:"Fraunces",Georgia,serif;font-size:34px;line-height:1.12;margin:10px 0 8px}
+  .sub{color:var(--suave);font-size:16px;line-height:1.5;margin:0 0 24px}
+  .grande{font-size:70px;line-height:1}
+  .salta{display:inline-block;animation:salta 1.6s ease-in-out infinite}
+  @keyframes salta{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:15px 30px;font-weight:800;font-size:17px;color:#2b1430;
+    background:linear-gradient(180deg,#ffb3d4,var(--rosa));box-shadow:0 12px 26px -10px rgba(255,126,182,.7);transition:transform .15s}
+  .btn:active{transform:scale(.96)}
+  .btn[disabled]{opacity:.4;box-shadow:none}
+  .btn.b2{background:rgba(255,255,255,.1);color:var(--texto);box-shadow:none;border:1px solid rgba(255,255,255,.2)}
+
+  /* El contrato */
+  .contrato{background:var(--papel);color:var(--tinta);border-radius:10px;padding:24px 20px 18px;text-align:left;
+    box-shadow:0 30px 60px -28px #000;position:relative}
+  .contrato h2{font-family:"Fraunces",Georgia,serif;font-size:22px;margin:0 0 4px;text-align:center}
+  .contrato .mini{text-align:center;font-size:12px;letter-spacing:.14em;color:#8a7c92;margin-bottom:14px}
+  .clausula{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px dashed rgba(45,36,51,.18);opacity:.35;transition:opacity .3s}
+  .clausula.activa,.clausula.lista{opacity:1}
+  .clausula .n{font-family:"Caveat",cursive;font-size:26px;line-height:1;color:var(--rosa);min-width:22px}
+  .clausula p{margin:0;flex:1;font-size:15.5px;line-height:1.45}
+  .clausula small{display:block;color:#7b6f82;font-size:13px;margin-top:2px}
+  .check{flex:none;width:34px;height:34px;border-radius:10px;border:2px solid #d9cde0;background:#fff;color:#fff;font-size:18px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s,border-color .2s,transform .2s}
+  .clausula.activa .check{border-color:var(--rosa);animation:llama 1.2s ease-in-out infinite}
+  @keyframes llama{50%{transform:scale(1.1)}}
+  .clausula.lista .check{background:var(--verde);border-color:var(--verde);animation:none}
+  .clausula .check[disabled]{cursor:default}
+  .contador{margin:14px 0 0;color:var(--suave);font-size:14px;min-height:1.3em}
+
+  /* La pregunta */
+  .pregunta{font-family:"Fraunces",Georgia,serif;font-size:clamp(34px,10vw,48px);line-height:1.1;margin:14px 0 6px}
+  .pregunta em{font-style:normal;color:var(--rosa)}
+  .aclara{font-family:"Caveat",cursive;font-size:24px;color:var(--oro);margin:0 0 26px}
+  .botones{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;min-height:64px;width:100%}
+  .btn.no{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .pista{margin-top:14px;color:var(--suave);min-height:1.4em}
+
+  /* El sí */
+  .sello{display:inline-block;margin:6px 0 18px;padding:8px 18px;border:3px solid var(--verde);color:var(--verde);border-radius:10px;
+    font-weight:800;letter-spacing:.18em;transform:rotate(-8deg);font-size:20px;animation:sella .5s cubic-bezier(.3,1.6,.5,1) both .3s}
+  @keyframes sella{from{opacity:0;transform:rotate(-8deg) scale(2.2)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+  .tarjeta{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;line-height:1.55;font-size:16px;margin-bottom:20px}
+  .firma{font-family:"Caveat",cursive;font-size:28px;color:var(--rosa);margin-top:8px}
+  .confeti{position:fixed;top:-20px;z-index:20;pointer-events:none;font-size:22px;animation:cae linear forwards}
+  @keyframes cae{to{transform:translate(var(--x,0),110vh) rotate(540deg)}}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important} }
+</style>
+</head>
+<body>
+<noscript>
+  <style>#pPortada{display:none !important}</style>
+  <section class="paso"><div class="caja">
+    <div class="grande">📝</div>
+    <h1>Manuela, tengo una propuesta</h1>
+    <div class="contrato" style="margin:18px 0">
+      <h2>Contrato oficial de moza</h2>
+      <div class="mini">TÉRMINOS Y CONDICIONES 😏</div>
+      <div class="clausula lista"><span class="n">1.</span><p>Cero dramas, puros planes chéveres.</p></div>
+      <div class="clausula lista"><span class="n">2.</span><p>Esto no es noviazgo 😌</p></div>
+      <div class="clausula lista"><span class="n">3.</span><p>Derecho a mensajes random.</p></div>
+      <div class="clausula lista"><span class="n">4.</span><p>Cada quien con su espacio.</p></div>
+      <div class="clausula lista"><span class="n">5.</span><p>Todo con respeto y sinceridad.</p></div>
+      <div class="clausula lista"><span class="n">6.</span><p>Se puede renunciar cuando quieras (pero no vas a querer 😏).</p></div>
+    </div>
+    <div class="pregunta">Manuela, ¿quieres ser mi <em>moza</em>?</div>
+    <p class="aclara">(no es noviazgo, es algo mejor 😌)</p>
+    <a class="btn" style="text-decoration:none" href="https://wa.me/573160438600?text=S%C3%AD%20quiero%20ser%20tu%20moza%20%F0%9F%92%83%F0%9F%98%8F%20Trato%20hecho.">¡Sí! 💃</a>
+  </div></section>
+</noscript>
+
+<!-- 1. Portada -->
+<section class="paso" id="pPortada">
+  <div class="caja">
+    <div class="grande"><span class="salta">📝</span></div>
+    <h1>Manuela, tengo una propuesta</h1>
+    <p class="sub">Tranqui, no es nada raro… es algo chévere 😌<br>Solo léela con calma.</p>
+    <button class="btn" id="abrir" type="button">Ver la propuesta</button>
+  </div>
+</section>
+
+<!-- 2. El contrato -->
+<section class="paso" id="pContrato" hidden>
+  <div class="caja">
+    <div class="contrato">
+      <h2>Contrato oficial de moza</h2>
+      <div class="mini">TÉRMINOS Y CONDICIONES 😏</div>
+      <div id="clausulas"></div>
+    </div>
+    <p class="contador" id="contador">Marca cada cláusula para seguir ✓</p>
+    <button class="btn" id="aPregunta" type="button" disabled>Ya leí todo 👀</button>
+  </div>
+</section>
+
+<!-- 3. La pregunta -->
+<section class="paso" id="pPregunta" hidden>
+  <div class="caja">
+    <div class="grande"><span class="salta">💃</span></div>
+    <div class="pregunta">Manuela, ¿quieres ser mi <em>moza</em>?</div>
+    <p class="aclara">(no es noviazgo, es algo mejor 😌)</p>
+    <div class="botones">
+      <button class="btn" id="si" type="button">¡Sí! 💃</button>
+      <button class="btn b2 no" id="no" type="button">No</button>
+    </div>
+    <div class="pista" id="pista" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 4. Dijo que sí -->
+<section class="paso" id="pSi" hidden>
+  <div class="caja">
+    <div class="grande">🥂</div>
+    <h1>¡Trato hecho!</h1>
+    <div class="sello">FIRMADO ✓</div>
+    <div class="tarjeta">
+      Desde hoy eres oficialmente mi moza: planes chéveres, risas y cero dramas.
+      Prometo hacer que valga la pena 😏
+      <div class="firma">— Pipe</div>
+    </div>
+    <button class="btn" id="contar" type="button">Decirle que sí por WhatsApp 💬</button>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===================================================================
+  //  EDITA AQUÍ
+  // ===================================================================
+  var CONFIG = {
+    whatsapp: "573160438600",
+    respuesta: "Sí quiero ser tu moza 💃😏 Trato hecho.",
+    clausulas: [
+      ["Cero dramas, puros planes chéveres.", "Salidas, comida, risas y buena energía."],
+      ["Esto no es noviazgo 😌", "Sin etiquetas pesadas: solo pasarla bien juntos."],
+      ["Derecho a mensajes random.", "Memes, audios y \"mira esto\" a cualquier hora."],
+      ["Cada quien con su espacio.", "Libres, tranquilos y con confianza."],
+      ["Todo con respeto y sinceridad.", "Si algo no cuadra, se habla y ya."],
+      ["Se puede renunciar cuando quieras.", "(Pero no vas a querer 😏)"]
+    ],
+    pistas: ["Uy, ese botón está dañado 😅", "Tampoco… 🙈", "Ya, no hay de otra 😏"]
+  };
+  // ===================================================================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function azar(a, b){ return a + Math.random() * (b - a); }
+  function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function ir(id){ ["pPortada", "pContrato", "pPregunta", "pSi"].forEach(function(p){ $(p).hidden = p !== id; }); window.scrollTo(0, 0); }
+
+  // ---------- Contrato ----------
+  var hechas = 0;
+  function pintarClausulas(){
+    var c = $("clausulas"); c.innerHTML = ""; hechas = 0;
+    CONFIG.clausulas.forEach(function(cl, i){
+      var d = document.createElement("div");
+      d.className = "clausula" + (i === 0 ? " activa" : "");
+      var n = document.createElement("span"); n.className = "n"; n.textContent = (i + 1) + ".";
+      var p = document.createElement("p"); p.textContent = cl[0];
+      var s = document.createElement("small"); s.textContent = cl[1]; p.appendChild(s);
+      var b = document.createElement("button"); b.className = "check"; b.type = "button";
+      b.setAttribute("aria-label", "Acepto la cláusula " + (i + 1));
+      b.disabled = i !== 0;
+      b.addEventListener("click", function(){
+        if (d.className.indexOf("lista") >= 0) return;
+        d.className = "clausula lista"; b.textContent = "✓"; b.disabled = true; vibrar(15);
+        hechas++;
+        var sig = c.children[i + 1];
+        if (sig){ sig.className = "clausula activa"; sig.querySelector(".check").disabled = false; }
+        var falta = CONFIG.clausulas.length - hechas;
+        $("contador").textContent = falta ? "Te faltan " + falta + " ✓" : "¡Todo aceptado! 😌";
+        $("aPregunta").disabled = falta > 0;
+      });
+      d.appendChild(n); d.appendChild(p); d.appendChild(b);
+      c.appendChild(d);
+    });
+  }
+  $("abrir").addEventListener("click", function(){ vibrar(20); pintarClausulas(); ir("pContrato"); });
+  $("aPregunta").addEventListener("click", function(){ vibrar(20); ir("pPregunta"); });
+
+  // ---------- La pregunta: el "No" se escapa ----------
+  var intentos = 0, recien = false;
+  function escapar(e){
+    if (e) e.preventDefault();
+    if (intentos >= 3) return;
+    intentos++; vibrar(15);
+    var no = $("no");
+    if (intentos >= 3){
+      no.textContent = "Bueno… sí 😅";
+      no.className = "btn";
+      no.style.transform = "";
+      recien = true; setTimeout(function(){ recien = false; }, 600);
+    } else {
+      no.style.transform = "translate(" + azar(-120, 40) + "px," + azar(-80, 70) + "px) rotate(" + azar(-12, 12) + "deg)";
+    }
+    $("pista").textContent = CONFIG.pistas[intentos - 1];
+  }
+  $("no").addEventListener("pointerdown", escapar);
+  $("no").addEventListener("click", function(e){ if (recien) return; if (intentos >= 3) dijoSi(); else escapar(e); });
+  $("si").addEventListener("click", dijoSi);
+
+  // ---------- ¡Sí! ----------
+  function dijoSi(){
+    vibrar([40, 60, 40, 60, 120]);
+    ir("pSi");
+    if (reduce) return;
+    var cosas = ["💃", "🥂", "✨", "💖", "🎉", "😏"];
+    for (var i = 0; i < 40; i++) (function(i){
+      setTimeout(function(){
+        var s = document.createElement("span");
+        s.className = "confeti"; s.textContent = cosas[i % cosas.length];
+        s.style.left = azar(0, 96) + "%";
+        s.style.animationDuration = azar(2.4, 4.2) + "s";
+        s.style.setProperty("--x", azar(-60, 60) + "px");
+        document.body.appendChild(s);
+        setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 4500);
+      }, i * 60);
+    })(i);
+  }
+  $("contar").addEventListener("click", function(){
+    window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.respuesta), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
